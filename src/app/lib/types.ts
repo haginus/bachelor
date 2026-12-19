@@ -120,11 +120,15 @@ export interface User {
   firstName: string;
   lastName: string;
   title?: string | null;
+  position?: string | null;
   fullName: string;
   profile?: Profile;
   enrollments?: Enrollment[];
 
   cnp?: string | null;
+  identityCardNumber?: string | null;
+  passportNumber?: string | null;
+  residencePermitNumber?: string | null;
   birthLastName?: string | null;
   parentInitial?: string | null;
   fatherFirstName?: string | null;

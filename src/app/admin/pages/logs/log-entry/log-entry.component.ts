@@ -76,6 +76,7 @@ export class LogEntryComponent {
     switch(this.log.name) {
       case LogName.UserCreated:
       case LogName.UserUpdated:
+      case LogName.UserDeleted:
       case LogName.UserValidated:
         byLogAttributes = [
           'userId',

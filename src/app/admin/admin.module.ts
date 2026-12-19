@@ -2,13 +2,9 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { AdminRoutingModule } from './admin-routing.module';
 import { AdminComponent } from './admin.component';
-import { AdminStudentsComponent } from './pages/students/students.component';
-import { StudentDialogComponent } from './dialogs/student-dialog/student-dialog.component';
 import { StudentImportDialogComponent } from './dialogs/student-import-dialog/student-import-dialog.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { StaffDialogComponent } from './dialogs/staff-dialog/staff-dialog.component';
-import { AdminTeachersComponent } from './pages/teachers/teachers.component';
 import { AdminDomainsComponent } from './pages/domains/domains.component';
 import { AdminDomainDialogComponent } from './dialogs/domain-dialog/domain-dialog.component';
 import { SharedModule } from '../shared/shared.module';
@@ -32,13 +28,10 @@ import { PaperValidationDialogComponent } from './dialogs/paper-validation-dialo
 import { ReportsComponent } from './pages/reports/reports.component';
 import { SignUpRequestsComponent } from './pages/sign-up-requests/sign-up-requests.component';
 import { SignUpRequestDialogComponent } from './dialogs/sign-up-request-dialog/sign-up-request-dialog.component';
-import { AdminsComponent } from './pages/admins/admins.component';
 import { SudoDialogComponent } from './dialogs/sudo-dialog/sudo-dialog.component';
 import { ImportResultDialogComponent } from './dialogs/import-result-dialog/import-result-dialog.component';
 import { NgxJsonViewerModule } from 'ngx-json-viewer';
 import { UploadFileDirective } from '../shared/directives/upload-file.directive';
-import { UserDetailsComponent } from '../shared/components/user-details/user-details.component';
-import { UserRolesPipe } from '../shared/pipes/user-roles.pipe';
 import { DatetimePipe } from '../shared/pipes/datetime.pipe';
 import { TextProgressSpinnerComponent } from '../shared/components/text-progress-spinner/text-progress-spinner.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -65,11 +58,7 @@ const materialDeps = [
 @NgModule({
   declarations: [
     AdminComponent,
-    AdminStudentsComponent,
-    StudentDialogComponent,
     StudentImportDialogComponent,
-    AdminTeachersComponent,
-    StaffDialogComponent,
     AdminDomainsComponent,
     AdminDomainDialogComponent,
     AdminTopicsComponent,
@@ -86,7 +75,6 @@ const materialDeps = [
     ReportsComponent,
     SignUpRequestsComponent,
     SignUpRequestDialogComponent,
-    AdminsComponent,
     SudoDialogComponent,
     ImportResultDialogComponent,
     ImportErrorsDialogComponent,
@@ -103,8 +91,6 @@ const materialDeps = [
     UploadFileDirective,
     LogLinkDirective,
     DatetimePipe,
-    UserRolesPipe,
-    UserDetailsComponent,
     FilterableSelect,
     ImportDialogContentComponent,
     ...materialDeps,

@@ -1,0 +1,104 @@
+.app-sort-header {
+  cursor: pointer;
+}
+.app-sort-header-disabled {
+  cursor: default;
+}
+.app-sort-header-container {
+  display: flex;
+  align-items: center;
+  letter-spacing: normal;
+  outline: 0;
+}
+[app-sort-header].cdk-keyboard-focused .app-sort-header-container,
+[app-sort-header].cdk-program-focused .app-sort-header-container {
+  border-bottom: solid 1px currentColor;
+}
+.app-sort-header-container::before {
+  margin: calc(calc(var(--mat-focus-indicator-border-width, 3px) + 2px) * -1);
+}
+.app-sort-header-content {
+  display: flex;
+  align-items: center;
+}
+.app-sort-header-position-before {
+  flex-direction: row-reverse;
+}
+@keyframes _app-sort-header-recently-cleared-ascending {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-25%);
+    opacity: 0;
+  }
+}
+@keyframes _app-sort-header-recently-cleared-descending {
+  from {
+    transform: translateY(0) rotate(180deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(25%) rotate(180deg);
+    opacity: 0;
+  }
+}
+.app-sort-header-arrow {
+  height: 12px;
+  width: 12px;
+  position: relative;
+  transition:
+    transform 225ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 225ms cubic-bezier(0.4, 0, 0.2, 1);
+  opacity: 0;
+  overflow: visible;
+  color: var(--app-sort-arrow-color, var(--app-sys-on-surface));
+}
+.app-sort-header.cdk-keyboard-focused .app-sort-header-arrow,
+.app-sort-header.cdk-program-focused .app-sort-header-arrow,
+.app-sort-header:hover .app-sort-header-arrow {
+  opacity: 0.54;
+}
+.app-sort-header .app-sort-header-sorted .app-sort-header-arrow {
+  opacity: 1;
+}
+.app-sort-header-descending .app-sort-header-arrow {
+  transform: rotate(180deg);
+}
+.app-sort-header-recently-cleared-ascending .app-sort-header-arrow {
+  transform: translateY(-25%);
+}
+.app-sort-header-recently-cleared-ascending .app-sort-header-arrow {
+  transition: none;
+  animation: _app-sort-header-recently-cleared-ascending 225ms
+    cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.app-sort-header-recently-cleared-descending .app-sort-header-arrow {
+  transition: none;
+  animation: _app-sort-header-recently-cleared-descending 225ms
+    cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+.app-sort-header-animations-disabled .app-sort-header-arrow {
+  transition-duration: 0ms;
+  animation-duration: 0ms;
+}
+.app-sort-header-arrow > svg,
+.app-sort-header-arrow [appSortHeaderIcon] {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: -12px 0 0 -12px;
+  transform: translateZ(0);
+}
+.app-sort-header-arrow,
+[dir="rtl"] .app-sort-header-position-before .app-sort-header-arrow {
+  margin: 0 0 0 6px;
+}
+.app-sort-header-position-before .app-sort-header-arrow,
+[dir="rtl"] .app-sort-header-arrow {
+  margin: 0 6px 0 0;
+}

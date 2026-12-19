@@ -1,0 +1,115 @@
+@if (user(); as user) {
+  <header>
+    <div class="avatar" aria-hidden="true">{{ initials() }}</div>
+    <div class="identity">
+      <h2>{{ user.fullName }}</h2>
+      @if (user.position) {
+        <div class="position">{{ user.position }}</div>
+      }
+      <div class="contact">
+        <a [href]="'mailto:' + user.email"><mat-icon>mail</mat-icon>{{ user.email }}</a>
+        @if (user.mobile) {
+          <a [href]="'tel:' + user.mobile"><mat-icon>smartphone</mat-icon>{{ user.mobile }}</a>
+        }
+      </div>
+    </div>
+    <div class="badges">
+      @for (role of user.roles; track role) {
+        <span class="badge">{{ [role] | userRoles }}</span>
+      }
+      @if (user.identityId) {
+        <span class="badge outlined">FMI Identity</span>
+      }
+      @if (!user.validated && isTeacher()) {
+        <span class="badge warn">Cont neconfirmat</span>
+      }
+    </div>
+  </header>
+
+  <div class="body" [class.single]="!isStudent() && !isTeacher()">
+    @if (isStudent() || isTeacher()) {
+      <div class="main">
+        @if (isStudent()) {
+          <section>
+            <h3>Înmatriculări</h3>
+            @for (enrollment of enrollments(); track enrollment.id) {
+              <article class="enrollment" [class.graduated]="enrollment.graduatedAt">
+                <div class="enrollment-heading">
+                  <div>
+                    <h4>{{ enrollment.studyProgram.name }}</h4>
+                    <div class="muted">
+                      {{ enrollment.studyProgram.domain.name }}, {{ DOMAIN_TYPES[enrollment.studyProgram.domain.type] }} · {{ enrollment.studyProgram.studyForm | uppercase }}
+                    </div>
+                  </div>
+                  @if (enrollment.graduatedAt) {
+                    <span class="badge outlined">Absolvită</span>
+                  } @else if (enrollment.validated) {
+                    <span class="badge">Confirmată</span>
+                  } @else {
+                    <span class="badge warn">Neconfirmată</span>
+                  }
+                </div>
+                <div class="facts">
+                  <div><strong>{{ enrollment.groupName }}</strong><span>Grupă</span></div>
+                  <div><strong>{{ enrollment.promotionYear }}</strong><span>Promoție</span></div>
+                  <div><strong>{{ enrollment.generalAverage ?? '–' }}</strong><span>Media generală</span></div>
+                </div>
+                <div class="muted">
+                  Nr. matricol {{ enrollment.enrollmentNumber }}, înmatriculare în {{ enrollment.enrollmentYear }}
+                  @if (enrollment.fundingForm) {
+                    · {{ FUNDING_FORMS[enrollment.fundingForm] | titlecase }}
+                  }
+                </div>
+                <div class="paper" [class.muted]="!enrollment.paper">
+                  <mat-icon>description</mat-icon>
+                  <span>{{ enrollment.paper ? enrollment.paper.title : 'Fără lucrare' }}</span>
+                </div>
+              </article>
+            }
+          </section>
+        }
+
+        @if (isTeacher()) {
+          <section>
+            <h3>Activitate</h3>
+            <div class="facts activity">
+              <div><strong>{{ user.offerCount }}</strong><span>Oferte</span></div>
+              <div><strong>{{ user.paperCount }}</strong><span>Lucrări coordonate</span></div>
+              <div [class.missing]="missingReportCount() > 0">
+                <strong>{{ user.plagiarismReportCount }} / {{ user.submittedPaperCount }}</strong>
+                <span>Referate încărcate pentru lucrările înscrise</span>
+              </div>
+            </div>
+          </section>
+        }
+      </div>
+    }
+
+    <div class="details">
+      @for (group of groups(); track group.title) {
+        <section>
+          <h3>{{ group.title }}</h3>
+          <dl>
+            @for (property of group.properties; track property[0]) {
+              <dt>{{ property[0] }}</dt>
+              <dd>{{ property[1] }}</dd>
+            }
+          </dl>
+        </section>
+      }
+      @if (missingProperties().length > 0) {
+        <section>
+          <h3>Necompletate</h3>
+          <p class="muted">{{ missingProperties().join(', ') }}</p>
+        </section>
+      }
+    </div>
+  </div>
+} @else if (userResource.error()) {
+  <div class="status">
+    <span>Datele utilizatorului nu au putut fi încărcate.</span>
+    <button matButton (click)="userResource.reload()">Reîncercați</button>
+  </div>
+} @else {
+  <div class="status"><mat-spinner [diameter]="36" /></div>
+}

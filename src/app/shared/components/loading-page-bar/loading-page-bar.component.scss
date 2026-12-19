@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1001;
+
+  &.overlay {
+    background-color: color-mix(in srgb, var(--mat-sys-surface) 70%, transparent);
+    bottom: 0;
+    z-index: 1000;
+  }
+}

@@ -176,20 +176,10 @@
             </a>
           </div>
           <div class="nav-list">
-            <a class="nav-list-item" routerLink="admin/students" routerLinkActive="active">
+            <a class="nav-list-item" routerLink="admin/users" routerLinkActive="active">
               <mat-icon>people</mat-icon>
-              <span>Listă studenți</span>
+              <span>{{ user.type === 'admin' ? 'Utilizatori' : 'Studenți' }}</span>
             </a>
-            @if(user.type === 'admin') {
-              <a class="nav-list-item" routerLink="admin/teachers" routerLinkActive="active">
-                <mat-icon>school</mat-icon>
-                <span>Listă profesori</span>
-              </a>
-              <a class="nav-list-item" routerLink="admin/admins" routerLinkActive="active">
-                <mat-icon>admin_panel_settings</mat-icon>
-                <span>Listă administratori și secretari</span>
-              </a>
-            }
             <a class="nav-list-item" routerLink="admin/sign-up-requests" routerLinkActive="active">
               <mat-icon>pending</mat-icon>
               <span>Cereri înregistrare</span>

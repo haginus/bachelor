@@ -1,4 +1,4 @@
-import { CivilStatus, CommitteeMemberRole, StaffRole, UserType } from "./types";
+import { CivilStatus, CommitteeMemberRole, UserType } from "./types";
 
 export const DEFAULT_TITLE = $localize`Finalizare studii`;
 
@@ -26,7 +26,8 @@ export const USER_TYPES = {
   secretary: $localize`secretar`,
 };
 
-export const STAFF_ROLES: StaffRole[] = ['teacher', 'secretary', 'admin'];
+/** Every role, in the order in which they are listed */
+export const USER_ROLES: UserType[] = ['student', 'teacher', 'secretary', 'admin'];
 
 export const AREA_ICONS = {
   student: 'school',

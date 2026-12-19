@@ -1,0 +1,90 @@
+@if(!hideToolbar()) {
+  <mat-toolbar>
+    <div class="toolbar-item left">
+      <ng-content select="[toolbarLeft]"></ng-content>
+    </div>
+    <div class="toolbar-item middle">
+      @if(useSearch()) {
+        <app-search-bar
+          [(value)]="searchText"
+          (search)="onSearch($event)"
+          [placeholder]="searchPlaceholder()"
+        />
+      }
+    </div>
+    <div class="toolbar-item right">
+      <ng-content select="[toolbarRight]"></ng-content>
+    </div>
+  </mat-toolbar>
+  @if(visibleFilters().length > 0) {
+    <mat-toolbar class="filters-toolbar discrete-scroll">
+      @for(filter of visibleFilters(); track filter.property) {
+        <app-search-filter
+          [ngModel]="filterValues()[filter.property]"
+          (ngModelChange)="onFilterChange(filter.property, $event)"
+          [name]="filter.name"
+          [icon]="filter.icon"
+          [type]="filter.type ?? 'select'"
+          [options]="$any(filter.options) ?? []"
+          [disabled]="isLocked(filter.property)"
+        />
+      }
+    </mat-toolbar>
+  }
+}
+<div class="table-container-wrapper">
+  @if(isLoadingResults()) {
+    <app-loading-page-bar position="absolute" [overlay]="true" />
+  }
+  <div class="discrete-scroll table-container-scroll">
+    <table class="app-mdc-table mdc-data-table__table" [class.app-table-fixed-layout]="fixedLayout" role="table">
+      <ng-content select="caption"/>
+      <ng-content select="colgroup, col"/>
+      @if (_isServer) {
+        <ng-content/>
+      }
+      @if (_isNativeHtmlTable) {
+        <thead role="rowgroup">
+          <ng-container headerRowOutlet/>
+        </thead>
+        <tbody class="mdc-data-table__content" role="rowgroup">
+          <ng-container rowOutlet/>
+          <ng-container noDataRowOutlet/>
+        </tbody>
+        <tfoot role="rowgroup">
+          <ng-container footerRowOutlet/>
+        </tfoot>
+      } @else {
+        <ng-container headerRowOutlet/>
+        <ng-container rowOutlet/>
+        <ng-container noDataRowOutlet/>
+        <ng-container footerRowOutlet/>
+      }
+    </table>
+  </div>
+</div>
+@if(usePagination()) {
+  <mat-paginator
+    [length]="count()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [pageSizeOptions]="pageSizeOptions()"
+    (page)="onPageChange($event)"
+  />
+}
+
+<ng-container appColumnDef="expand" #expandColumnDef>
+  <th app-header-cell *appHeaderCellDef>&nbsp;</th>
+  <td app-cell *appCellDef="let element">
+    <button
+      mat-icon-button
+      aria-label="Arătați sau ascundeți detaliile" i18n-aria-label
+      [attr.aria-expanded]="expandedElement() === element"
+      (click)="$event.stopPropagation(); toggleElementExpansion(element)"
+    >
+      <mat-icon [class]="{ 'app-mdc-expandable-row-icon': true, 'app-mdc-expandable-row-icon-expanded': expandedElement() === element }">
+        expand_more
+      </mat-icon>
+    </button>
+  </td>
+</ng-container>

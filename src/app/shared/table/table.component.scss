@@ -1,0 +1,368 @@
+app-table {
+
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--mat-sys-surface);
+  border-color: var(--mat-sys-outline-variant);
+  box-shadow: var(--mat-sys-level1);
+
+  &.full-height {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    box-shadow: none;
+    border-radius: 0;
+
+    > .table-container-wrapper {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    > .table-container-wrapper > .table-container-scroll {
+      flex: 1;
+      min-height: 0;
+    }
+  }
+
+  mat-toolbar {
+
+    .toolbar-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      &.middle {
+        flex: 1;
+        min-width: 0;
+      }
+
+      &.right {
+        justify-content: flex-end;
+      }
+
+      &.left:empty, &.right:empty {
+        display: none;
+      }
+    }
+
+    &.filters-toolbar {
+      height: 56px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    // The search bar gets its own line on phones
+    @media (max-width: 600px) {
+      &:not(.filters-toolbar) {
+        flex-wrap: wrap;
+        justify-content: space-between;
+        height: auto;
+        gap: 8px;
+        padding-top: 8px;
+        padding-bottom: 8px;
+
+        .toolbar-item.middle:not(:empty) {
+          order: 1;
+        }
+
+        .toolbar-item.left:not(:empty) {
+          flex-basis: 100%;
+        }
+
+        .toolbar-item.right {
+          order: 2;
+        }
+      }
+    }
+
+  }
+
+  mat-paginator {
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+
+  .table-container-scroll {
+    position: relative;
+    container-type: inline-size;
+    background-color: var(--mat-sys-surface);
+  }
+
+  table {
+
+    td, th {
+      white-space: nowrap;
+      min-width: fit-content;
+      background-color: var(--mat-sys-surface);
+    }
+
+    td.wrap, th.wrap {
+      white-space: normal;
+    }
+
+    td:not(:last-child), th:not(:last-child) {
+      padding-right: 8px;
+    }
+
+    .app-column-expand {
+      width: 24px;
+      padding: 0 12px !important;
+    }
+
+    .app-column-expandedDetail {
+      white-space: normal;
+    }
+
+  }
+}
+
+.app-mdc-table-sticky {
+  position: sticky !important
+}
+
+app-header-row {
+  min-height: 56px
+}
+
+app-row {
+  min-height: 52px
+}
+
+app-footer-row {
+  min-height: 52px
+}
+
+app-row,
+app-header-row,
+app-footer-row {
+  display: flex;
+  border-width: 0;
+  border-bottom-width: 1px;
+  border-style: solid;
+  align-items: center;
+  box-sizing: border-box
+}
+
+app-cell:first-of-type,
+app-header-cell:first-of-type,
+app-footer-cell:first-of-type {
+  padding-left: 24px
+}
+
+[dir=rtl] app-cell:first-of-type:not(:only-of-type),
+[dir=rtl] app-header-cell:first-of-type:not(:only-of-type),
+[dir=rtl] app-footer-cell:first-of-type:not(:only-of-type) {
+  padding-left: 0;
+  padding-right: 24px
+}
+
+app-cell:last-of-type,
+app-header-cell:last-of-type,
+app-footer-cell:last-of-type {
+  padding-right: 24px
+}
+
+[dir=rtl] app-cell:last-of-type:not(:only-of-type),
+[dir=rtl] app-header-cell:last-of-type:not(:only-of-type),
+[dir=rtl] app-footer-cell:last-of-type:not(:only-of-type) {
+  padding-right: 0;
+  padding-left: 24px
+}
+
+app-cell,
+app-header-cell,
+app-footer-cell {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  word-wrap: break-word;
+  min-height: inherit
+}
+
+.app-mdc-table {
+  min-width: 100%;
+  border: 0;
+  border-spacing: 0;
+  table-layout: auto;
+  white-space: normal;
+  background-color: var(--mat-sys-surface)
+}
+
+.app-table-fixed-layout {
+  table-layout: fixed
+}
+
+.mdc-data-table__cell {
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: start;
+  text-overflow: ellipsis
+}
+
+.mdc-data-table__cell,
+.mdc-data-table__header-cell {
+  padding: 0 16px
+}
+
+.app-mdc-header-row {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  height: 56px;
+  color: var(--mat-sys-on-surface, rgba(0, 0, 0, 0.87));
+  font-family: var(--mat-sys-title-small-font, Roboto, sans-serif);
+  line-height: var(--mat-sys-title-small-line-height);
+  font-size: var(--mat-sys-title-small-size, 14px);
+  font-weight: var(--mat-sys-title-small-weight, 500);
+  border-color: var(--mat-sys-outline-variant);
+}
+
+.app-mdc-row {
+  height: 52px;
+  color: var(--mat-sys-on-surface, rgba(0, 0, 0, 0.87));
+  border-color: var(--mat-sys-outline-variant);
+}
+
+.app-mdc-row,
+.mdc-data-table__content {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  font-family: var(--mat-sys-body-medium-font, Roboto, sans-serif);
+  line-height: var(--mat-sys-body-medium-line-height);
+  font-size: var(--mat-sys-body-medium-size, 14px);
+  font-weight: var(--mat-sys-body-medium-weight)
+}
+
+.app-mdc-footer-row {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  height: 52px;
+  color: var(--mat-sys-on-surface, rgba(0, 0, 0, 0.87));
+  font-family: var(--mat-sys-body-medium-font, Roboto, sans-serif);
+  line-height: var(--mat-sys-body-medium-line-height);
+  font-size: var(--mat-sys-body-medium-size, 14px);
+  font-weight: var(--mat-sys-body-medium-weight);
+  letter-spacing: var(--mat-sys-body-medium-tracking);
+  border-color: var(--mat-sys-outline-variant);
+}
+
+.app-mdc-header-cell {
+  border-bottom-color: inherit;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  letter-spacing: var(--mat-sys-title-small-tracking);
+  font-weight: inherit;
+  line-height: inherit;
+  box-sizing: border-box;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  outline: none;
+  text-align: start
+}
+
+.mdc-data-table__row:last-child>.app-mdc-header-cell {
+  border-bottom: none
+}
+
+.app-mdc-cell {
+  border-bottom-color: inherit;
+  border-bottom-width: 1px;
+  border-bottom-style: solid;
+  letter-spacing: var(--mat-sys-body-medium-tracking);
+  line-height: inherit
+}
+
+.mdc-data-table__row:last-child>.app-mdc-cell {
+  border-bottom: none
+}
+
+.app-mdc-footer-cell {
+  letter-spacing: var(--mat-sys-body-medium-tracking)
+}
+
+.app-mdc-detail-cell {
+  border-bottom-color: inherit;
+  border-bottom-style: solid;
+  letter-spacing: var(--mat-sys-body-medium-tracking);
+  border-width: 0px;
+  border-color: var(--mat-sys-outline-variant);
+  white-space: normal;
+
+  &.app-mdc-detail-cell-expanded {
+    border-width: 1px;
+  }
+
+  // The details fill the visible part of the table, and stay in place when the columns are scrolled
+  > app-collapsable {
+    position: sticky;
+    left: 0;
+    // Without the padding of the cell
+    width: calc(100cqi - 32px);
+  }
+}
+
+app-row.app-mdc-row,
+app-header-row.app-mdc-header-row,
+app-footer-row.app-mdc-footer-row {
+  border-bottom: none
+}
+
+.app-mdc-table tbody,
+.app-mdc-table tfoot,
+.app-mdc-table thead,
+.app-mdc-cell,
+.app-mdc-footer-cell,
+.app-mdc-header-row,
+.app-mdc-row,
+.app-mdc-footer-row,
+.app-mdc-table .app-mdc-header-cell {
+  background: inherit;
+}
+
+.app-mdc-table app-header-row.app-mdc-header-row,
+.app-mdc-table app-row.app-mdc-row,
+.app-mdc-table app-footer-row.app-mdc-footer-cell {
+  height: unset
+}
+
+app-header-cell.app-mdc-header-cell,
+app-cell.app-mdc-cell,
+app-footer-cell.app-mdc-footer-cell {
+  align-self: stretch
+}
+
+// Cells inherit row backgrounds, so use opaque colors to prevent sticky cells
+// from blending with the cells they overlap during horizontal scrolling.
+.app-mdc-expandable-row {
+  cursor: pointer;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--mat-sys-surface-variant) 20%, var(--mat-sys-surface));
+  }
+
+  &:active {
+    background-color: var(--mat-sys-surface-variant);
+  }
+}
+
+.app-mdc-expandable-row-expanded {
+  td {
+    border-bottom-width: 0;
+  }
+}
+
+.app-mdc-expandable-row-icon {
+  transition: transform 225ms cubic-bezier(0.4, 0, 0.2, 1);
+  transform: rotate(0deg);
+
+  &.app-mdc-expandable-row-icon-expanded {
+    transform: rotate(180deg);
+  }
+}

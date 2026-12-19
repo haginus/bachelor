@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { map, Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { Enrollment, ImportResponse, ImportSpecification, Paginated, StaffRole, Teacher, User, UserLookupResult, UserType } from '../lib/types';
+import { Enrollment, ImportResponse, ImportSpecification, Paginated, Teacher, User, UserLookupResult, UserType } from '../lib/types';
 import { removeEmptyProperties } from '../lib/utils';
 import { ImportJobsService } from './import-jobs.service';
 
@@ -40,25 +40,16 @@ export class UsersService {
     );
   }
 
-  create(dto: CreateUserDto): Observable<User> {
+  create(dto: SaveUserDto): Observable<User> {
     return this.http.post<User>(this.baseUrl, dto);
   }
 
-  update(id: number, dto: UpdateUserDto): Observable<{ result: User; documentsGenerated: boolean; }> {
+  update(id: number, dto: SaveUserDto): Observable<{ result: User; documentsGenerated: boolean; }> {
     return this.http.put<{ result: User; documentsGenerated: boolean; }>(`${this.baseUrl}/${id}`, dto);
   }
 
-  createEnrollment(userId: number, dto: EnrollmentDto): Observable<Enrollment> {
-    return this.http.post<Enrollment>(`${this.baseUrl}/${userId}/enrollments`, dto);
-  }
-
-  updateEnrollment(userId: number, enrollmentId: number, dto: EnrollmentDto): Observable<EnrollmentUpdateResult> {
-    return this.http.put<EnrollmentUpdateResult>(`${this.baseUrl}/${userId}/enrollments/${enrollmentId}`, dto);
-  }
-
-  /** The overall average is the only detail of an enrollment that is not managed in FMI Identity. */
-  updateGeneralAverage(userId: number, enrollmentId: number, generalAverage: number | null): Observable<EnrollmentUpdateResult> {
-    return this.http.put<EnrollmentUpdateResult>(`${this.baseUrl}/${userId}/enrollments/${enrollmentId}/general-average`, { generalAverage });
+  delete(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/${id}`);
   }
 
   getImportSpecification(role: ImportedRole): Observable<ImportSpecification> {
@@ -114,16 +105,11 @@ export interface UserQueryDto {
   offset?: number;
 }
 
-export type UpdateUserDto = Pick<User, 'title' | 'firstName' | 'lastName' | 'cnp' | 'email'> & {
-  roles?: StaffRole[];
+export type SaveUserDto = Partial<Omit<User, 'id' | 'identityId' | 'validated' | 'fullName' | 'profile' | 'enrollments'>> & {
+  enrollments?: UserEnrollmentDto[];
 };
 
-export type CreateUserDto = UpdateUserDto & {
-  enrollment?: EnrollmentDto;
+export type UserEnrollmentDto = Pick<Enrollment, 'studyProgramId' | 'groupName' | 'promotionYear' | 'enrollmentNumber' | 'enrollmentYear' | 'fundingForm' | 'generalAverage'> & {
+  /** Missing for new enrollments */
+  id?: number;
 };
-
-export type EnrollmentDto = Required<Pick<Enrollment, 'studyProgramId' | 'groupName' | 'promotionYear' | 'enrollmentNumber' | 'enrollmentYear' | 'fundingForm'>> & {
-  generalAverage?: number | null;
-};
-
-type EnrollmentUpdateResult = { result: Enrollment; documentsGenerated: boolean; };

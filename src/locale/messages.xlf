@@ -398,7 +398,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">55</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
@@ -496,7 +496,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">39</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2704093083009355370" datatype="html">
@@ -580,56 +580,56 @@
         <source>diplomă</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6331649003962549688" datatype="html">
         <source>disertație</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6950936925798703909" datatype="html">
         <source>Necăsătorit(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">45</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2539642145870782684" datatype="html">
         <source>Căsătorit(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2517270999636542233" datatype="html">
         <source>Divorțat(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">47</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2288864247444305389" datatype="html">
         <source>Văduv(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1898555401523400393" datatype="html">
         <source>Recăsătorit(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">49</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8203606244896660750" datatype="html">
         <source>Președinte</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">53</context>
+          <context context-type="linenumber">54</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
@@ -640,7 +640,7 @@
         <source>Membru</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">55</context>
+          <context context-type="linenumber">56</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
@@ -1184,6 +1184,10 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/document-viewer-dialog/document-viewer-dialog.component.html</context>
           <context context-type="linenumber">11</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/search-filter/search-filter.component.html</context>
+          <context context-type="linenumber">19</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5089789607316718256" datatype="html">
@@ -1947,6 +1951,43 @@ Studentul va putea apoi să își caute alt profesor.</source>
           <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="1650611554162362589" datatype="html">
+        <source>Căutați...</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/search-bar/search-bar.component.ts</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/table/table.component.ts</context>
+          <context context-type="linenumber">73</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2015658055841719568" datatype="html">
+        <source>Ștergeți filtrul</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/search-filter/search-filter.component.html</context>
+          <context context-type="linenumber">40,41</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/search-filter/search-filter.component.html</context>
+          <context context-type="linenumber">59,60</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7042392350585576735" datatype="html">
+        <source>Aplicați</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/search-filter/search-filter.component.html</context>
+          <context context-type="linenumber">62,63</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/teachers-grid/teachers-grid.component.html</context>
+          <context context-type="linenumber">113,114</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/teachers-grid/teachers-grid.component.ts</context>
+          <context context-type="linenumber">134</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="681174718836245099" datatype="html">
         <source>Platforma de finalizare studii FMI</source>
         <context-group purpose="location">
@@ -2626,6 +2667,13 @@ Studentul va putea apoi să își caute alt profesor.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/user-snippet/user-snippet.component.html</context>
           <context context-type="linenumber">63,64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3430651866915788907" datatype="html">
+        <source>Arătați sau ascundeți detaliile</source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/table/table.component.html</context>
+          <context context-type="linenumber">81</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1963536979268010958" datatype="html">
@@ -3414,17 +3462,6 @@ Studentul va putea apoi să își caute alt profesor.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/teachers-grid/teachers-grid.component.html</context>
           <context context-type="linenumber">111,112</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7042392350585576735" datatype="html">
-        <source>Aplicați</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/teachers-grid/teachers-grid.component.html</context>
-          <context context-type="linenumber">113,114</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/teachers-grid/teachers-grid.component.ts</context>
-          <context context-type="linenumber">134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2000953081559364805" datatype="html">

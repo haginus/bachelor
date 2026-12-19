@@ -1,0 +1,38 @@
+:host {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 16px;
+  background-color: var(--mat-sys-surface-variant);
+  box-shadow: var(--mat-sys-level0);
+  border-radius: 16px;
+  transition: box-shadow 0.2s;
+
+  &:hover {
+    background-color: color-mix(in srgb, var(--mat-sys-surface-variant) 85%, var(--mat-sys-surface));
+    box-shadow: var(--mat-sys-level1);
+  }
+
+  &.focused {
+    background-color: color-mix(in srgb, var(--mat-sys-surface-variant) 70%, var(--mat-sys-surface));
+    box-shadow: var(--mat-sys-level2);
+  }
+
+  input {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    padding: 8px 12px;
+    flex: 1;
+    min-width: 0;
+    font-family: inherit;
+    font-size: 16px;
+    color: var(--mat-sys-on-surface-variant);
+
+    &::placeholder {
+      color: var(--mat-sys-secondary);
+    }
+  }
+}

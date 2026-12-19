@@ -7,7 +7,7 @@ import { MatSort } from '@angular/material/sort';
 import { MatTable } from '@angular/material/table';
 import { firstValueFrom, merge, Subject, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
-import { StudentDialogComponent } from '../../dialogs/student-dialog/student-dialog.component';
+import { UserDialogComponent, UserDialogData } from '../../dialogs/user-dialog/user-dialog.component';
 import { PaperValidationDialogComponent, PaperValidationDialogData } from '../../dialogs/paper-validation-dialog/paper-validation-dialog.component';
 import { DOMAIN_TYPES, PAPER_TYPES, STUDY_FORMS } from '../../../lib/constants';
 import { AreDocumentsUploaded, DocumentMapElement } from '../../../shared/components/paper-document-list/paper-document-list.component';
@@ -15,7 +15,7 @@ import { detailExpand } from '../../../row-animations';
 import { PaperQueryDto, PapersService } from '../../../services/papers.service';
 import { EditPaperComponent } from '../../../shared/components/edit-paper/edit-paper.component';
 import { RequestDocumentReuploadDialogComponent, RequestDocumentReuploadDialogData } from '../../dialogs/request-document-reupload-dialog/request-document-reupload-dialog.component';
-import { Enrollment, Paper, PaperType } from '../../../lib/types';
+import { Paper, PaperType } from '../../../lib/types';
 import { DomainsService } from '../../../services/domains.service';
 import { DocumentReuploadRequestsService } from '../../../services/document-reupload-requests.service';
 import { PaginatedResolverResult } from '../../../lib/resolver-factory';
@@ -276,17 +276,15 @@ export class AdminPapersComponent {
     }
   }
 
-  async openStudentDialog({ userId, id: enrollmentId }: Enrollment, event: any) {
+  async openStudentDialog(userId: number, event: any) {
     event.stopPropagation();
-    const dialogRef = this.dialog.open(StudentDialogComponent, {
-      data: {
-        userId,
-        enrollmentId,
-        mode: 'view'
-      }
+    const dialogRef = this.dialog.open<UserDialogComponent, UserDialogData, boolean>(UserDialogComponent, {
+      data: { userId },
+      width: '800px',
+      maxWidth: 'calc(100vw - 32px)',
+      autoFocus: 'dialog',
     });
-    const result = await firstValueFrom(dialogRef.afterClosed());
-    if(result) {
+    if(await firstValueFrom(dialogRef.afterClosed())) {
       this.refreshResults();
     }
   }

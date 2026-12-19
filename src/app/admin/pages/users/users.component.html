@@ -1,0 +1,147 @@
+<mat-menu #userMenu="matMenu">
+  <ng-template matMenuContent let-user="user">
+    @if (canEdit(user)) {
+      <button mat-menu-item (click)="openDialog(user)">
+        <mat-icon>edit</mat-icon>
+        <span>Editați utilizatorul</span>
+      </button>
+      <button mat-menu-item (click)="resendActivationEmail(user)">
+        <mat-icon>token</mat-icon>
+        <span>Retrimiteți e-mail activare</span>
+      </button>
+    }
+    @for (area of getImpersonationAreas(user); track $index) {
+      <button mat-menu-item (click)="impersonate(user, area)">
+        <mat-icon>people</mat-icon>
+        <span>Impersonare: {{ getAreaDescription(area) }}</span>
+      </button>
+    }
+    @if (isAdmin()) {
+      <button mat-menu-item [matMenuTriggerFor]="logsMenu" [matMenuTriggerData]="{ user }">
+        <mat-icon>history</mat-icon>
+        <span>Vedeți istoricul</span>
+      </button>
+    }
+    @if (canEdit(user)) {
+      <button mat-menu-item [disabled]="!canDelete(user)" (click)="deleteUser(user)">
+        <mat-icon>delete</mat-icon>
+        <span>Ștergeți utilizatorul</span>
+      </button>
+    }
+  </ng-template>
+</mat-menu>
+
+<mat-menu #logsMenu="matMenu">
+  <ng-template matMenuContent let-user="user">
+    <button mat-menu-item appLogLink [filters]="{ byUserId: { matching: [user.id] } }">
+      <mat-icon>history</mat-icon>
+      <span>Acțiuni ale utilizatorului</span>
+    </button>
+    <button mat-menu-item appLogLink [filters]="{ userId: { matching: [user.id] } }">
+      <mat-icon>history</mat-icon>
+      <span>Acțiuni asupra utilizatorului</span>
+    </button>
+    @if (user.roles.includes('admin')) {
+      <button mat-menu-item appLogLink [filters]="{ impersonatedByUserId: { matching: [user.id] } }">
+        <mat-icon>history</mat-icon>
+        <span>Acțiuni impersonate de utilizator</span>
+      </button>
+    }
+  </ng-template>
+</mat-menu>
+
+<mat-menu #importMenu="matMenu">
+  <button mat-menu-item (click)="importStudents()">Studenți</button>
+  <button mat-menu-item (click)="importTeachers()">Profesori</button>
+</mat-menu>
+
+<app-table #table appSort multiTemplateDataRows fullHeight usePagination useSearch syncUrl
+  [queryLoader]="queryLoader"
+  [filters]="filters"
+  [lockedFilters]="lockedFilters()"
+  searchPlaceholder="Căutați după nume sau e-mail..."
+>
+  <ng-container toolbarLeft>
+    <button matButton="filled" (click)="openDialog()">{{ isAdmin() ? 'Adăugați utilizator' : 'Adăugați student' }}</button>
+    @if (isAdmin()) {
+      <button matButton="tonal" [matMenuTriggerFor]="importMenu">
+        <span>Adăugați din .CSV</span>
+        <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+      </button>
+    } @else {
+      <button matButton="tonal" (click)="importStudents()">Adăugați din .CSV</button>
+    }
+  </ng-container>
+  <ng-container toolbarRight>
+    <button mat-icon-button aria-label="Reîncărcați" (click)="table.refresh()">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </ng-container>
+
+  <ng-container appColumnDef="id">
+    <th app-header-cell app-sort-header="id" *appHeaderCellDef>ID</th>
+    <td app-cell *appCellDef="let user">{{ user.id }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="lastName">
+    <th app-header-cell app-sort-header="lastName" *appHeaderCellDef>Nume complet</th>
+    <td app-cell *appCellDef="let user">{{ user.fullName }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="email">
+    <th app-header-cell app-sort-header="email" *appHeaderCellDef>E-mail</th>
+    <td app-cell *appCellDef="let user">{{ user.email }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="roles">
+    <th app-header-cell *appHeaderCellDef>Roluri</th>
+    <td app-cell *appCellDef="let user">{{ user.roles | userRoles }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="enrollments">
+    <th app-header-cell *appHeaderCellDef>Înmatriculări</th>
+    <td app-cell *appCellDef="let user">
+      @for (enrollment of user.enrollments; track enrollment.id) {
+        <div>{{ getEnrollmentDescription(enrollment) }}</div>
+      }
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="offerCount">
+    <th app-header-cell app-sort-header="offerCount" *appHeaderCellDef>Număr oferte</th>
+    <td app-cell *appCellDef="let user">{{ user.offerCount }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="paperCount">
+    <th app-header-cell app-sort-header="paperCount" *appHeaderCellDef>Număr lucrări</th>
+    <td app-cell *appCellDef="let user">{{ user.paperCount }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="actions" stickyEnd>
+    <th app-header-cell *appHeaderCellDef>Acțiuni</th>
+    <td app-cell *appCellDef="let user" (click)="$event.stopPropagation()">
+      <button mat-icon-button aria-label="Acțiuni" [disabled]="!isAdmin() && !canEdit(user)" [matMenuTriggerFor]="userMenu" [matMenuTriggerData]="{ user }">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <ng-container appDetailColumnDef>
+    <td app-detail-cell *appCellDef="let user" [element]="user">
+      @if (table.expandedElement() === user) {
+        <app-user-overview [userId]="user.id" />
+      }
+    </td>
+  </ng-container>
+
+  <tr app-header-row *appHeaderRowDef="displayedColumns()"></tr>
+  <tr app-row app-expandable-row *appRowDef="let user; columns: displayedColumns()" [element]="user"></tr>
+  <tr app-detail-row *appDetailRowDef></tr>
+  <ng-template appNoDataRow>
+    <tr>
+      <td class="no-data" colspan="1000">
+        {{ table.isError() ? 'Utilizatorii nu au putut fi încărcați.' : 'Nu există utilizatori.' }}
+      </td>
+    </tr>
+  </ng-template>
+</app-table>

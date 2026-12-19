@@ -1,0 +1,67 @@
+<button
+  mat-stroked-button
+  [matMenuTriggerFor]="menu"
+  #trigger="matMenuTrigger"
+  class="filter-button"
+  [class.has-value]="hasValue()"
+  [disabled]="!hasValue() && disabled()"
+  (menuOpened)="onMenuOpened()"
+>
+  <mat-icon>{{ icon() }}</mat-icon>
+  <span>{{ label() }}</span>
+  <mat-icon iconPositionEnd>keyboard_arrow_down</mat-icon>
+</button>
+
+<mat-menu #menu="matMenu">
+  <div (click)="$event.stopPropagation()" (keydown)="onMenuKeydown($event)" style="cursor: default;">
+    <div class="menu-header">
+      <h3>{{ name() }}</h3>
+      <button mat-icon-button aria-label="Închideți" i18n-aria-label (click)="trigger.closeMenu()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+    @if(type() === 'select') {
+      <div class="menu-content">
+        <mat-selection-list
+          [multiple]="false"
+          [disabled]="disabled()"
+          [ngModel]="hasValue() ? [value()] : []"
+          (ngModelChange)="setValue($event[0] ?? null)"
+        >
+          @for(option of options(); track option.value) {
+            <mat-list-option [value]="option.value" togglePosition="before">
+              {{ option.label }}
+            </mat-list-option>
+          }
+        </mat-selection-list>
+      </div>
+      <div class="menu-footer">
+        <button matButton [disabled]="!hasValue() || disabled()" (click)="setValue(null)">
+          <span i18n>Ștergeți filtrul</span>
+        </button>
+      </div>
+    } @else {
+      <div class="text-filter">
+        <mat-form-field>
+          <input
+            #textInput
+            matInput
+            [type]="type()"
+            [attr.aria-label]="name()"
+            [disabled]="disabled()"
+            [(ngModel)]="text"
+            (keydown.enter)="setText(text())"
+          />
+        </mat-form-field>
+      </div>
+      <div class="menu-footer">
+        <button matButton [disabled]="!hasValue() || disabled()" (click)="setText('')">
+          <span i18n>Ștergeți filtrul</span>
+        </button>
+        <button matButton [disabled]="disabled()" (click)="setText(text())">
+          <span i18n>Aplicați</span>
+        </button>
+      </div>
+    }
+  </div>
+</mat-menu>

@@ -1,8 +1,8 @@
-import { NgModule } from '@angular/core';
-import { RouterModule, Routes } from '@angular/router';
+import { inject, NgModule } from '@angular/core';
+import { Router, RouterModule, Routes } from '@angular/router';
 import { rolesGuard } from '../guards/roles.guard';
+import { UserType } from '../lib/types';
 import { AdminComponent } from './admin.component';
-import { AdminsComponent } from './pages/admins/admins.component';
 import { CommitteesComponent } from './pages/committees/committees.component';
 import { AdminDomainsComponent } from './pages/domains/domains.component';
 import { PaperAssignComponent } from './pages/paper-assign/paper-assign.component';
@@ -10,16 +10,16 @@ import { AdminPapersComponent } from './pages/papers/papers.component';
 import { ReportsComponent } from './pages/reports/reports.component';
 import { SessionSettingsComponent } from './pages/session-settings/session-settings.component';
 import { SignUpRequestsComponent } from './pages/sign-up-requests/sign-up-requests.component';
-import { AdminStudentsComponent } from './pages/students/students.component';
-import { AdminTeachersComponent } from './pages/teachers/teachers.component';
 import { AdminTopicsComponent } from './pages/topics/topics.component';
 import { sudoModeGuard } from '../guards/sudo-mode.guard';
-import { teachersResolver } from './resolvers/teachers.resolver';
-import { studentsResolver } from './resolvers/students.resolver';
 import { papersResolver } from './resolvers/papers.resolver';
 import { WrittenExamGradesComponent } from './pages/written-exam-grades/written-exam-grades.component';
 import { submissionsResolver } from './resolvers/submissions.resolver';
 import { submissionStatsResolver } from './resolvers/submissions-stats.resolver';
+
+function redirectToUsers(role: UserType) {
+  return inject(Router).createUrlTree(['/admin/users'], { queryParams: { role } });
+}
 
 const routes: Routes = [
   {
@@ -28,30 +28,14 @@ const routes: Routes = [
     runGuardsAndResolvers: 'always',
   },
   {
-    path: 'students',
-    component: AdminStudentsComponent,
-    title: 'Studenți',
-    resolve: {
-      resolverData: studentsResolver,
-    },
-    runGuardsAndResolvers: 'always',
+    path: 'users',
+    loadComponent: () => import('./pages/users/users.component').then(m => m.UsersComponent),
+    title: 'Utilizatori',
   },
-  {
-    path: 'teachers',
-    component: AdminTeachersComponent,
-    canActivate: [rolesGuard('admin')],
-    title: 'Profesori',
-    resolve: {
-      resolverData: teachersResolver,
-    },
-    runGuardsAndResolvers: 'always',
-  },
-  {
-    path: 'admins',
-    component: AdminsComponent,
-    canActivate: [rolesGuard('admin'), sudoModeGuard],
-    title: 'Administratori și secretari',
-  },
+  // The pages that were replaced by the one above
+  { path: 'students', redirectTo: () => redirectToUsers('student') },
+  { path: 'teachers', redirectTo: () => redirectToUsers('teacher') },
+  { path: 'admins', redirectTo: () => redirectToUsers('admin') },
   {
     path: 'sign-up-requests',
     component: SignUpRequestsComponent,

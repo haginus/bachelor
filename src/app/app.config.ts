@@ -1,5 +1,5 @@
-import { ApplicationConfig, importProvidersFrom, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
-import { provideRouter, TitleStrategy, withViewTransitions } from '@angular/router';
+import { ApplicationConfig, importProvidersFrom, inject, LOCALE_ID, provideZoneChangeDetection } from '@angular/core';
+import { isActive, provideRouter, Router, TitleStrategy, ViewTransitionInfo, withViewTransitions } from '@angular/router';
 import { provideAnimations } from '@angular/platform-browser/animations';
 import { routes } from './app.routes';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
@@ -15,10 +15,22 @@ import { authInterceptor } from './interceptors/auth.interceptor';
 import { errorInterceptor } from './interceptors/error.interceptor';
 import { languageInterceptor } from './interceptors/language.interceptor';
 
+/** Changing the filters of a table only changes the query parameters, so the page should not be animated. */
+function skipTransitionOnSamePage({ transition }: ViewTransitionInfo) {
+  const router = inject(Router);
+  const targetUrl = router.currentNavigation()?.finalUrl;
+  const samePage = targetUrl && isActive(targetUrl, router, {
+    paths: 'exact', matrixParams: 'exact', fragment: 'ignored', queryParams: 'ignored',
+  })();
+  if(samePage) {
+    transition.skipTransition();
+  }
+}
+
 export const appConfig: ApplicationConfig = {
   providers: [
     provideZoneChangeDetection(),
-    provideRouter(routes, withViewTransitions()),
+    provideRouter(routes, withViewTransitions({ onViewTransitionCreated: skipTransitionOnSamePage })),
     provideHttpClient(
       withInterceptors([
         languageInterceptor,
