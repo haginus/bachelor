@@ -18,9 +18,11 @@ export class IdentitySignInService {
    * Prepares everything needed to open FMI Identity, because browsers may block windows that are not
    * opened as soon as the user clicks. Returns whether signing in with FMI Identity is available.
    */
-  async prepare(): Promise<boolean> {
-    const url = `${environment.apiUrl}/auth/sign-in/fmi-identity`;
-    const { config } = await firstValueFrom(this.http.get<{ config: IdentitySignInConfig | null }>(url));
+  async prepare(config?: IdentitySignInConfig): Promise<boolean> {
+    if(!config) {
+      const url = `${environment.apiUrl}/auth/sign-in/fmi-identity`;
+      ({ config } = await firstValueFrom(this.http.get<{ config: IdentitySignInConfig | null }>(url)));
+    }
     if(!config) {
       return false;
     }
@@ -39,6 +41,7 @@ export class IdentitySignInService {
       state,
       codeChallenge,
       codeChallengeMethod: 'S256',
+      maxAge: config.maxAge,
     });
     // Each attempt uses its own secrets
     this.preparedRequest = { client, config, ...await this.createSecrets() };
@@ -60,11 +63,13 @@ export class IdentitySignInService {
 
 }
 
-interface IdentitySignInConfig {
+export interface IdentitySignInConfig {
   clientId: string;
   authority: string;
   redirectUri: string;
   scopes: Parameters<ClientApplication['acquireAuthenticationCode']>[0]['scopes'];
+  /** Ask for the password again if it was entered more than this many seconds ago */
+  maxAge?: number;
 }
 
 interface PreparedRequest {

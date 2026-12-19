@@ -28,7 +28,6 @@ import { PaperValidationDialogComponent } from './dialogs/paper-validation-dialo
 import { ReportsComponent } from './pages/reports/reports.component';
 import { SignUpRequestsComponent } from './pages/sign-up-requests/sign-up-requests.component';
 import { SignUpRequestDialogComponent } from './dialogs/sign-up-request-dialog/sign-up-request-dialog.component';
-import { SudoDialogComponent } from './dialogs/sudo-dialog/sudo-dialog.component';
 import { ImportResultDialogComponent } from './dialogs/import-result-dialog/import-result-dialog.component';
 import { NgxJsonViewerModule } from 'ngx-json-viewer';
 import { UploadFileDirective } from '../shared/directives/upload-file.directive';
@@ -75,7 +74,6 @@ const materialDeps = [
     ReportsComponent,
     SignUpRequestsComponent,
     SignUpRequestDialogComponent,
-    SudoDialogComponent,
     ImportResultDialogComponent,
     ImportErrorsDialogComponent,
     WrittenExamGradesComponent,

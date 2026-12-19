@@ -5,6 +5,5 @@ import { firstValueFrom } from "rxjs";
 
 export const sudoModeGuard: CanActivateFn = async (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
   const authService = inject(AuthService);
-  const password = await firstValueFrom(authService.enterSudoMode());
-  return !!password;
+  return firstValueFrom(authService.enterSudoMode());
 }

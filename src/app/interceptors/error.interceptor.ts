@@ -3,6 +3,7 @@ import { HttpContextToken, HttpErrorResponse, HttpInterceptorFn } from "@angular
 import { catchError, from, map } from "rxjs";
 import { MatSnackBar } from "@angular/material/snack-bar";
 import { getErrorMessage } from "../lib/utils";
+import { isSudoRequired } from "./sudo.interceptor";
 
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   if(req.context.get(skipErrorToken)) {
@@ -12,8 +13,10 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   return next(req).pipe(
     catchError(err => from(parseError(err)).pipe(
       map(parsedError => {
-        const message = getErrorMessage(parsedError);
-        snackBar.open(message, undefined, { duration: 6000 });
+        if(!isSudoRequired(parsedError)) {
+          const message = getErrorMessage(parsedError);
+          snackBar.open(message, undefined, { duration: 6000 });
+        }
         throw parsedError;
       })
     ))

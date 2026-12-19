@@ -47,6 +47,7 @@ export class AuthService {
   }
 
   private handleAuthSuccess(res: AuthResponse) {
+    this.sudoService.reset();
     this.accessTokenService.setTokens({
       accessToken: res.accessToken,
       refreshToken: res.refreshToken,
@@ -94,13 +95,13 @@ export class AuthService {
     const url = `${environment.apiUrl}/auth/impersonate/${userId}`;
     // @ts-ignore
     return this.enterSudoMode().pipe(
-      switchMap(password => {
-        if(!password) return of(null);
+      switchMap(isActive => {
+        if(!isActive) return of(null);
         return this.http.post<AuthResponse>(url, area || {});
       }),
       map(res => {
         if(!res) {
-          return { error: { message: "Ați renunțat la intrarea în modul sudo." } };
+          return { error: { message: "Ați renunțat la confirmarea identității." } };
         }
         this.handleAuthSuccess(res);
         return res;
@@ -122,19 +123,12 @@ export class AuthService {
     return this.http.post<{ isSignUp: boolean; email: string; firstName: string; }>(url, { token });
   }
 
-  checkSudoPassword(password: string): Observable<boolean> {
-    const url = `${environment.apiUrl}/auth/sudo`;
-    return this.http.post<any>(url, { password }).pipe(
-      map(res => res.success),
-      catchError(this.handleError("checkSudoPassword", false))
-    );
-  }
-
-  enterSudoMode(): Observable<string> {
+  enterSudoMode(): Observable<boolean> {
     return this.sudoService.enterSudoMode();
   }
 
   _onSignOut() {
+    this.sudoService.reset();
     this.userDataSource.next(undefined);
     this.areasSource.next([]);
     this.router.navigate(["login"]);

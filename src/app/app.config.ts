@@ -13,6 +13,7 @@ import { MAT_FORM_FIELD_DEFAULT_OPTIONS } from '@angular/material/form-field';
 import { CodeEditorModule } from '@ngstack/code-editor';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { errorInterceptor } from './interceptors/error.interceptor';
+import { sudoInterceptor } from './interceptors/sudo.interceptor';
 import { languageInterceptor } from './interceptors/language.interceptor';
 
 /** Changing the filters of a table only changes the query parameters, so the page should not be animated. */
@@ -34,6 +35,7 @@ export const appConfig: ApplicationConfig = {
     provideHttpClient(
       withInterceptors([
         languageInterceptor,
+        sudoInterceptor,
         authInterceptor,
         errorInterceptor
       ])
