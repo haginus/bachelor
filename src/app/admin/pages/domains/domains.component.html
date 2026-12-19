@@ -21,7 +21,12 @@
 
         <ng-container matColumnDef="name">
           <th mat-header-cell *matHeaderCellDef mat-sort-header> Nume </th>
-          <td mat-cell *matCellDef="let row"> {{row.name}} </td>
+          <td mat-cell *matCellDef="let row">
+            {{row.name}}
+            @if (!row.paperType) {
+              <mat-icon class="status-icon warn missing-paper-type" matTooltip="Alegeți tipul lucrării">warning_amber</mat-icon>
+            }
+          </td>
         </ng-container>
 
         <ng-container matColumnDef="type">
@@ -53,8 +58,8 @@
               <mat-icon>mode</mat-icon>
             </button>
             <span
-              [matTooltip]="element.studentCount > 0 ? 'Mutați întâi studenții în alt domeniu.' : 'Ștergeți domeniul' ">
-              <button mat-icon-button (click)="deleteDomain(element.id)" [disabled]="element.studentCount > 0">
+              [matTooltip]="element.identityId ? 'Domeniul este gestionat în FMI Identity.' : element.studentCount > 0 ? 'Mutați întâi studenții în alt domeniu.' : 'Ștergeți domeniul'">
+              <button mat-icon-button (click)="deleteDomain(element.id)" [disabled]="!!element.identityId || element.studentCount > 0">
                 <mat-icon>delete</mat-icon>
               </button>
             </span>

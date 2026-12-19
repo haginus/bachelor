@@ -8,7 +8,7 @@ import { AuthService } from '../../../services/auth.service';
 import { rowAnimation } from '../../../row-animations';
 import { CommitteeFile, CommitteesService } from '../../../services/committees.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { User, Teacher, Committee } from '../../../lib/types';
+import { SessionUser, Teacher, Committee } from '../../../lib/types';
 import { ReportFile, ReportsService } from '../../../services/reports.service';
 import { FilesService } from '../../../services/files.service';
 import { PaperAutoAssignDialogComponent } from '../../dialogs/paper-auto-assign-dialog/paper-auto-assign-dialog.component';
@@ -58,7 +58,7 @@ export class CommitteesComponent {
   committees: Committee[] = [];
 
   performedActions: BehaviorSubject<string> = new BehaviorSubject('');
-  user: User;
+  user: SessionUser;
 
   private mapResult() {
     this.data = this.committees.map(committee => {

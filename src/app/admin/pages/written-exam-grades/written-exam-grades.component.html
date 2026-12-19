@@ -150,13 +150,13 @@
 
       <ng-container matColumnDef="student.fullName">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Nume student </th>
-        <td mat-cell *matCellDef="let row"> {{row.student.fullName}} </td>
+        <td mat-cell *matCellDef="let row"> {{ row.enrollment.user.fullName }} </td>
       </ng-container>
 
       <ng-container matColumnDef="student.domain.name">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Domeniu </th>
         <td mat-cell *matCellDef="let row">
-          {{ row.student.specialization.domain.name }}, {{ DOMAIN_TYPES[row.student.specialization.domain.type] | titlecase }}
+          {{ row.enrollment.studyProgram.domain.name }}, {{ DOMAIN_TYPES[row.enrollment.studyProgram.domain.type] | titlecase }}
         </td>
       </ng-container>
 

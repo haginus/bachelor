@@ -5,8 +5,9 @@ import { Paper } from "../../lib/types";
 export class PaperTitlePipe implements PipeTransform {
   transform (paper: Paper): string {
     let result = '';
-    if(paper.student) {
-      result += `${paper.student.lastName} ${paper.student.firstName}, `;
+    const student = paper.enrollment?.user;
+    if(student) {
+      result += `${student.lastName} ${student.firstName}, `;
     }
     result += paper.title;
     return result;

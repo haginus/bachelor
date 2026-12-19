@@ -9,7 +9,7 @@ import { catchError, debounceTime, map, startWith, switchMap } from 'rxjs/operat
 import { PAPER_TYPES } from '../../../lib/constants';
 import { CommonDialogComponent } from '../../../shared/components/common-dialog/common-dialog.component';
 import { CommitteesService } from '../../../services/committees.service';
-import { Committee, Paper, Specialization } from '../../../lib/types';
+import { Committee, Paper, StudyProgram } from '../../../lib/types';
 import { PapersService } from '../../../services/papers.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -35,7 +35,7 @@ export class PaperAssignComponent implements OnInit {
   committee: Committee;
   memberIds: number[]; // Array to keep member IDs, used to not allow papers from a teacher that is in this committee
   isMasterCommittee: boolean = false;
-  specializations: Specialization[];
+  studyPrograms: StudyProgram[];
 
   isLoadingCommittee: boolean = true;
   isLoadingAssignedPapers: boolean;
@@ -48,7 +48,7 @@ export class PaperAssignComponent implements OnInit {
   paperFilter = new FormGroup({
     title: new FormControl(''),
     type: new FormControl(null),
-    specializationId: new FormControl(null),
+    studyProgramId: new FormControl(null),
     studentName: new FormControl(''),
   });
 
@@ -81,7 +81,7 @@ export class PaperAssignComponent implements OnInit {
       this.memberIds = this.committee.members.map(m => m.teacherId);
       this.isMasterCommittee = this.committee.domains.some(d => d.type == 'master');
       this.isLoadingCommittee = false;
-      this.specializations = this.committee.domains.flatMap(d => d.specializations || []);
+      this.studyPrograms = this.committee.domains.flatMap(d => d.studyPrograms || []);
       this.getLeftPapers();
       this.getRightPapers();
     });

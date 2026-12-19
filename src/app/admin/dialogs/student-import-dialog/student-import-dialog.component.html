@@ -6,11 +6,11 @@
   <form [formGroup]="studentForm" fxLayout="row grid" fxLayoutGap="10px grid">
     <mat-form-field appearance="outline" fxFlex="100">
       <mat-label>Programul de studii</mat-label>
-      <mat-select formControlName="specializationId">
+      <mat-select formControlName="studyProgramId">
         @for (domain of domains$ | async; track domain) {
-          @for (specialization of domain.specializations; track specialization) {
-            <mat-option [value]="specialization.id">
-              <span>{{specialization.name}} ({{ specialization.studyForm.toLocaleUpperCase()}})</span>
+          @for (studyProgram of domain.studyPrograms; track studyProgram) {
+            <mat-option [value]="studyProgram.id">
+              <span>{{studyProgram.name}} ({{ studyProgram.studyForm.toLocaleUpperCase()}})</span>
               <span> - Domeniul {{domain.name}} </span>
               <span>
                 @if (domain.type == 'bachelor') {

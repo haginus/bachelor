@@ -79,7 +79,7 @@ class ChangeTimeDialogComponent {
 }
 
 const byStudentNameCriteria: SortCriterion<ExtendedPaper>[] = [
-  (paper) => paper.student.fullName.toLocaleLowerCase(),
+  (paper) => paper.enrollment.user.fullName.toLocaleLowerCase(),
 ];
 
 const byTeacherNameCriteria: SortCriterion<ExtendedPaper>[] = [
@@ -92,12 +92,12 @@ const autoScheduleSortCriteria: Record<string, SortCriterion<ExtendedPaper>[]> =
   byId: [(paper) => paper.id],
   byStudentName: byStudentNameCriteria,
   byTeacherName: byTeacherNameCriteria,
-  bySpecializationStudent: [
-    (paper) => paper.student.specialization.id,
+  byStudyProgramStudent: [
+    (paper) => paper.enrollment.studyProgram.id,
     ...byStudentNameCriteria,
   ],
-  bySpecializationTeacher: [
-    (paper) => paper.student.specialization.id,
+  byStudyProgramTeacher: [
+    (paper) => paper.enrollment.studyProgram.id,
     ...byTeacherNameCriteria,
   ],
 };

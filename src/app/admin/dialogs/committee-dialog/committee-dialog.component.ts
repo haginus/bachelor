@@ -8,8 +8,8 @@ import { firstValueFrom } from 'rxjs';
 import { dateToDatetimeLocal } from '../../../lib/utils';
 import { CommitteesService } from '../../../services/committees.service';
 import { DomainsService } from '../../../services/domains.service';
-import { TeachersService } from '../../../services/teachers.service';
-import { Committee, CommitteeMember, CommitteeMemberRole, Domain, Teacher } from '../../../lib/types';
+import { UsersService } from '../../../services/users.service';
+import { Committee, CommitteeMember, CommitteeMemberRole, Domain, UserLookupResult } from '../../../lib/types';
 
 @Component({
   selector: 'app-committee-dialog',
@@ -23,15 +23,15 @@ export class CommitteeDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: CommitteeDialogData,
     private readonly committeesService: CommitteesService,
     private readonly domainsService: DomainsService,
-    private readonly teachersService: TeachersService,
+    private readonly usersService: UsersService,
     private dialog: MatDialogRef<CommitteeDialogComponent>,
     private readonly snackBar: MatSnackBar,
   ) { }
 
   isLoading: boolean = false;
   domains: Domain[];
-  teachers: Teacher[] = [];
-  filteredTeachers: Teacher[] = [];
+  teachers: UserLookupResult[] = [];
+  filteredTeachers: UserLookupResult[] = [];
   selectedDomainType: string = null;
 
   teacherNameMatcher = new TeacherNameMatcher();
@@ -78,7 +78,7 @@ export class CommitteeDialogComponent implements OnInit {
     }
 
     // Get teachers for filtering
-    this.teachersService.findAll({ limit: 1000 }).subscribe(result => {
+    this.usersService.lookupTeachers({ limit: 1000 }).subscribe(result => {
       this.teachers = result.rows;
       this.filteredTeachers = this._filterTeachers(null);
     });
@@ -105,7 +105,7 @@ export class CommitteeDialogComponent implements OnInit {
   }
 
   // If committeeCreation is true, the function will init empty fields
-  addMember(member?: { role: CommitteeMemberRole; teacherId?: number; teacher?: Teacher }, committeeCreation: boolean = false) {
+  addMember(member?: { role: CommitteeMemberRole; teacherId?: number; teacher?: UserLookupResult }, committeeCreation: boolean = false) {
     let name: string;
     if (committeeCreation) {
       name = null;
@@ -160,7 +160,7 @@ export class CommitteeDialogComponent implements OnInit {
   }
 
   // Handle value change event of teacher name control
-  handleValueChange(value: string | Teacher, formGroup: FormGroup) {
+  handleValueChange(value: string | UserLookupResult, formGroup: FormGroup) {
     if (typeof value == "string") { // if the value is string
       formGroup.get('teacherId').setValue(null); // set the id to null so `name` will be matched with error by the matcher
       formGroup.get('name').markAsUntouched(); // mark as untouched so the error doen't show until user leaves focus of control
@@ -173,7 +173,7 @@ export class CommitteeDialogComponent implements OnInit {
     }
   }
 
-  private _filterTeachers(value: string): Teacher[] {
+  private _filterTeachers(value: string): UserLookupResult[] {
     const filterValue = value ? value.toLowerCase() : '';
     const takenIds = new Set(this.formMembers.value.map(member => member.teacherId));
 

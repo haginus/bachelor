@@ -14,6 +14,14 @@
 
 @if (data.mode == 'edit' || data.mode == 'create') {
   <mat-dialog-content class="mat-typography">
+    @if (isLinked) {
+      <div class="tip-card rounded">
+        <mat-icon class="tip-icon">info</mat-icon>
+        <div class="tip-card-content">
+          Numele, tipul și programele de studii ale acestui domeniu sunt gestionate în FMI Identity.
+        </div>
+      </div>
+    }
     <form [formGroup]="editDomainForm" autocomplete="off">
       <mat-form-field appearance="outline" subscriptSizing="fixed">
         <mat-label>Nume domeniu</mat-label>
@@ -51,10 +59,10 @@
       <mat-slide-toggle formControlName="hasWrittenExam" color="primary">
         Probă scrisă
       </mat-slide-toggle>
-      <div formArrayName="specializations">
+      <div formArrayName="studyPrograms">
         <h3>Programe de studii</h3>
-        @for (specialization of formSpecializations.controls; track specialization; let i = $index) {
-          <mat-card class="specialization-card" [formGroupName]="i">
+        @for (studyProgram of formStudyPrograms.controls; track studyProgram; let i = $index) {
+          <mat-card class="study-program-card" [formGroupName]="i">
             <div fxLayout="row grid" fxLayoutGap="12px grid">
               <mat-form-field appearance="outline" fxFlex="100">
                 <mat-label>Nume program de studiu</mat-label>
@@ -90,13 +98,13 @@
             </div>
             <span
               class="delete-button"
-              [matTooltip]="specialization.get('studentNumber')?.value > 0 ? 'Mutați întâi studenții la alt program de studiu.' : ''"
+              [matTooltip]="studyProgram.get('studentNumber')?.value > 0 ? 'Mutați întâi studenții la alt program de studiu.' : ''"
             >
               <button
                 matButton="outlined"
                 color="warn"
-                (click)="$event.preventDefault(); removeSpecialization(i)"
-                [disabled]="specialization.get('studentNumber')?.value > 0"
+                (click)="$event.preventDefault(); removeStudyProgram(i)"
+                [disabled]="studyProgram.get('studentNumber')?.value > 0 || studyProgram.get('name').disabled"
               >
                 <mat-icon>delete</mat-icon>
                 <span>Ștergeți</span>
@@ -105,7 +113,7 @@
           </mat-card>
         }
         <div fxLayout="column" fxLayoutAlign="center center">
-          <button mat-stroked-button (click)="$event.preventDefault(); addSpecialization()">
+          <button mat-stroked-button (click)="$event.preventDefault(); addStudyProgram()">
             Adăugați program de studiu
           </button>
         </div>

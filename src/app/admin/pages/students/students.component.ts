@@ -7,19 +7,17 @@ import { MatSort } from '@angular/material/sort';
 import { ActivatedRoute, Router } from '@angular/router';
 import { BehaviorSubject, firstValueFrom, merge, of as observableOf, Subject, Subscription } from 'rxjs';
 import { catchError, debounceTime, filter, map, startWith, switchMap } from 'rxjs/operators';
-import { StudentDialogComponent } from '../../dialogs/new-student-dialog/student-dialog.component';
-import { StudentDeleteDialogComponent } from '../../dialogs/student-delete-dialog/student-delete-dialog.component';
+import { StudentDialogComponent } from '../../dialogs/student-dialog/student-dialog.component';
 import { StudentImportDialogComponent } from '../../dialogs/student-import-dialog/student-import-dialog.component';
 import { AuthService } from '../../../services/auth.service';
 import { DOMAIN_TYPES } from '../../../lib/constants';
 import { rowAnimation } from '../../../row-animations';
-import { Domain, Student, User } from '../../../lib/types';
-import { StudentsService } from '../../../services/students.service';
+import { Domain, SessionUser, User } from '../../../lib/types';
 import { DomainsService } from '../../../services/domains.service';
 import { UsersService } from '../../../services/users.service';
 import { PaginatedResolverResult } from '../../../lib/resolver-factory';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { removeEmptyProperties } from '../../../lib/utils';
+import { getAreaPath, removeEmptyProperties } from '../../../lib/utils';
 
 @Component({
   selector: 'app-students',
@@ -56,9 +54,9 @@ export class AdminStudentsComponent {
       this.studentFilterDebounced.patchValue(this.resolverData.params, { emitEvent: false });
       const filterValue = this.getFilterValue();
       if(filterValue.domainId) {
-        this.studentFilter.get("specializationId").enable();
+        this.studentFilter.get("studyProgramId").enable();
       } else {
-        this.studentFilter.get("specializationId").disable();
+        this.studentFilter.get("studyProgramId").disable();
       }
       if(Object.keys(removeEmptyProperties(filterValue)).length > 0) {
         this.showFilters = true;
@@ -98,21 +96,21 @@ export class AdminStudentsComponent {
     });
   }
 
-  user: User;
+  user: SessionUser;
 
-  resolverData!: PaginatedResolverResult<Student, ReturnType<typeof this.getFilterValue> & { sortBy?: string; sortDirection?: 'asc' | 'desc' }>;
-  displayedColumns: string[] = ['status', 'id', 'lastName', 'firstName', 'domain', 'group', 'promotion', 'email', 'actions'];
+  resolverData!: PaginatedResolverResult<User, ReturnType<typeof this.getFilterValue> & { sortBy?: string; sortDirection?: 'asc' | 'desc' }>;
+  displayedColumns: string[] = ['status', 'id', 'lastName', 'firstName', 'domain', 'groupName', 'promotionYear', 'email', 'actions'];
 
   domains: Domain[] = [];
 
   studentFilter = new FormGroup({
     domainId: new FormControl<number | undefined>(undefined, { nonNullable: true }),
-    specializationId: new FormControl<number | undefined>(undefined, { nonNullable: true }),
+    studyProgramId: new FormControl<number | undefined>(undefined, { nonNullable: true }),
   });
 
   studentFilterDebounced = new FormGroup({
-    group: new FormControl<string | undefined>(undefined, { nonNullable: true }),
-    promotion: new FormControl<string | undefined>(undefined, { nonNullable: true }),
+    groupName: new FormControl<string | undefined>(undefined, { nonNullable: true }),
+    promotionYear: new FormControl<number | undefined>(undefined, { nonNullable: true }),
     lastName: new FormControl<string | undefined>(undefined, { nonNullable: true }),
     firstName: new FormControl<string | undefined>(undefined, { nonNullable: true }),
     email: new FormControl<string | undefined>(undefined, { nonNullable: true }),
@@ -151,7 +149,7 @@ export class AdminStudentsComponent {
     const dialogRef = this.dialog.open(StudentDialogComponent, {
       data: {
         mode: "view",
-        user,
+        userId: user.id,
       }
     });
     if(await firstValueFrom(dialogRef.afterClosed())) {
@@ -163,7 +161,7 @@ export class AdminStudentsComponent {
     let dialogRef = this.dialog.open(StudentDialogComponent, {
       data: {
         mode: "edit",
-        user,
+        userId: user.id,
       }
     });
     if(await firstValueFrom(dialogRef.afterClosed())) {
@@ -171,28 +169,24 @@ export class AdminStudentsComponent {
     }
   }
 
-  async deleteStudent(user: User) {
-    let dialogRef = this.dialog.open(StudentDeleteDialogComponent, {
-      data: user,
-    });
-    const deleteObservable = await firstValueFrom(dialogRef.afterClosed());
-    if(!deleteObservable) return;
-    try {
-      await firstValueFrom(deleteObservable);
-      this.performedActions.next("studentDeleted");
-      this.snackbar.open("Studentul a fost șters.");
-    } catch(err) {}
-  }
-
   async resendActivationCode(student: User) {
     await firstValueFrom(this.usersService.sendActivationEmail(student.id));
     this.snackbar.open("Link de activare trimis.");
   }
 
+  /** Whether the student has confirmed every enrollment in the list */
+  isValidated(student: User) {
+    return student.enrollments.every(enrollment => enrollment.validated);
+  }
+
   async impersonateStudent(student: User) {
-    const result = await firstValueFrom(this.auth.impersonateUser(student.id));
+    // With several enrollments, the area is chosen after the session starts
+    const area = student.enrollments.length === 1
+      ? { type: 'student' as const, enrollmentId: student.enrollments[0].id }
+      : undefined;
+    const result = await firstValueFrom(this.auth.impersonateUser(student.id, area));
     if(!result.error) {
-      this.router.navigate(['student']);
+      this.router.navigate([getAreaPath(result.user)]);
     }
   }
 
@@ -209,20 +203,20 @@ export class AdminStudentsComponent {
     })
   }
 
-  get domainSpecializations() {
+  get domainStudyPrograms() {
     const domainId = this.studentFilter.get("domainId").value;
     if(!domainId) return [];
     const domain = this.domains.find(domain => domain.id == domainId);
-    return domain?.specializations || [];
+    return domain?.studyPrograms || [];
   }
 
   handleFilterDomainChange(value: number) {
-    const specializationControl = this.studentFilter.get("specializationId");
+    const studyProgramControl = this.studentFilter.get("studyProgramId");
     if(value) {
-      specializationControl.setValue(undefined);
-      specializationControl.enable();
+      studyProgramControl.setValue(undefined);
+      studyProgramControl.enable();
     } else {
-      specializationControl.disable();
+      studyProgramControl.disable();
     }
   }
 

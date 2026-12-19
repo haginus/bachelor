@@ -4,10 +4,6 @@
       <mat-icon>mode</mat-icon>
       <span>Editați studentul</span>
     </button>
-    <button mat-menu-item (click)="deleteStudent(student)">
-      <mat-icon>delete</mat-icon>
-      <span>Ștergeți studentul</span>
-    </button>
     <button mat-menu-item (click)="resendActivationCode(student)">
       <mat-icon>token</mat-icon>
       <span>Retrimiteți e-mail activare</span>
@@ -74,11 +70,11 @@
           </mat-form-field>
           <mat-form-field appearance="outline" fxFlex="50">
             <mat-label>Program de studiu</mat-label>
-            <mat-select formControlName="specializationId" name="specializationId">
+            <mat-select formControlName="studyProgramId" name="studyProgramId">
               <mat-option [value]="null">-- Oricare --</mat-option>
-              @for (specialization of domainSpecializations; track specialization) {
-                <mat-option [value]="specialization.id">
-                  {{ specialization.name }} ({{ specialization.studyForm.toLocaleUpperCase() }})
+              @for (studyProgram of domainStudyPrograms; track studyProgram.id) {
+                <mat-option [value]="studyProgram.id">
+                  {{ studyProgram.name }} ({{ studyProgram.studyForm.toLocaleUpperCase() }})
                 </mat-option>
               }
             </mat-select>
@@ -87,11 +83,11 @@
         <ng-container [formGroup]="studentFilterDebounced">
           <mat-form-field appearance="outline" fxFlex="50">
             <mat-label>Grupă</mat-label>
-            <input matInput type="number" formControlName="group" name="group" />
+            <input matInput type="number" formControlName="groupName" name="group" />
           </mat-form-field>
           <mat-form-field appearance="outline" fxFlex="50">
             <mat-label>Promoție</mat-label>
-            <input matInput type="number" formControlName="promotion" name="promotion" />
+            <input matInput type="number" formControlName="promotionYear" name="promotion" />
           </mat-form-field>
           <mat-form-field appearance="outline" fxFlex="50">
             <mat-label>Nume</mat-label>
@@ -121,12 +117,12 @@
       <ng-container matColumnDef="status">
         <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let row">
-          @if (!row.validated) {
+          @if (!isValidated(row)) {
             <mat-icon class="status-icon warn" matTooltip="Cont neactivat">
               pending
             </mat-icon>
           }
-          @if (row.validated) {
+          @if (isValidated(row)) {
             <mat-icon class="status-icon done" matTooltip="Cont activat">
               verified_user
             </mat-icon>
@@ -156,24 +152,28 @@
       <ng-container matColumnDef="domain">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Domeniu </th>
         <td mat-cell *matCellDef="let row">
-          <span>{{row.specialization.domain.name}}</span>
-          @if (row.specialization.domain.type == 'bachelor') {
-            <span>, Licență</span>
-          }
-          @if (row.specialization.domain.type == 'master') {
-            <span>, Master</span>
+          @for (enrollment of row.enrollments; track enrollment.id) {
+            <div>{{ enrollment.studyProgram.domain.name }}, {{ DOMAIN_TYPES[enrollment.studyProgram.domain.type] | titlecase }}</div>
           }
         </td>
       </ng-container>
 
-      <ng-container matColumnDef="group">
+      <ng-container matColumnDef="groupName">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Grupă </th>
-        <td mat-cell *matCellDef="let row"> {{row.group}} </td>
+        <td mat-cell *matCellDef="let row">
+          @for (enrollment of row.enrollments; track enrollment.id) {
+            <div>{{ enrollment.groupName }}</div>
+          }
+        </td>
       </ng-container>
 
-      <ng-container matColumnDef="promotion">
+      <ng-container matColumnDef="promotionYear">
         <th mat-header-cell *matHeaderCellDef mat-sort-header> Promoție </th>
-        <td mat-cell *matCellDef="let row"> {{row.promotion}} </td>
+        <td mat-cell *matCellDef="let row">
+          @for (enrollment of row.enrollments; track enrollment.id) {
+            <div>{{ enrollment.promotionYear }}</div>
+          }
+        </td>
       </ng-container>
 
       <ng-container matColumnDef="actions">

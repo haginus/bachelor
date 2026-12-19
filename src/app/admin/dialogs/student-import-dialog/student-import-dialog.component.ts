@@ -2,7 +2,7 @@ import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ImportDialogComponent } from '../../abstract/import-dialog.component';
-import { StudentsService } from '../../../services/students.service';
+import { UsersService } from '../../../services/users.service';
 import { DomainsService } from '../../../services/domains.service';
 import { ImportResult } from '../../../lib/types';
 
@@ -14,20 +14,20 @@ import { ImportResult } from '../../../lib/types';
 })
 export class StudentImportDialogComponent extends ImportDialogComponent {
 
-  private readonly studentsService = inject(StudentsService);
+  private readonly usersService = inject(UsersService);
   private readonly domainsService = inject(DomainsService);
 
   domains$ = this.domainsService.findAll();
 
   studentForm = new FormGroup({
-    specializationId: new FormControl(null, [Validators.required]),
+    studyProgramId: new FormControl(null, [Validators.required]),
   });
 
-  protected override specification$ = this.studentsService.getImportSpecification();
+  protected override specification$ = this.usersService.getImportSpecification('student');
 
   protected override uploadFile(file: File) {
-    const specializationId = this.studentForm.value.specializationId!;
-    return this.studentsService.import(file, specializationId);
+    const studyProgramId = this.studentForm.value.studyProgramId!;
+    return this.usersService.importStudents(file, studyProgramId);
   }
 
 }

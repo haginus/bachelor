@@ -4,10 +4,10 @@ import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { PAPER_TYPES } from '../../../lib/constants';
 import { DomainsService } from '../../../services/domains.service';
-import { firstValueFrom } from 'rxjs';
-import { Domain, DomainType, PaperType, Specialization, StudyForm } from '../../../lib/types';
+import { firstValueFrom, map } from 'rxjs';
+import { Domain, DomainType, PaperType, StudyForm, StudyProgram } from '../../../lib/types';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { AdminsService } from '../../../services/admins.service';
+import { UsersService } from '../../../services/users.service';
 
 @Component({
   selector: 'app-domain-dialog',
@@ -20,63 +20,63 @@ export class AdminDomainDialogComponent implements OnInit {
   constructor(
     @Inject(MAT_DIALOG_DATA) public data: DomainDialogData,
     private domains: DomainsService,
-    private readonly adminsService: AdminsService,
+    private readonly usersService: UsersService,
     private dialogRef: MatDialogRef<AdminDomainDialogComponent>,
     private snackbar: MatSnackBar
   ) {}
 
   isLoading = false;
-  secretaries = toSignal(this.adminsService.findAll({ type: 'secretary' }));
+  secretaries = toSignal(this.usersService.findAll({ role: 'secretary', limit: 1000 }).pipe(map(({ rows }) => rows)));
 
   editDomainForm = new FormGroup({
     name: new FormControl<string>(this.data.domain?.name || '', { validators: [Validators.required], nonNullable: true }),
     type: new FormControl<DomainType>(this.data.domain?.type || 'bachelor', { validators: [Validators.required], nonNullable: true }),
-    paperType: new FormControl<PaperType>(this.data.domain?.paperType || 'bachelor', { validators: [Validators.required], nonNullable: true }),
+    paperType: new FormControl<PaperType | null>(this.data.domain ? this.data.domain.paperType : 'bachelor', { validators: [Validators.required], nonNullable: true }),
     hasWrittenExam: new FormControl<boolean>(this.data.domain?.hasWrittenExam || false, { nonNullable: true }),
-    specializations: new FormArray([])
+    studyPrograms: new FormArray([])
   });
 
   PAPER_TYPES = PAPER_TYPES;
 
-  get formSpecializations() { return this.editDomainForm.get("specializations") as FormArray }
+  get formStudyPrograms() { return this.editDomainForm.get("studyPrograms") as FormArray }
 
   ngOnInit(): void {
     if(this.data.mode == 'edit') {
-      let specializations = this.data.domain.specializations;
+      let studyPrograms = this.data.domain.studyPrograms;
 
-      specializations.forEach(specialization => {
-        this.addSpecialization(specialization);
+      studyPrograms.forEach(studyProgram => {
+        this.addStudyProgram(studyProgram);
       });
+
+      if(this.isLinked) {
+        this.editDomainForm.controls.name.disable();
+        this.editDomainForm.controls.type.disable();
+      }
     }
   }
 
-  addSpecialization(specialization?: Specialization) {
+  get isLinked() {
+    return !!this.data.domain?.identityId;
+  }
+
+  addStudyProgram(studyProgram?: StudyProgram) {
     let group = new FormGroup({
-      id: new FormControl<number | undefined>(specialization?.id, { nonNullable: true }),
-      name: new FormControl<string>(specialization?.name, { validators: [Validators.required], nonNullable: true }),
-      catalogName: new FormControl<string>(specialization?.catalogName || '', { nonNullable: true }),
-      studyYears: new FormControl(specialization?.studyYears, { validators: [Validators.required, Validators.min(1)], nonNullable: true }),
-      studyForm: new FormControl<StudyForm>(specialization?.studyForm || 'if', { validators: [Validators.required], nonNullable: true }),
-      secretaryId: new FormControl<number | null>(specialization?.secretary?.id || null, { nonNullable: true }),
-      studentNumber: new FormControl((specialization?.studentCount ?? 0), { nonNullable: true })
+      id: new FormControl<number | undefined>(studyProgram?.id, { nonNullable: true }),
+      name: new FormControl<string>(studyProgram?.name, { validators: [Validators.required], nonNullable: true }),
+      catalogName: new FormControl<string>(studyProgram?.catalogName || '', { nonNullable: true }),
+      studyYears: new FormControl(studyProgram?.studyYears, { validators: [Validators.required, Validators.min(1)], nonNullable: true }),
+      studyForm: new FormControl<StudyForm>(studyProgram?.studyForm || 'if', { validators: [Validators.required], nonNullable: true }),
+      secretaryId: new FormControl<number | null>(studyProgram?.secretary?.id || null, { nonNullable: true }),
+      studentNumber: new FormControl((studyProgram?.studentCount ?? 0), { nonNullable: true })
     });
-    this.formSpecializations.push(group);
+    if(studyProgram?.identityId) {
+      [group.controls.name, group.controls.studyYears, group.controls.studyForm].forEach(control => control.disable());
+    }
+    this.formStudyPrograms.push(group);
   }
 
-  removeSpecialization(index: number) {
-    this.formSpecializations.removeAt(index);
-  }
-
-  private getDomainFormValue(): Domain {
-    let domain = this.editDomainForm.value as Domain;
-    domain.specializations = domain.specializations.map(spec => { // remove id attribute
-      let newSpec: any = { name: spec.name, studyYears: spec.studyYears };
-      if(spec.id != null) {
-        newSpec.id = spec.id;
-      }
-      return newSpec;
-    });
-    return domain;
+  removeStudyProgram(index: number) {
+    this.formStudyPrograms.removeAt(index);
   }
 
   async saveDomain() {

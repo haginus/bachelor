@@ -1,0 +1,77 @@
+@if(user(); as user) {
+  <main class="dashboard">
+    <header class="greeting">
+      <h1 i18n>Bună, {{ user.firstName }}</h1>
+      @if(areas().length > 0) {
+        <p i18n>Alegeți zona în care doriți să intrați.</p>
+      } @else {
+        <p i18n>
+          Contul dvs. este pregătit, dar nu aveți încă acces la nicio zonă.
+          Dacă sunteți student și nu vă vedeți înmatriculările, contactați administrația pentru a le asocia contului dvs.
+        </p>
+      }
+    </header>
+
+    <div class="areas">
+      @if(adminArea(); as area) {
+        <section class="area-card" aria-labelledby="admin-heading">
+          <div class="card-heading">
+            <span class="area-icon"><mat-icon>{{ AREA_ICONS.admin }}</mat-icon></span>
+            <h2 id="admin-heading" i18n>Administrator</h2>
+          </div>
+          <p i18n>Gestionați utilizatorii, lucrările, comisiile și sesiunea de examinare.</p>
+          <button matButton="filled" [disabled]="isEntering()" (click)="enter(area)">
+            <span i18n>Intrați în zona de administrare</span>
+          </button>
+        </section>
+      }
+      @if(secretaryArea(); as area) {
+        <section class="area-card" aria-labelledby="secretary-heading">
+          <div class="card-heading">
+            <span class="area-icon"><mat-icon>{{ AREA_ICONS.secretary }}</mat-icon></span>
+            <h2 id="secretary-heading" i18n>Secretar</h2>
+          </div>
+          <p i18n>Gestionați studenții și dosarele de înscriere.</p>
+          <button matButton="filled" [disabled]="isEntering()" (click)="enter(area)">
+            <span i18n>Intrați în zona secretariatului</span>
+          </button>
+        </section>
+      }
+      @if(teacherArea(); as area) {
+        <section class="area-card" aria-labelledby="teacher-heading">
+          <div class="card-heading">
+            <span class="area-icon"><mat-icon>{{ AREA_ICONS.teacher }}</mat-icon></span>
+            <h2 id="teacher-heading" i18n>Profesor</h2>
+          </div>
+          <p i18n>Gestionați ofertele, lucrările pe care le coordonați și comisiile din care faceți parte.</p>
+          <button matButton="filled" [disabled]="isEntering()" (click)="enter(area)">
+            <span i18n>Intrați în zona profesorului</span>
+          </button>
+        </section>
+      }
+      @if(studentAreas().length > 0) {
+        <section class="area-card" aria-labelledby="student-heading">
+          <div class="card-heading">
+            <span class="area-icon"><mat-icon>{{ AREA_ICONS.student }}</mat-icon></span>
+            <h2 id="student-heading" i18n>Student</h2>
+          </div>
+          <p i18n>Alegeți înmatricularea pentru care doriți să continuați.</p>
+          <ul class="choices">
+            @for(area of studentAreas(); track area.enrollmentId) {
+              <li>
+                <button type="button" class="choice" [disabled]="isEntering()" (click)="enter(area)">
+                  <span class="choice-text">
+                    <strong>{{ area.enrollment.studyProgram.name }}</strong>
+                    <span class="detail">{{ STUDY_FORMS[area.enrollment.studyProgram.studyForm] }}</span>
+                    <span class="detail" i18n>Grupa {{ area.enrollment.groupName }} · Promoția {{ area.enrollment.promotionYear }}</span>
+                  </span>
+                  <mat-icon>arrow_forward</mat-icon>
+                </button>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </div>
+  </main>
+}

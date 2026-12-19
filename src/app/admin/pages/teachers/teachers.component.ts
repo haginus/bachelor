@@ -6,17 +6,15 @@ import { MatSort } from '@angular/material/sort';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom, lastValueFrom, merge, Subject } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
-import { AdminTeacherDeleteDialogComponent } from '../../dialogs/teacher-delete-dialog/teacher-delete-dialog.component';
-import { AdminTeacherDialogComponent } from '../../dialogs/teacher-dialog/teacher-dialog.component';
+import { StaffDialogComponent, StaffDialogData } from '../../dialogs/staff-dialog/staff-dialog.component';
 import { AuthService } from '../../../services/auth.service';
 import { FormControl, FormGroup } from '@angular/forms';
-import { Teacher } from '../../../lib/types';
+import { Teacher, User } from '../../../lib/types';
 import { UsersService } from '../../../services/users.service';
 import { PaginatedResolverResult } from '../../../lib/resolver-factory';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { removeEmptyProperties } from '../../../lib/utils';
 import { StandardImportDialogComponent } from '../../abstract/import-dialog.component';
-import { TeachersService } from '../../../services/teachers.service';
 
 @Component({
   selector: 'app-admin-teachers',
@@ -29,7 +27,6 @@ export class AdminTeachersComponent {
   constructor(
     private readonly destroyRef: DestroyRef,
     private readonly usersService: UsersService,
-    private readonly teachersService: TeachersService,
     private readonly auth: AuthService,
     private readonly route: ActivatedRoute,
     private readonly router: Router,
@@ -118,12 +115,9 @@ export class AdminTeachersComponent {
     this.showFilters = !this.showFilters;
   }
 
-  openTeacherDialog(mode: 'view' | 'edit' | 'create', teacher?: Teacher) {
-    const dialogRef = this.dialog.open(AdminTeacherDialogComponent, {
-      data: {
-        mode,
-        data: teacher
-      }
+  openTeacherDialog(mode: StaffDialogData['mode'], teacher?: Teacher) {
+    const dialogRef = this.dialog.open<StaffDialogComponent, StaffDialogData, User>(StaffDialogComponent, {
+      data: { mode, user: teacher, roles: ['teacher'] }
     });
 
     dialogRef.afterClosed().subscribe(result => {
@@ -145,28 +139,13 @@ export class AdminTeachersComponent {
     this.openTeacherDialog('edit', teacher);
   }
 
-  deleteTeacher(teacher: Teacher) {
-    let dialogRef = this.dialog.open(AdminTeacherDeleteDialogComponent, {
-      data: teacher
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result) {
-        result.subscribe(() => {
-          this.snackbar.open("Profesor șters.");
-          this.performedActions.next("teacherDeleted");
-        })
-      }
-    })
-  }
-
   async resendActivationCode(teacherId: number) {
     await firstValueFrom(this.usersService.sendActivationEmail(teacherId));
     this.snackbar.open("Link de activare trimis.");
   }
 
   impersonateTeacher(teacherId: number) {
-    this.auth.impersonateUser(teacherId).subscribe(result => {
+    this.auth.impersonateUser(teacherId, { type: 'teacher', enrollmentId: null }).subscribe(result => {
       if(!result.error) {
         this.router.navigate(['teacher']);
       }
@@ -182,8 +161,8 @@ export class AdminTeachersComponent {
       data: {
         title: 'Adăugare profesori din .CSV',
         description: 'Încărcați un fișier CSV conform specificațiilor.',
-        specification$: this.teachersService.getImportSpecification(),
-        uploadFile: (file: File) => this.teachersService.import(file),
+        specification$: this.usersService.getImportSpecification('teacher'),
+        uploadFile: (file: File) => this.usersService.importTeachers(file),
       }
     });
     if(await firstValueFrom(dialogRef.afterClosed())) {

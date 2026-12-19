@@ -1,0 +1,169 @@
+@if (isLoading) {
+  <app-loading type="spinner" color="primary"></app-loading>
+}
+@switch (mode) {
+  @case('create') {
+    <h2 mat-dialog-title>Adăugați student</h2>
+  }
+  @case ('edit') {
+    <h2 mat-dialog-title>Editați student</h2>
+  }
+  @case ('addEnrollment') {
+    <h2 mat-dialog-title>Adăugați înmatriculare</h2>
+  }
+  @case ('view') {
+    <h2 mat-dialog-title>Vizualizare student</h2>
+  }
+}
+<mat-dialog-content class="mat-typography" [class.mode-view]="mode === 'view'">
+  @if (isLinked) {
+    <div class="tip-card rounded">
+      <mat-icon class="tip-icon">info</mat-icon>
+      <div class="tip-card-content">
+        Datele acestui student sunt gestionate în FMI Identity. Aici îi puteți edita doar media generală.
+      </div>
+    </div>
+  } @else if (mode === 'addEnrollment') {
+    <div class="tip-card rounded">
+      <mat-icon class="tip-icon">info</mat-icon>
+      <div class="tip-card-content">
+        Înmatricularea va fi adăugată utilizatorului cu acest e-mail. Datele personale ale acestuia nu se vor schimba.
+      </div>
+    </div>
+  } @else if (mode === 'edit' && user && !canEditDetails) {
+    <div class="tip-card rounded">
+      <mat-icon class="tip-icon">info</mat-icon>
+      <div class="tip-card-content">
+        Acest student are și alte roluri în platformă. Datele personale îi pot fi editate doar de către un administrator.
+      </div>
+    </div>
+  }
+  <form class="field-group" [formGroup]="detailsForm">
+    <div fxLayout="row grid" fxLayoutGap="10px grid">
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Nume</mat-label>
+        <input matInput type="text" formControlName="lastName" name="studentLastName">
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Prenume</mat-label>
+        <input matInput type="text" formControlName="firstName" name="studentFirstName">
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>CNP</mat-label>
+        <input matInput type="text" formControlName="cnp" name="studentCNP">
+        <mat-error>{{ detailsForm.controls.cnp.errors?.['CNPValidator']?.message }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>E-mail</mat-label>
+        <input matInput type="email" formControlName="email" name="studentEmail">
+        @if (emailChanged) {
+          <mat-hint class="warning">
+            E-mail modificat. Utilizatorul va avea noi credențiale.
+          </mat-hint>
+        }
+        @if (detailsForm.controls.email.hasError('emailUnique')) {
+          <mat-error>
+            Acest e-mail este deja folosit.
+            @if (mode === 'create') {
+              Apăsați <a class="link" (click)="addEnrollmentToExistingUser()">aici</a> pentru a adăuga înmatricularea utilizatorului existent.
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+    </div>
+  </form>
+  @if (mode !== 'addEnrollment' && user?.enrollments.length > 1) {
+    <mat-form-field class="enrollment-select" appearance="outline">
+      <mat-label>Înmatriculare</mat-label>
+      <mat-select [value]="enrollment" (valueChange)="selectEnrollment($event)" [disabled]="enrollmentForm.dirty">
+        @for (enrollment of user.enrollments; track enrollment.id) {
+          <mat-option [value]="enrollment">
+            {{ getEnrollmentDescription(enrollment) }}{{ enrollment.graduatedAt ? ' · Absolvită' : '' }}
+          </mat-option>
+        }
+      </mat-select>
+      @if (enrollmentForm.dirty) {
+        <mat-hint>Salvați modificările pentru a alege altă înmatriculare.</mat-hint>
+      }
+    </mat-form-field>
+  }
+  <form class="field-group" [formGroup]="enrollmentForm">
+    <div fxLayout="row grid" fxLayoutGap="10px grid">
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Domeniu</mat-label>
+        <mat-select formControlName="domainId">
+          @for (domain of domains; track domain.id) {
+            <mat-option [value]="domain.id">
+              {{ domain.name }} ({{ DOMAIN_TYPES[domain.type] | titlecase }})
+            </mat-option>
+          }
+        </mat-select>
+        @if (isLoadingDomains) {
+          <mat-spinner class="select-spinner" [diameter]="24"></mat-spinner>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Programul de studii</mat-label>
+        <mat-select formControlName="studyProgramId">
+          @for (studyProgram of studyPrograms; track studyProgram.id) {
+            <mat-option [value]="studyProgram.id">
+              {{ studyProgram.name }} ({{ studyProgram.studyForm.toLocaleUpperCase() }})
+            </mat-option>
+          }
+        </mat-select>
+        @if (isLoadingDomains) {
+          <mat-spinner class="select-spinner" [diameter]="24"></mat-spinner>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Număr matricol</mat-label>
+        <input matInput type="text" formControlName="enrollmentNumber" name="studentEnrollmentNumber">
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Forma de finanțare</mat-label>
+        <mat-select formControlName="fundingForm">
+          <mat-option value="budget">Buget</mat-option>
+          <mat-option value="tax">Taxă</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Grupă</mat-label>
+        <input matInput type="text" formControlName="groupName" name="studentGroup">
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Promoție</mat-label>
+        <input matInput type="text" formControlName="promotionYear" name="studentPromotion">
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Anul înmatriculării</mat-label>
+        <input matInput type="text" formControlName="enrollmentYear" name="studentEnrollmentYear">
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Media generală</mat-label>
+        <input matInput type="text" formControlName="generalAverage" name="studentGeneralAverage">
+      </mat-form-field>
+    </div>
+  </form>
+  @if (user) {
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title>Date necesare înscrierii</mat-panel-title>
+      </mat-expansion-panel-header>
+      <app-user-details [user]="user" />
+    </mat-expansion-panel>
+  }
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  @if (mode === 'view') {
+    <button mat-button mat-dialog-close>Închideți</button>
+    @if (user && !isLinked) {
+      <button mat-button (click)="addEnrollment()">Adăugați înmatriculare</button>
+    }
+    <button mat-button (click)="switchToEdit()" [disabled]="!user">Editați studentul</button>
+  } @else {
+    <button mat-button mat-dialog-close>Anulați</button>
+    <button mat-button (click)="save()" [disabled]="isInvalid || isLoading">
+      {{ mode === 'edit' ? 'Salvați' : 'Adăugați' }}
+    </button>
+  }
+</mat-dialog-actions>

@@ -2,7 +2,7 @@
 <mat-dialog-content>
   <p i18n class="paper-description">
     Titlu lucrare: <b>{{ paper.title }}</b> <br>
-    Student: <b>{{ paper.student.fullName }} </b> <br>
+    Student: <b>{{ paper.enrollment.user.fullName }} </b> <br>
     Profesor coordonator: <b>{{ paper.teacher.fullName }} </b>
   </p>
   <form [formGroup]="gradeForm" fxLayout="row grid" fxLayoutGap="6px grid">

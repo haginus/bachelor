@@ -10,7 +10,7 @@ import { MatListModule } from '@angular/material/list';
 import { UserProfileEditorComponent } from '../../../shared/components/user-profile-editor/user-profile-editor.component';
 import { MatButtonModule } from '@angular/material/button';
 import { firstValueFrom } from 'rxjs';
-import { Teacher } from '../../../lib/types';
+import { SessionUser } from '../../../lib/types';
 
 @Component({
   selector: 'teacher-setup',
@@ -34,14 +34,14 @@ export class TeacherSetupComponent implements OnInit {
   loadingUser: boolean = true;
   loadingValidation: boolean = true;
 
-  user!: Teacher;
+  user!: SessionUser;
 
   async ngOnInit() {
-    this.user = await firstValueFrom(this.auth.getUserData()) as Teacher;
+    this.user = await firstValueFrom(this.auth.getUserData());
     if(!this.user.validated) {
       this.loadingUser = false;
     } else {
-      this.router.navigate(['dashboard']);
+      this.router.navigate(['teacher']);
     }
   }
 
@@ -59,7 +59,7 @@ export class TeacherSetupComponent implements OnInit {
     this.loadingValidation = true;
     try {
       await firstValueFrom(this.auth.validateUser());
-      this.router.navigate(['dashboard']);
+      this.router.navigate(['teacher']);
     } finally {
       this.loadingValidation = false;
     }

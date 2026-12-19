@@ -20,13 +20,12 @@ import { UserSnippetComponent } from '../../../shared/components/user-snippet/us
 import { AsyncPipe } from '@angular/common';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatSelectModule } from '@angular/material/select';
-import { StudentsService } from '../../../services/students.service';
 import { DomainsService } from '../../../services/domains.service';
-import { isTeacher, Student, Teacher, Topic } from '../../../lib/types';
+import { Enrollment, isTeacher, Topic, User, UserLookupResult } from '../../../lib/types';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { PapersService } from '../../../services/papers.service';
 import { AuthService } from '../../../services/auth.service';
-import { TeachersService } from '../../../services/teachers.service';
+import { UsersService } from '../../../services/users.service';
 
 @Component({
   selector: 'app-add-paper',
@@ -56,8 +55,7 @@ export class AddPaperComponent {
   constructor(
     private readonly authService: AuthService,
     private readonly domainsService: DomainsService,
-    private readonly studentsService: StudentsService,
-    private readonly teachersService: TeachersService,
+    private readonly usersService: UsersService,
     private readonly topicsService: TopicsService,
     private readonly papersService: PapersService,
     private dialog: MatDialogRef<AddPaperComponent>,
@@ -86,10 +84,10 @@ export class AddPaperComponent {
       debounceTime(500),
       switchMap((query) => {
         this.isLoadingStudents = true;
-        return this.studentsService.findAll({ ...query, limit: 15 });
+        return this.usersService.findAll({ ...query, role: 'student', limit: 15 });
       })
     ).subscribe(results => {
-      this.studentResults = results.rows;
+      this.studentResults = results.rows.flatMap(user => user.enrollments.map(enrollment => ({ ...enrollment, user })));
       this.isLoadingStudents = false;
     });
     this.authService.userData.pipe(
@@ -100,11 +98,11 @@ export class AddPaperComponent {
             debounceTime(500),
             switchMap((query) => {
               this.isLoadingTeachers = true;
-              return this.teachersService.findAll({ ...query, limit: 15 });
+              return this.usersService.lookupTeachers({ ...query, limit: 15 });
             })
           );
         }
-        return of({ rows: [] });
+        return of({ rows: [] as UserLookupResult[] });
       }),
       takeUntilDestroyed()
     ).subscribe(results => {
@@ -137,20 +135,19 @@ export class AddPaperComponent {
   });
 
   teacherLookupForm = new FormGroup({
-    firstName: new FormControl(""),
-    lastName: new FormControl(""),
-    email: new FormControl(""),
+    search: new FormControl(""),
   });
 
-  selectedStudentControl = new FormControl<Student[]>([], [Validators.required, Validators.minLength(1)]);
-  selectedTeacherControl = new FormControl<Teacher[]>([], [Validators.required, Validators.minLength(1)]);
+  selectedStudentControl = new FormControl<StudentEnrollment[]>([], [Validators.required, Validators.minLength(1)]);
+  selectedTeacherControl = new FormControl<(UserLookupResult | User)[]>([], [Validators.required, Validators.minLength(1)]);
 
   isSubmitting = false;
   isLoadingStudents = false;
   isLoadingTeachers = false;
 
-  studentResults: Student[] = [];
-  teacherResults: Teacher[] = [];
+  /** Students are listed once for each enrollment */
+  studentResults: StudentEnrollment[] = [];
+  teacherResults: UserLookupResult[] = [];
   domains = this.domainsService.findAll();
 
   selectedTopics: Topic[] = [];
@@ -170,10 +167,10 @@ export class AddPaperComponent {
         topicIds = [...topicIds, ...topics.map(topic => topic.id)];
       }
       const { title, description } = this.paperForm.value;
-      const studentId = this.selectedStudentControl.value?.[0]?.id;
+      const enrollmentId = this.selectedStudentControl.value?.[0]?.id;
       const teacherId = this.selectedTeacherControl.value?.[0]?.id;
       const paper = await firstValueFrom(
-        this.papersService.create({ title, description, topicIds, studentId, teacherId })
+        this.papersService.create({ title, description, topicIds, enrollmentId, teacherId })
       );
       this.dialog.close(paper);
       this.snackbar.open($localize`Lucrarea a fost salvată.`);
@@ -261,13 +258,15 @@ export class AddPaperComponent {
   }
 
   get resultedPaper() {
-    const student = this.selectedStudentControl.value?.[0];
+    const enrollment = this.selectedStudentControl.value?.[0];
     const teacher = this.selectedTeacherControl.value?.[0];
     return {
       ...this.paperForm.value,
-      student,
+      enrollment,
       teacher,
     }
   }
 
 }
+
+type StudentEnrollment = Enrollment & { user: User; };

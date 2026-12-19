@@ -1,0 +1,11 @@
+<div class="wrapper" matRipple>
+  <div class="area-icon">
+    <mat-icon>{{ icon() }}</mat-icon>
+  </div>
+  <div class="area-details">
+    <div class="first-row">{{ title() }}</div>
+    @if(description()) {
+      <div class="second-row">{{ description() }}</div>
+    }
+  </div>
+</div>

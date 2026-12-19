@@ -86,7 +86,7 @@ export class TeacherCommitteePapersComponent implements OnInit, AfterViewInit {
     'id',
     'title',
     'type',
-    'specialization',
+    'studyProgram',
     'student',
     'teacher',
     'scheduledGrading'
@@ -151,10 +151,10 @@ export class TeacherCommitteePapersComponent implements OnInit, AfterViewInit {
   ngAfterViewInit(): void {
     this.dataSource.sortingDataAccessor = (paper, property) => {
       switch (property) {
-        case 'specialization':
-          return paper.student.specialization.id;
+        case 'studyProgram':
+          return paper.enrollment.studyProgram.name;
         case 'student':
-          return paper.student.fullName;
+          return paper.enrollment.user.fullName;
         case 'teacher':
           return paper.teacher.fullName;
         default:

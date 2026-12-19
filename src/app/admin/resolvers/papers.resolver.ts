@@ -12,7 +12,7 @@ export const papersResolver = createPaginatedResolver({
       sortDirection: parseSortDirectionParam(params['sortDirection']),
       type: parseEnumParam(params['type'], ['bachelor', 'diploma', 'master']),
       domainId: parseIntParam(params['domainId']),
-      specializationId: parseIntParam(params['specializationId']),
+      studyProgramId: parseIntParam(params['studyProgramId']),
       title: params['title'],
       studentName: params['studentName'],
       submitted: parseBooleanParam(params['submitted']) ?? true,

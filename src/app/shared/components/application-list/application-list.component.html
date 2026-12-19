@@ -21,7 +21,7 @@
     </mat-card-header>
     <mat-card-content>
       @if(mode === 'teacher') {
-        <app-user-snippet i18n [user]="application.student">Student</app-user-snippet>
+        <app-user-snippet i18n [user]="application.enrollment.user" [enrollment]="application.enrollment">Student</app-user-snippet>
       } @else if(mode === 'student') {
         <app-user-snippet i18n [user]="application.offer.teacher">Profesor</app-user-snippet>
       }

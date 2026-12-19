@@ -68,11 +68,11 @@
         </mat-form-field>
         <mat-form-field appearance="outline" fxFlex="100">
           <mat-label>Specializare student</mat-label>
-          <mat-select formControlName="specializationId">
+          <mat-select formControlName="studyProgramId">
             <mat-option [value]="null">--</mat-option>
-            @for (specialization of specializations; track specialization) {
-              <mat-option [value]="specialization.id">
-                {{ specialization.name }}
+            @for (studyProgram of studyPrograms; track studyProgram.id) {
+              <mat-option [value]="studyProgram.id">
+                {{ studyProgram.name }}
               </mat-option>
             }
           </mat-select>
@@ -110,7 +110,7 @@
     }
   </div>
   <div class="paper-authors">
-    <div>Student: {{ paper.student?.lastName }} {{ paper.student?.firstName }}</div>
+    <div>Student: {{ paper.enrollment.user.lastName }} {{ paper.enrollment.user.firstName }}</div>
     <div>Profesor: {{ paper.teacher?.lastName }} {{ paper.teacher?.firstName }}</div>
     @if (teacherIsInCommittee(paper.teacherId)) {
       <i class="warn-text">Profesorul coordonator face parte din

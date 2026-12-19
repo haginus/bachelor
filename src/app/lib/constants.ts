@@ -1,4 +1,4 @@
-import { CivilState, CommitteeMemberRole } from "./types";
+import { CivilStatus, CommitteeMemberRole, StaffRole, UserType } from "./types";
 
 export const DEFAULT_TITLE = $localize`Finalizare studii`;
 
@@ -26,19 +26,28 @@ export const USER_TYPES = {
   secretary: $localize`secretar`,
 };
 
+export const STAFF_ROLES: StaffRole[] = ['teacher', 'secretary', 'admin'];
+
+export const AREA_ICONS = {
+  student: 'school',
+  teacher: 'history_edu',
+  secretary: 'folder_shared',
+  admin: 'admin_panel_settings',
+} as const satisfies Record<UserType, string>;
+
 export const PAPER_TYPES = {
   bachelor: $localize`licență`,
   diploma: $localize`diplomă`,
   master: $localize`disertație`,
 };
 
-export const CIVIL_STATE = {
+export const CIVIL_STATUS = {
   not_married: $localize`Necăsătorit(ă)`,
   married: $localize`Căsătorit(ă)`,
   divorced: $localize`Divorțat(ă)`,
   widow: $localize`Văduv(ă)`,
   re_married: $localize`Recăsătorit(ă)`,
-} as const satisfies Record<CivilState, string>;
+} as const satisfies Record<CivilStatus, string>;
 
 export const COMMITTEE_MEMBER_ROLE = {
   president: $localize`Președinte`,

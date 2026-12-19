@@ -6,7 +6,8 @@ import { combineLatest, firstValueFrom, Observable, of, ReplaySubject } from 'rx
 import { catchError, first, map, switchMap, take, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { SudoService } from './sudo.service';
-import { Profile, SessionSettings, SignUpRequest, User, UserExtraData } from '../lib/types';
+import { Profile, SessionArea, SessionSettings, SessionUser, SignUpRequest, UserArea } from '../lib/types';
+import { getCurrentEnrollment } from '../lib/utils';
 import { AccessTokenService } from './access-token.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -23,13 +24,13 @@ export class AuthService {
     private readonly sudoService: SudoService,
   ) {
     if(this.isSignedIn()) {
-      combineLatest([this.getUserData(), this.getAlternativeIdentities()]).pipe(takeUntilDestroyed()).subscribe(([user, alternativeIdentities]) => {
+      combineLatest([this.getUserData(), this.getAreas()]).pipe(takeUntilDestroyed()).subscribe(([user, areas]) => {
         this.userDataSource.next(user);
-        this.alternativeIdentitiesSource.next(alternativeIdentities);
+        this.areasSource.next(areas);
       });
     } else {
       this.userDataSource.next(undefined);
-      this.alternativeIdentitiesSource.next([]);
+      this.areasSource.next([]);
     }
     this.getSessionSettings().pipe(first()).subscribe(settings => {
       this.sessionSettingsSource.next(settings);
@@ -51,7 +52,7 @@ export class AuthService {
       refreshToken: res.refreshToken,
     });
     this.userDataSource.next(res.user);
-    this.alternativeIdentitiesSource.next(res.alternativeIdentities || []);
+    this.areasSource.next(res.areas);
     return res;
   }
 
@@ -63,6 +64,14 @@ export class AuthService {
     );
   }
 
+  signInWithIdentity(code: string, codeVerifier: string): Observable<AuthResponse> {
+    const url = `${environment.apiUrl}/auth/sign-in/fmi-identity`;
+    return this.http.post<AuthResponse>(url, { code, codeVerifier }).pipe(
+      map(res => this.handleAuthSuccess(res)),
+      catchError(this.handleAuthError('signInWithIdentity'))
+    );
+  }
+
   signInWithTokenAndChangePassword(token: string, newPassword: string): Observable<AuthResponse> {
     const url = `${environment.apiUrl}/auth/sign-in/token`;
     return this.http.post<AuthResponse>(url, { token, newPassword }).pipe(
@@ -71,21 +80,23 @@ export class AuthService {
     );
   }
 
-  switchUser(userId: number): Observable<AuthResponse> {
-    const url = `${environment.apiUrl}/auth/switch/${userId}`;
-    return this.http.post<AuthResponse>(url, {}).pipe(
+  /** Enters one of the areas the user has access to. */
+  switchArea({ type, enrollmentId }: SessionArea): Observable<AuthResponse> {
+    const url = `${environment.apiUrl}/auth/switch`;
+    return this.http.post<AuthResponse>(url, { type, enrollmentId }).pipe(
       map(res => this.handleAuthSuccess(res)),
-      catchError(this.handleAuthError('switchUser'))
+      catchError(this.handleAuthError('switchArea'))
     );
   }
 
-  impersonateUser(userId: number): Observable<AuthResponse> {
+  /** If no area is given, users with several areas start without one. */
+  impersonateUser(userId: number, area?: SessionArea): Observable<AuthResponse> {
     const url = `${environment.apiUrl}/auth/impersonate/${userId}`;
     // @ts-ignore
     return this.enterSudoMode().pipe(
       switchMap(password => {
         if(!password) return of(null);
-        return this.http.post<AuthResponse>(url, {});
+        return this.http.post<AuthResponse>(url, area || {});
       }),
       map(res => {
         if(!res) {
@@ -125,7 +136,7 @@ export class AuthService {
 
   _onSignOut() {
     this.userDataSource.next(undefined);
-    this.alternativeIdentitiesSource.next([]);
+    this.areasSource.next([]);
     this.router.navigate(["login"]);
   }
 
@@ -149,35 +160,24 @@ export class AuthService {
     );
   }
 
-  userDataSource: ReplaySubject<User | undefined> = new ReplaySubject<User | undefined>(1);
+  userDataSource: ReplaySubject<SessionUser | undefined> = new ReplaySubject<SessionUser | undefined>(1);
   userData = this.userDataSource.asObservable();
-  alternativeIdentitiesSource: ReplaySubject<User[]> = new ReplaySubject<User[]>(1);
-  alternativeIdentities = this.alternativeIdentitiesSource.asObservable();
+  areasSource: ReplaySubject<UserArea[]> = new ReplaySubject<UserArea[]>(1);
+  /** Every area the user has access to, including the current one */
+  areas = this.areasSource.asObservable();
 
-  getUserData(): Observable<User | undefined> {
+  getUserData(): Observable<SessionUser | undefined> {
     const url = `${environment.apiUrl}/auth/user`;
-    return this.http.get<User>(url).pipe(
+    return this.http.get<SessionUser>(url).pipe(
       catchError(this.handleUserError('getUserData'))
     );
   }
 
-  getAlternativeIdentities(): Observable<User[]> {
-    const url = `${environment.apiUrl}/auth/alternative-identities`;
-    return this.http.get<User[]>(url).pipe(
-      catchError(this.handleError('getAlternativeIdentities', []))
+  getAreas(): Observable<UserArea[]> {
+    const url = `${environment.apiUrl}/auth/areas`;
+    return this.http.get<UserArea[]>(url).pipe(
+      catchError(this.handleError('getAreas', []))
     );
-  }
-
-  getUserExtraData(userId: number | 'me' = 'me'): Observable<UserExtraData | null> {
-    const url = `${environment.apiUrl}/users/${userId}/extra-data`;
-    return this.http.get<UserExtraData>(url).pipe(
-      catchError(this.handleError('getUserExtraData', null))
-    );
-  }
-
-  updateUserExtraData(userId: number, data: UserExtraData) {
-    const url = `${environment.apiUrl}/users/${userId}/extra-data`;
-    return this.http.put<{ result: UserExtraData; documentsGenerated: boolean; }>(url, data);
   }
 
   sessionSettingsSource: ReplaySubject<SessionSettings> = new ReplaySubject<SessionSettings>(1);
@@ -210,7 +210,11 @@ export class AuthService {
     return this.http.post<void>(url, { topicIds }).pipe(
       tap(() => {
         firstValueFrom(this.userData).then(user => {
-          (user as User).validated = true;
+          if(user.type === 'student') {
+            getCurrentEnrollment(user).validated = true;
+          } else {
+            user.validated = true;
+          }
           this.userDataSource.next(user);
         });
       }),
@@ -228,7 +232,7 @@ export class AuthService {
     return this.http.patch<Profile>(url, formData).pipe(
       tap(profile => {
         this.userData.pipe(take(1)).subscribe(user => { // change
-          (user as User).profile = profile;
+          user.profile = profile;
           this.userDataSource.next(user);
         });
       }),
@@ -237,7 +241,7 @@ export class AuthService {
   }
 
   private handleUserError(result?: any) {
-    return (error: HttpErrorResponse): Observable<User | undefined> => {
+    return (error: HttpErrorResponse): Observable<SessionUser | undefined> => {
       if(result == "getUserData") {
         this.accessTokenService.removeTokens();
       }
@@ -264,7 +268,7 @@ export class AuthService {
 interface AuthResponse {
   accessToken?: string;
   refreshToken?: string;
-  user?: User;
-  alternativeIdentities?: User[];
+  user?: SessionUser;
+  areas?: UserArea[];
   error?: string;
 }

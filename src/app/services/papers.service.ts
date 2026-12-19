@@ -68,6 +68,11 @@ export class PapersService {
     return this.http.put<{ result: Paper; documentsGenerated: boolean; }>(url, paper);
   }
 
+  /** Generates the registration documents from the student's current details. */
+  generateDocuments(paperId: number) {
+    return this.http.post<Paper>(`${this.apiUrl}/${paperId}/generate-documents`, {});
+  }
+
   validate(paperId: number, validationDto: ValidatePaperDto) {
     return this.http.post<Paper>(`${this.apiUrl}/${paperId}/validate`, validationDto);
   }
@@ -98,7 +103,7 @@ export interface PaperQueryDto {
   title?: string;
   type?: PaperType;
   domainId?: number;
-  specializationId?: number;
+  studyProgramId?: number;
   studentName?: string;
   minified?: boolean;
 }
@@ -111,7 +116,7 @@ type UpdatePaperDto = {
 }
 
 type CreatePaperDto = UpdatePaperDto & {
-  studentId: number;
+  enrollmentId: number;
   teacherId: number;
 }
 

@@ -7,7 +7,7 @@ import { MatSort } from '@angular/material/sort';
 import { MatTable } from '@angular/material/table';
 import { firstValueFrom, merge, Subject, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
-import { StudentDialogComponent } from '../../dialogs/new-student-dialog/student-dialog.component';
+import { StudentDialogComponent } from '../../dialogs/student-dialog/student-dialog.component';
 import { PaperValidationDialogComponent, PaperValidationDialogData } from '../../dialogs/paper-validation-dialog/paper-validation-dialog.component';
 import { DOMAIN_TYPES, PAPER_TYPES, STUDY_FORMS } from '../../../lib/constants';
 import { AreDocumentsUploaded, DocumentMapElement } from '../../../shared/components/paper-document-list/paper-document-list.component';
@@ -15,7 +15,7 @@ import { detailExpand } from '../../../row-animations';
 import { PaperQueryDto, PapersService } from '../../../services/papers.service';
 import { EditPaperComponent } from '../../../shared/components/edit-paper/edit-paper.component';
 import { RequestDocumentReuploadDialogComponent, RequestDocumentReuploadDialogData } from '../../dialogs/request-document-reupload-dialog/request-document-reupload-dialog.component';
-import { Paper, PaperType } from '../../../lib/types';
+import { Enrollment, Paper, PaperType } from '../../../lib/types';
 import { DomainsService } from '../../../services/domains.service';
 import { DocumentReuploadRequestsService } from '../../../services/document-reupload-requests.service';
 import { PaginatedResolverResult } from '../../../lib/resolver-factory';
@@ -56,12 +56,12 @@ export class AdminPapersComponent {
       this.resolverData = data['resolverData'];
     });
     this.paperFilterForm.get("domainId").valueChanges.pipe(takeUntilDestroyed()).subscribe(domainId => {
-      const specializationControl = this.paperFilterForm.get("specializationId")!;
+      const studyProgramControl = this.paperFilterForm.get("studyProgramId")!;
       if(domainId) {
-        specializationControl.enable();
+        studyProgramControl.enable();
       } else {
-        specializationControl.disable();
-        specializationControl.setValue(null);
+        studyProgramControl.disable();
+        studyProgramControl.setValue(null);
       }
     });
     afterNextRender(() => {
@@ -69,9 +69,9 @@ export class AdminPapersComponent {
       this.paperFilterDebouncedForm.patchValue(this.resolverData.params, { emitEvent: false });
       const filterValue = this.getFilterValue();
       if(filterValue.domainId) {
-        this.paperFilterForm.get("specializationId").enable();
+        this.paperFilterForm.get("studyProgramId").enable();
       } else {
-        this.paperFilterForm.get("specializationId").disable();
+        this.paperFilterForm.get("studyProgramId").disable();
       }
       if(JSON.stringify(removeEmptyProperties(filterValue)) !== JSON.stringify({ submitted: true })) {
         this.showFilters = true;
@@ -137,7 +137,7 @@ export class AdminPapersComponent {
     assigned: new FormControl<boolean>(null),
     type: new FormControl<PaperType>(null),
     domainId: new FormControl<number>(null),
-    specializationId: new FormControl<number>(null),
+    studyProgramId: new FormControl<number>(null),
   });
 
   paperFilterDebouncedForm = new FormGroup({
@@ -166,13 +166,13 @@ export class AdminPapersComponent {
 
   async submitPaper(paper: ExtendedPaper, submit = true) {
     paper.isLoading = true;
-    const submissionId = paper.student.submission.id;
+    const submissionId = paper.enrollment.submission.id;
     const action = submit
       ? this.submissionsService.submit(submissionId)
       : this.submissionsService.unsubmit(submissionId);
     try {
       const submission = await firstValueFrom(action);
-      paper.student.submission = submission;
+      paper.enrollment.submission = submission;
       this.snackbar.open(submit ? 'Studentul a fost înscris în această sesiune.' : 'Studentul a fost retras din această sesiune.');
     } finally {
       paper.isLoading = false;
@@ -198,6 +198,17 @@ export class AdminPapersComponent {
         }
       }
     });
+  }
+
+  async generateDocuments(paper: ExtendedPaper) {
+    paper.isLoading = true;
+    try {
+      const { documents, requiredDocuments } = await firstValueFrom(this.papersService.generateDocuments(paper.id));
+      Object.assign(paper, { documents, requiredDocuments });
+      this.snackbar.open('Documentele sunt actualizate.');
+    } finally {
+      paper.isLoading = false;
+    }
   }
 
   async handleReuploadRequestEvent(paper: Paper, event: { document: DocumentMapElement; reuploadRequested: boolean }) {
@@ -231,7 +242,7 @@ export class AdminPapersComponent {
       const dialog = this.dialog.open<PaperValidationDialogComponent, PaperValidationDialogData>(PaperValidationDialogComponent, {
         data: {
           areDocumentsUploaded: paper.documentsUploaded,
-          generalAverage: paper.student.generalAverage
+          generalAverage: paper.enrollment.generalAverage
         }
       });
       generalAverage = await firstValueFrom(dialog.afterClosed());
@@ -246,7 +257,7 @@ export class AdminPapersComponent {
       if(!validate) {
         paper.committee = null;
       } else {
-        paper.student.generalAverage = generalAverage;
+        paper.enrollment.generalAverage = generalAverage;
       }
       this.snackbar.open(validate ? "Lucrare validată" : "Lucrare invalidată" );
     } finally {
@@ -265,11 +276,12 @@ export class AdminPapersComponent {
     }
   }
 
-  async openStudentDialog(id: number, event: any) {
+  async openStudentDialog({ userId, id: enrollmentId }: Enrollment, event: any) {
     event.stopPropagation();
     const dialogRef = this.dialog.open(StudentDialogComponent, {
       data: {
-        userId: id,
+        userId,
+        enrollmentId,
         mode: 'view'
       }
     });
@@ -302,7 +314,7 @@ export class AdminPapersComponent {
     const dialogRef = this.dialog.open<CommonDialogComponent, CommonDialogData, boolean>(CommonDialogComponent, {
       data: {
         title: 'Rupeți asocierea?',
-        content: `Sunteți sigur că doriți să rupeți asocierea dintre ${paper.student.fullName} și ${paper.teacher?.fullName}?`,
+        content: `Sunteți sigur că doriți să rupeți asocierea dintre ${paper.enrollment.user.fullName} și ${paper.teacher?.fullName}?`,
         actions: [
           { name: 'Anulați', value: false },
           { name: 'Rupeți asocierea', value: true },

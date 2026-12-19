@@ -16,10 +16,10 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { LoaderService } from './services/loader.service';
-import { IdentityListItemComponent } from "./shared/components/identity-list-item/identity-list-item.component";
+import { AreaListItemComponent } from "./shared/components/area-list-item/area-list-item.component";
 import { ApiUrlPipe } from './shared/pipes/api-url';
-import { getUserDescription } from './lib/utils';
-import { isStudent, SessionSettings, User } from './lib/types';
+import { getAreaPath, getCurrentEnrollment, getUserDescription, isSameArea } from './lib/utils';
+import { Enrollment, SessionSettings, SessionUser, UserArea } from './lib/types';
 import { MatTooltip } from "@angular/material/tooltip";
 import { AppControlsComponent } from './shared/components/app-controls/app-controls.component';
 import { DEFAULT_TITLE } from './lib/constants';
@@ -43,7 +43,7 @@ const SideWidth = 800;
     MatProgressBarModule,
     RouterModule,
     ProblemReportButtonComponent,
-    IdentityListItemComponent,
+    AreaListItemComponent,
     ApiUrlPipe,
     MatTooltip,
   ],
@@ -63,8 +63,10 @@ export class AppComponent implements OnInit {
     private loader: LoaderService,
   ) {}
 
-  user: User | undefined = undefined;
-  alternativeIdentities: User[] = [];
+  user: SessionUser | undefined = undefined;
+  currentEnrollment: Enrollment | undefined = undefined;
+  /** Areas the user can switch to */
+  otherAreas: UserArea[] = [];
   sessionSettings: SessionSettings;
   loading = true;
   loadingRoute = false;
@@ -120,10 +122,11 @@ export class AppComponent implements OnInit {
       }
     })
 
-    combineLatest([this.auth.userData, this.auth.alternativeIdentities, this.auth.sessionSettings]).subscribe(([user, alternativeIdentities, settings]) => {
+    combineLatest([this.auth.userData, this.auth.areas, this.auth.sessionSettings]).subscribe(([user, areas, settings]) => {
       this.loading = false;
       this.user = user;
-      this.alternativeIdentities = alternativeIdentities;
+      this.currentEnrollment = getCurrentEnrollment(user);
+      this.otherAreas = areas.filter(area => !user || !isSameArea(area, user));
       this.sessionSettings = settings;
       if(settings == null) {
         this.backendDown = true;
@@ -143,10 +146,10 @@ export class AppComponent implements OnInit {
     this.auth.signOut().subscribe();
   }
 
-  switchUser(user: User) {
-    this.auth.switchUser(user.id).subscribe(res => {
+  switchArea(area: UserArea) {
+    this.auth.switchArea(area).subscribe(res => {
       if(!res.error) {
-        this.router.navigate([user.type], { onSameUrlNavigation: 'reload' });
+        this.router.navigate([getAreaPath(area)], { onSameUrlNavigation: 'reload' });
       }
     });
   }
@@ -167,6 +170,5 @@ export class AppComponent implements OnInit {
     window.location.reload();
   }
 
-  isStudent = isStudent;
   getUserDescription = getUserDescription;
 }

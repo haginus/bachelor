@@ -25,6 +25,18 @@ export const routes: Routes = [
     data: { hideDrawer: true, hideToolbar: true, animate: false }
   },
   {
+    path: 'callbacks/fmi-identity',
+    loadComponent: () => import('./shared/components/identity-callback/identity-callback.component').then(m => m.IdentityCallbackComponent),
+    data: { hideDrawer: true, hideToolbar: true, animate: false },
+  },
+  {
+    path: 'dashboard',
+    loadComponent: () => import('./dashboard/dashboard.component').then(m => m.DashboardComponent),
+    title: $localize`Alegeți zona`,
+    data: { hideDrawer: true },
+    canActivate: [signedInGuard],
+  },
+  {
     path: 'admin',
     loadChildren: () => import('./admin/admin.module').then(m => m.AdminModule),
     canActivate: [signedInGuard, rolesGuard(['admin', 'secretary'])],

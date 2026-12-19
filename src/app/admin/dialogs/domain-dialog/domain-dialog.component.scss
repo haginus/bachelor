@@ -17,7 +17,7 @@ mat-form-field {
   z-index: 2;
 }
 
-.specialization-card {
+.study-program-card {
   padding: 16px 12px;
   margin-bottom: 16px;
 
@@ -25,4 +25,9 @@ mat-form-field {
     max-width: max-content;
     margin-top: 12px;
   }
+}
+
+
+.tip-card {
+  margin-bottom: 16px;
 }

@@ -152,9 +152,9 @@ export class TeacherPapersComponent
     this.dataSource.sortingDataAccessor = (paper, property) => {
       switch (property) {
         case 'student':
-          return paper.student.fullName;
+          return paper.enrollment.user.fullName;
         case 'promotion':
-          return paper.student?.promotion;
+          return paper.enrollment.promotionYear;
         case 'committee':
           return paper.committee?.name;
         default:
@@ -222,7 +222,7 @@ export class TeacherPapersComponent
     const result = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
     try {
-      await firstValueFrom(this.submissionsService.unsubmit(paper.student.submission.id));
+      await firstValueFrom(this.submissionsService.unsubmit(paper.enrollment.submission.id));
       this.refreshResults();
       this.snackbar.open($localize`Înscrierea a fost anulată.`);
     } catch {
@@ -234,7 +234,7 @@ export class TeacherPapersComponent
     const dialogRef = this.dialog.open<CommonDialogComponent, CommonDialogData, boolean>(CommonDialogComponent, {
       data: {
         title: $localize`Rupeți asocierea?`,
-        content: $localize`Sunteți sigur că doriți să rupeți asocierea cu ${paper.student.fullName}?\nStudentul va trebui să își găsească alt profesor.`,
+        content: $localize`Sunteți sigur că doriți să rupeți asocierea cu ${paper.enrollment.user.fullName}?\nStudentul va trebui să își găsească alt profesor.`,
         actions: [
           { name: $localize`Anulați`, value: false },
           { name: $localize`Rupeți asocierea`, value: true },
@@ -270,7 +270,7 @@ export class TeacherPapersComponent
       const filterForm = JSON.parse(filter);
       let result = true;
       if (filterForm.submitted != null) {
-        result = result && filterForm.submitted === !!paper.student.submission?.isSubmitted;
+        result = result && filterForm.submitted === !!paper.enrollment.submission?.isSubmitted;
       }
       if (filterForm.type != null) {
         result = result && filterForm.type == paper.type;
@@ -278,7 +278,7 @@ export class TeacherPapersComponent
       if (filterForm.promotion != null) {
         result =
           result &&
-          paper.student.promotion.startsWith(filterForm.promotion);
+          paper.enrollment.promotionYear.toString().startsWith(filterForm.promotion);
       }
       return result;
     };

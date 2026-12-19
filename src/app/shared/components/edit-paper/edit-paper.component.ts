@@ -16,7 +16,7 @@ import { LoadingComponent } from '../loading/loading.component';
 import { FlexLayoutModule } from '@angular/flex-layout';
 import { PapersService } from '../../../services/papers.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { Paper, Topic, User } from '../../../lib/types';
+import { Paper, SessionUser, Topic } from '../../../lib/types';
 import { FilterableSelect } from '../filterable-select/filterable-select';
 import { getTeacherSelectConfig } from '../filterable-select/teacher-select.config';
 
@@ -57,7 +57,7 @@ export class EditPaperComponent implements OnInit {
 
   teacherSelectConfig = getTeacherSelectConfig();
 
-  user!: User;
+  user!: SessionUser;
 
   paperForm = new FormGroup({
     title: new FormControl(this.paper.title, [Validators.required, Validators.minLength(3), Validators.maxLength(256)]),

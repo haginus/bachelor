@@ -36,18 +36,11 @@ const _logEntryResourcesSpecs: LogEntryResourcesSpec[] = [
     getDisplayName: (resource) => `${resource.firstName} ${resource.lastName}`
   },
   {
-    resourceIdField: 'userExtraDataId',
-    resourceField: 'userExtraData',
-    label: 'Date suplimentare utilizator',
-    icon: 'school',
-    getDisplayName: (resource) => `#${resource.userId}`
-  },
-  {
     resourceIdField: 'submissionId',
     resourceField: 'submission',
     label: 'Înscriere',
     icon: 'send',
-    getDisplayName: (resource) => `${resource.student.firstName} ${resource.student.lastName}`
+    getDisplayName: (resource) => `${resource.enrollment.user.firstName} ${resource.enrollment.user.lastName}`
   },
   {
     resourceIdField: 'paperId',

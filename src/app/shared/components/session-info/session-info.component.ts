@@ -4,7 +4,7 @@ import { MatListModule } from '@angular/material/list';
 import { MatCardModule } from '@angular/material/card';
 import { DatePipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { isStudent } from '../../../lib/types';
+import { getCurrentEnrollment } from '../../../lib/utils';
 
 @Component({
   selector: 'app-session-info',
@@ -23,8 +23,8 @@ export class SessionInfoComponent {
   user = toSignal(this.auth.userData);
   sessionSettings = toSignal(this.auth.sessionSettings);
   showWrittenExamInfo = computed(() => {
-    const user = this.user();
-    return this.sessionSettings().writtenExamDate && (!user || !isStudent(user) || (user.specialization?.domain?.hasWrittenExam ?? true));
+    const enrollment = getCurrentEnrollment(this.user());
+    return this.sessionSettings().writtenExamDate && (enrollment?.studyProgram?.domain?.hasWrittenExam ?? true);
   });
 
 }

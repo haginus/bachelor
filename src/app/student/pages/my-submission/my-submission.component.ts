@@ -1,4 +1,3 @@
-import { CountryNamePipe } from '../../../shared/pipes/country-name.pipe';
 import { Component, computed, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -12,16 +11,16 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../../services/auth.service';
 import { PapersService } from '../../../services/papers.service';
 import { ActivatedRoute } from '@angular/router';
-import { Paper, Student, Submission, UserExtraData } from '../../../lib/types';
-import { CIVIL_STATE, PAPER_TYPES } from '../../../lib/constants';
-import { formatDate, getNowSignal, inclusiveDate, parseDate } from '../../../lib/utils';
+import { Paper, Submission } from '../../../lib/types';
+import { PAPER_TYPES } from '../../../lib/constants';
+import { formatDate, getCurrentEnrollment, getErrorMessage, getNowSignal, inclusiveDate, parseDate } from '../../../lib/utils';
 import { DatetimePipe } from '../../../shared/pipes/datetime.pipe';
 import { first, firstValueFrom } from 'rxjs';
 import { EditPaperComponent } from '../../../shared/components/edit-paper/edit-paper.component';
 import { MatTooltip } from "@angular/material/tooltip";
 import { DatePipe } from '@angular/common';
 import { AreDocumentsUploaded, DocumentMapElement, PaperDocumentEvent, PaperDocumentListComponent } from '../../../shared/components/paper-document-list/paper-document-list.component';
-import { UserExtraDataEditorComponent, UserExtraDataEditorData } from '../../../shared/components/user-extra-data-editor/user-extra-data-editor.component';
+import { UserDetailsComponent } from '../../../shared/components/user-details/user-details.component';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { SubmitPaperDialogComponent, SubmitPaperDialogResult } from '../../dialogs/submit-paper-dialog/submit-paper-dialog.component';
 import { SubmissionsService } from '../../../services/submissions.service';
@@ -32,7 +31,7 @@ import { SubmissionGradeTableComponent } from "../../../shared/components/submis
 @Component({
   selector: 'app-my-submission',
   imports: [
-    CountryNamePipe,
+    UserDetailsComponent,
     MatDialogModule,
     MatCardModule,
     MatButtonModule,
@@ -61,18 +60,19 @@ export class MySubmissionComponent {
   private readonly submissionsService = inject(SubmissionsService);
   private readonly writtenExamService = inject(WrittenExamService);
 
-  user = toSignal<Student>(this.authService.userData.pipe(first()));
+  user = toSignal(this.authService.userData.pipe(first()));
   sessionSettings = toSignal(this.authService.sessionSettings);
   submission = signal<Submission>(this.route.snapshot.data['submission']);
   paper = signal<Paper>(this.route.snapshot.data['paper']);
-  extraData = signal<UserExtraData>(this.route.snapshot.data['extraData']);
   areSecretaryDocumentsUploaded = signal<AreDocumentsUploaded | null>(null);
   arePaperDocumentsUploaded = signal<AreDocumentsUploaded | null>(null);
   reuploadRequestSecretaryDocuments = signal<DocumentMapElement[]>([]);
   reuploadRequestPaperDocuments = signal<DocumentMapElement[]>([]);
   isWaitingForDocumentGeneration = signal(false);
+  /** Why the documents could not be generated, such as missing personal details */
+  documentGenerationError = signal<string | null>(null);
 
-  hasWrittenExam = computed(() => this.user()?.specialization.domain.hasWrittenExam ?? false);
+  hasWrittenExam = computed(() => getCurrentEnrollment(this.user())?.studyProgram.domain.hasWrittenExam ?? false);
 
   paperSchedulingLocation = computed(
     () => this.paper().scheduledGrading
@@ -114,7 +114,7 @@ export class MySubmissionComponent {
   });
   submissionRequirements = computed(() => {
     return [
-      { title: $localize`Completați datele necesare înscrierii`, fulfilled: !!this.extraData() },
+      { title: $localize`Generați documentele de înscriere`, fulfilled: this.areDocumentsGenerated() },
       { title: $localize`Semnați cererea de înscriere`, fulfilled: this.paper().documents.some(d => d.name === 'sign_up_form' && d.type === 'signed') },
       { title: $localize`Încărcați lucrarea de ${PAPER_TYPES[this.paper().type]}`, fulfilled: this.paper().documents.some(d => d.name === 'paper') },
     ];
@@ -132,7 +132,16 @@ export class MySubmissionComponent {
     );
   });
 
-  canEditExtraData = computed(() => {
+  /** The documents signed by the student are generated from their personal details. */
+  areDocumentsGenerated = computed(() => {
+    const { requiredDocuments, documents } = this.paper();
+    const generatedDocuments = requiredDocuments.filter(requiredDocument => requiredDocument.types.generated);
+    return generatedDocuments.length > 0 && generatedDocuments.every(
+      ({ name }) => documents.some(document => document.name === name && document.type === 'generated')
+    );
+  });
+
+  canGenerateDocuments = computed(() => {
     const reuploadRequestDocumentNames = new Set(this.reuploadRequestDocuments().map(doc => doc.requiredDocument.name));
     return this.paper().isValid == null && (
       this.canUploadSecretaryFiles() ||
@@ -162,18 +171,17 @@ export class MySubmissionComponent {
     }
   }
 
-  async openUserExtraDataEditorDialog() {
-    const dialogRef = this.dialog.open<UserExtraDataEditorComponent, UserExtraDataEditorData, { result: UserExtraData; documentsGenerated: boolean; } | undefined>(UserExtraDataEditorComponent, {
-      data: {
-        extraData: this.extraData(),
-        user: await firstValueFrom(this.authService.userData),
-      }
-    });
-    const result = await firstValueFrom(dialogRef.afterClosed());
-    if(!result) return;
-    this.extraData.set(result.result);
-    if(result.documentsGenerated) {
-      this._refreshDocuments();
+  async generateDocuments() {
+    this.isWaitingForDocumentGeneration.set(true);
+    this.documentGenerationError.set(null);
+    try {
+      await firstValueFrom(this.papersService.generateDocuments(this.paper().id));
+      await this._refreshDocuments();
+      this.snackBar.open($localize`Documentele sunt actualizate.`);
+    } catch(error) {
+      this.documentGenerationError.set(getErrorMessage(error));
+    } finally {
+      this.isWaitingForDocumentGeneration.set(false);
     }
   }
 
@@ -219,5 +227,4 @@ export class MySubmissionComponent {
   }
 
   PAPER_TYPES = PAPER_TYPES;
-  CIVIL_STATE = CIVIL_STATE;
 }

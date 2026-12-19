@@ -1,0 +1,150 @@
+:host {
+  display: block;
+}
+
+.dashboard {
+  max-width: 1120px;
+  margin: auto;
+  padding: 48px 32px 56px;
+}
+
+.greeting {
+  margin-bottom: 32px;
+  max-width: 720px;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 40px;
+  margin: 0 0 12px;
+  overflow-wrap: anywhere;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 28px;
+  margin: 0;
+}
+
+p {
+  color: var(--mat-sys-on-surface-variant);
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.area-card {
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 20px;
+  padding: 28px;
+  min-width: 0;
+
+  > button {
+    margin-top: 28px;
+  }
+}
+
+.card-heading {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.area-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  flex-shrink: 0;
+  border-radius: 14px;
+  color: var(--mat-sys-on-primary-container);
+  background: var(--mat-sys-primary-container);
+}
+
+.choices {
+  list-style: none;
+  margin: 24px -12px -12px;
+  padding: 0;
+
+  li + li {
+    border-top: 1px solid var(--mat-sys-outline-variant);
+  }
+}
+
+.choice {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 12px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: var(--mat-sys-on-surface);
+  text-align: left;
+  cursor: pointer;
+
+  &:hover:not(:disabled) {
+    background: var(--mat-sys-surface-container);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--mat-sys-primary);
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  strong {
+    display: block;
+    font-weight: 500;
+  }
+
+  mat-icon {
+    flex-shrink: 0;
+    color: var(--mat-sys-primary);
+  }
+}
+
+.choice-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  display: block;
+  margin-top: 6px;
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+}
+
+@media (max-width: 720px) {
+  .dashboard {
+    padding: 24px 16px 32px;
+  }
+
+  h1 {
+    font-size: 28px;
+    line-height: 36px;
+  }
+
+  .areas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .area-card {
+    padding: 20px;
+  }
+}

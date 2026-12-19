@@ -53,10 +53,6 @@ export const logFilterSchema = {
           $ref: '#/$defs/matchOrNotMatchNumbersOrNull',
           description: 'ID-ul utilizatorului afectat de acțiune',
         },
-        userExtraDataId: {
-          $ref: '#/$defs/matchOrNotMatchNumbersOrNull',
-          description: 'ID-ul datelor suplimentare ale utilizatorului',
-        },
         submissionId: {
           $ref: '#/$defs/matchOrNotMatchNumbersOrNull',
           description: 'ID-ul înscrierii',

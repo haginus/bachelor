@@ -1,0 +1,119 @@
+@if (isLoading) {
+  <app-loading type="bar" color="primary" class="in-dialog"></app-loading>
+}
+@switch (mode) {
+  @case ('create') {
+    <h2 mat-dialog-title>Adăugați utilizator</h2>
+  }
+  @case ('edit') {
+    <h2 mat-dialog-title>Editați utilizator</h2>
+  }
+  @case ('view') {
+    <h2 mat-dialog-title>Vizualizare utilizator</h2>
+  }
+}
+@if (mode === 'view') {
+  <mat-dialog-content>
+    <mat-list>
+      <mat-list-item>
+        <div matListItemTitle>Titlu</div>
+        <div matListItemLine>{{ user.title || '-' }}</div>
+      </mat-list-item>
+      <mat-list-item>
+        <div matListItemTitle>Nume</div>
+        <div matListItemLine>{{ user.lastName }}</div>
+      </mat-list-item>
+      <mat-list-item>
+        <div matListItemTitle>Prenume</div>
+        <div matListItemLine>{{ user.firstName }}</div>
+      </mat-list-item>
+      <mat-list-item>
+        <div matListItemTitle>CNP</div>
+        <div matListItemLine>{{ user.cnp || '-' }}</div>
+      </mat-list-item>
+      <mat-list-item>
+        <div matListItemTitle>E-mail</div>
+        <div matListItemLine>{{ user.email }}</div>
+      </mat-list-item>
+      <mat-list-item>
+        <div matListItemTitle>Roluri</div>
+        <div matListItemLine>{{ user.roles | userRoles }}</div>
+      </mat-list-item>
+    </mat-list>
+  </mat-dialog-content>
+} @else {
+  <mat-dialog-content class="mat-typography">
+    @if (isLinked) {
+      <div class="tip-card rounded">
+        <mat-icon class="tip-icon">info</mat-icon>
+        <div class="tip-card-content">
+          Datele acestui utilizator sunt gestionate în FMI Identity. Aici îi puteți edita doar rolurile.
+        </div>
+      </div>
+    }
+    <form [formGroup]="form" fxLayout="row grid" fxLayoutGap="10px grid" autocomplete="off">
+      <mat-form-field appearance="outline" fxFlex="100">
+        <mat-label>Titlu</mat-label>
+        <mat-select formControlName="title">
+          <mat-option [value]="null">-- Fără titlu --</mat-option>
+          @for (title of titles; track title) {
+            <mat-option [value]="title">{{ title }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Nume</mat-label>
+        <input matInput type="text" formControlName="lastName" name="userLastName">
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>Prenume</mat-label>
+        <input matInput type="text" formControlName="firstName" name="userFirstName">
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>CNP</mat-label>
+        <input matInput type="text" formControlName="cnp" name="userCNP">
+        <mat-error>{{ form.controls.cnp.errors?.['CNPValidator']?.message }}</mat-error>
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-xs="50">
+        <mat-label>E-mail</mat-label>
+        <input matInput type="email" formControlName="email" name="userEmail">
+        @if (emailChanged) {
+          <mat-hint class="warning">
+            E-mail modificat. Utilizatorul va avea noi credențiale.
+          </mat-hint>
+        }
+        @if (form.controls.email.hasError('emailUnique')) {
+          <mat-error>
+            Acest e-mail este deja folosit.
+            @if (mode === 'create') {
+              Apăsați <a class="link" (click)="editExistingUser()">aici</a> pentru a edita utilizatorul existent.
+            }
+          </mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline" fxFlex="100">
+        <mat-label>Roluri</mat-label>
+        <mat-select formControlName="roles" multiple>
+          @for (role of STAFF_ROLES; track role) {
+            <mat-option [value]="role">{{ [role] | userRoles }}</mat-option>
+          }
+        </mat-select>
+        @if (isCurrentUser) {
+          <mat-hint>Nu vă puteți edita propriile roluri.</mat-hint>
+        } @else if (mode === 'edit' && !form.value.roles?.length) {
+          <mat-hint class="warning">Fără niciun rol, utilizatorul nu va mai avea acces la zonele personalului.</mat-hint>
+        }
+      </mat-form-field>
+    </form>
+  </mat-dialog-content>
+}
+<mat-dialog-actions align="end">
+  @if (mode === 'view') {
+    <button mat-button mat-dialog-close>Închideți</button>
+  } @else {
+    <button mat-button mat-dialog-close>Anulați</button>
+    <button mat-button [disabled]="form.invalid || form.pending || isLoading" (click)="save()">
+      {{ mode === 'create' ? 'Adăugați' : 'Salvați' }}
+    </button>
+  }
+</mat-dialog-actions>

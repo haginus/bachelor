@@ -87,14 +87,14 @@
             <app-loading color="primary"></app-loading>
           }
           <mat-selection-list [multiple]="false" [formControl]="selectedStudentControl">
-            @for(student of studentResults; track student.id) {
-              <mat-list-option [disabled]="!!student.hasPaper" [value]="student">
-                <h3 matListItemTitle>{{ student.firstName }} {{ student.lastName }}</h3>
-                <b matListItemLine>{{ student.email }}</b>
-                @if(!student.hasPaper) {
+            @for(enrollment of studentResults; track enrollment.id) {
+              <mat-list-option [disabled]="!!enrollment.hasPaper" [value]="enrollment">
+                <h3 matListItemTitle>{{ enrollment.user.firstName }} {{ enrollment.user.lastName }}</h3>
+                <b matListItemLine>{{ enrollment.user.email }}</b>
+                @if(!enrollment.hasPaper) {
                   <div i18n matListItemLine>
-                    <span>Grupa {{ student.group }}, </span>
-                    <span>Specializarea {{ student.specialization?.name }}</span>
+                    <span>Grupa {{ enrollment.groupName }}, </span>
+                    <span>Specializarea {{ enrollment.studyProgram.name }}</span>
                   </div>
                 } @else {
                   <div i18n matListItemLine>
@@ -115,17 +115,9 @@
         <ng-template i18n matStepLabel>Alegeți profesorul</ng-template>
         <div i18n class="filter-by">Filtrați după</div>
         <form [formGroup]="teacherLookupForm" fxLayout="row grid" fxLayoutGap="10px grid">
-          <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-sm="50">
-            <mat-label i18n>Nume de familie</mat-label>
-            <input type="text" matInput formControlName="lastName" />
-          </mat-form-field>
-          <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-sm="50">
-            <mat-label i18n>Prenume</mat-label>
-            <input type="text" matInput formControlName="firstName" />
-          </mat-form-field>
-          <mat-form-field appearance="outline" fxFlex="100" fxFlex.gt-sm="50">
-            <mat-label i18n>E-mail</mat-label>
-            <input type="email" matInput formControlName="email" name="teacherEmail rpd" />
+          <mat-form-field appearance="outline" fxFlex="100">
+            <mat-label i18n>Nume</mat-label>
+            <input type="text" matInput formControlName="search" name="teacherName rpd" />
           </mat-form-field>
           <div class="user-scroll" fxFlex="100">
             @if(isLoadingTeachers) {
@@ -134,8 +126,7 @@
             <mat-selection-list [multiple]="false" [formControl]="selectedTeacherControl">
               @for(teacher of teacherResults; track teacher.id) {
                 <mat-list-option [value]="teacher">
-                  <h3 matListItemTitle>{{ teacher.firstName }} {{ teacher.lastName }}</h3>
-                  <b matListItemLine>{{ teacher.email }}</b>
+                  <h3 matListItemTitle>{{ teacher.fullName }}</h3>
                 </mat-list-option>
               }
             </mat-selection-list>
@@ -150,9 +141,9 @@
       <ng-template i18n matStepLabel>Vedeți rezultatul</ng-template>
       <div class="paper-snippet">
         <h2>{{ resultedPaper.title }}</h2>
-        @if(resultedPaper?.student) {
+        @if(resultedPaper?.enrollment?.studyProgram.domain.paperType) {
           <p i18n class="paper-type">
-            Lucrare de {{ PAPER_TYPES[resultedPaper.student.specialization.domain.paperType] }}
+            Lucrare de {{ PAPER_TYPES[resultedPaper.enrollment.studyProgram.domain.paperType] }}
           </p>
         }
         <p class="paper-description">
@@ -163,8 +154,8 @@
             <span class="badge">{{ topic.name }}</span>
           }
         </p>
-        @if(resultedPaper?.student) {
-          <app-user-snippet i18n [user]="$any(resultedPaper).student">Student</app-user-snippet>
+        @if(resultedPaper?.enrollment) {
+          <app-user-snippet i18n [user]="resultedPaper.enrollment.user" [enrollment]="resultedPaper.enrollment">Student</app-user-snippet>
         }
         @if(resultedPaper?.teacher) {
           <app-user-snippet i18n [user]="$any(resultedPaper).teacher">Profesor</app-user-snippet>

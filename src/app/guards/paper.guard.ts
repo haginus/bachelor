@@ -2,7 +2,7 @@ import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, Router, CanActivateFn } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../services/auth.service';
-import { Student } from '../lib/types';
+import { getAreaPath, getCurrentEnrollment } from '../lib/utils';
 
 export const paperGuard: CanActivateFn = async (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
   const authService = inject(AuthService);
@@ -12,8 +12,8 @@ export const paperGuard: CanActivateFn = async (route: ActivatedRouteSnapshot, s
   if(!user) {
     return false;
   }
-  if(!!(user as Student).paper != hasPaper) {
-    return router.createUrlTree([user.type]);
+  if(!!getCurrentEnrollment(user)?.paper != hasPaper) {
+    return router.createUrlTree([getAreaPath(user)]);
   }
   return true;
 }

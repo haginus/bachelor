@@ -24,8 +24,8 @@
           <mat-list-item>
             <div i18n matListItemTitle>CNP</div>
             <div matListItemLine>
-              @if(user.CNP) {
-                {{ user.CNP }}
+              @if(user.cnp) {
+                {{ user.cnp }}
               } @else {
                 <ng-container i18n>Nu a fost introdus.</ng-container>
               }
@@ -33,37 +33,37 @@
           </mat-list-item>
           <mat-list-item>
             <div i18n matListItemTitle>Număr matricol</div>
-            <div matListItemLine>{{ user.identificationCode }}</div>
+            <div matListItemLine>{{ enrollment.enrollmentNumber }}</div>
           </mat-list-item>
           <mat-divider></mat-divider>
           <div i18n mat-subheader>Formațiune de studiu</div>
           <mat-list-item>
             <div i18n matListItemTitle>Formă de învățământ</div>
-            <div matListItemLine>{{ STUDY_FORMS[user.specialization.studyForm] }}</div>
+            <div matListItemLine>{{ STUDY_FORMS[enrollment.studyProgram.studyForm] }}</div>
           </mat-list-item>
           <mat-list-item>
             <div i18n matListItemTitle>Domeniu</div>
-            <div matListItemLine>{{ user.specialization.domain?.name }}</div>
+            <div matListItemLine>{{ enrollment.studyProgram.domain?.name }}</div>
           </mat-list-item>
           <mat-list-item>
             <div i18n matListItemTitle>Program de studiu</div>
-            <div matListItemLine>{{ user.specialization?.name }}</div>
+            <div matListItemLine>{{ enrollment.studyProgram.name }}</div>
           </mat-list-item>
           <mat-list-item>
             <div i18n matListItemTitle>Grupă</div>
-            <div matListItemLine>{{ user.group }}</div>
+            <div matListItemLine>{{ enrollment.groupName }}</div>
           </mat-list-item>
           <mat-list-item>
             <div i18n matListItemTitle>Promoție</div>
-            <div matListItemLine>{{ user.promotion }}</div>
+            <div matListItemLine>{{ enrollment.promotionYear }}</div>
           </mat-list-item>
           <mat-list-item>
             <div i18n matListItemTitle>An de înmatriculare</div>
-            <div matListItemLine>{{ user.matriculationYear }}</div>
+            <div matListItemLine>{{ enrollment.enrollmentYear }}</div>
           </mat-list-item>
           <mat-list-item>
             <div i18n matListItemTitle>Formă de finanțare</div>
-            <div matListItemLine>{{ FUNDING_FORMS[user.fundingForm] | titlecase }}</div>
+            <div matListItemLine>{{ (FUNDING_FORMS[enrollment.fundingForm] | titlecase) || '-' }}</div>
           </mat-list-item>
         </mat-list>
         <mat-checkbox i18n formControlName="isValid" class="v-checkbox wrap">

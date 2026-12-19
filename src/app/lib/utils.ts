@@ -1,6 +1,6 @@
 import { toSignal } from "@angular/core/rxjs-interop";
 import { DOMAIN_TYPES, USER_TYPES } from "./constants";
-import { isStudent, User } from "./types";
+import { Enrollment, SessionArea, SessionUser, UserArea } from "./types";
 import { interval, map } from "rxjs";
 
 // export interface UrlParam {
@@ -85,16 +85,59 @@ export function dateToDatetimeLocal(dateStr: string | Date | null) {
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
 }
 
-export function getUserDescription(user: User) {
-  let str = capitalize(USER_TYPES[user.type]);
-  if(isStudent(user)) {
-    const specialization = user.specialization;
-    const domain = specialization.domain;
-    str += ` · ${capitalize(DOMAIN_TYPES[domain.type])}, ${specialization.name} (${specialization.studyForm.toLocaleUpperCase()})`;
-    str += $localize` · Gr. ${user.group}`;
-    str += ` · ${user.promotion}`;
+/** Finds the enrollment a student currently acts for */
+export function getCurrentEnrollment(user: SessionUser | null | undefined): Enrollment | undefined {
+  if(user?.type !== 'student') return undefined;
+  return user.enrollments?.find(enrollment => enrollment.id === user.enrollmentId);
+}
+
+/** Whether the user has confirmed their details for the area they are in */
+export function isAreaValidated(user: SessionUser): boolean {
+  return user.type === 'student' ? !!getCurrentEnrollment(user)?.validated : user.validated;
+}
+
+export function isSameArea(a: SessionArea, b: SessionArea): boolean {
+  return a.type === b.type && a.enrollmentId === b.enrollmentId;
+}
+
+/** Path of an area's home page. Users that are not in an area choose one first. */
+export function getAreaPath(area: Pick<SessionArea, 'type'> | null | undefined): string {
+  switch(area?.type) {
+    case 'admin':
+    case 'secretary':
+      return '/admin';
+    case 'teacher':
+    case 'student':
+      return `/${area.type}`;
+    default:
+      return '/dashboard';
   }
-  return str;
+}
+
+/** Where to go after entering an area: the page requested earlier, if it belongs to the area, or the home page */
+export function getLandingUrl(area: Pick<SessionArea, 'type'>, requestedUrl?: string | null): string {
+  const path = getAreaPath(area);
+  return requestedUrl && ['/', '?'].some(separator => requestedUrl.startsWith(path + separator)) ? requestedUrl : path;
+}
+
+export function getEnrollmentDescription({ studyProgram, groupName, promotionYear }: Enrollment) {
+  let str = '';
+  if(studyProgram) {
+    const domain = studyProgram.domain;
+    str += domain ? `${capitalize(DOMAIN_TYPES[domain.type])}, ` : '';
+    str += `${studyProgram.name} (${studyProgram.studyForm.toLocaleUpperCase()})`;
+  }
+  str += $localize` · Gr. ${groupName}`;
+  return `${str} · ${promotionYear}`;
+}
+
+export function getAreaDescription({ type, enrollment }: UserArea) {
+  const str = capitalize(USER_TYPES[type]);
+  return enrollment ? `${str} · ${getEnrollmentDescription(enrollment)}` : str;
+}
+
+export function getUserDescription(user: SessionUser) {
+  return user.type ? getAreaDescription({ ...user, type: user.type, enrollment: getCurrentEnrollment(user) }) : '';
 }
 
 export function removeEmptyProperties<T extends Object>(obj: T): Partial<T> {

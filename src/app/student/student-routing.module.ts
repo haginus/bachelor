@@ -4,7 +4,6 @@ import { notValidatedGuard } from '../guards/not-validated.guard';
 import { paperGuard } from '../guards/paper.guard';
 import { validatedGuard } from '../guards/validated.guard';
 import { paperResolver } from './resolvers/paper.resolver';
-import { extraDataResolver } from './resolvers/extra-data.resolver';
 import { submissionResolver } from './resolvers/submission.resolver';
 
 const routes: Routes = [
@@ -56,7 +55,6 @@ const routes: Routes = [
     resolve: {
       submission: submissionResolver,
       paper: paperResolver,
-      extraData: extraDataResolver,
     },
     canActivate: [validatedGuard, paperGuard]
   },

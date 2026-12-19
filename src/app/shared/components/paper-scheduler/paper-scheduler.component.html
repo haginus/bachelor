@@ -42,8 +42,8 @@
                 <mat-option i18n value="byId">După data înscrierii</mat-option>
                 <mat-option i18n value="byStudentName">După numele studentului</mat-option>
                 <mat-option i18n value="byTeacherName">După numele profesorului, apoi al studentului</mat-option>
-                <mat-option i18n value="bySpecializationStudent">După specializare, apoi după numele studentului</mat-option>
-                <mat-option i18n value="bySpecializationTeacher">După specializare, apoi după numele profesorului și al studentului</mat-option>
+                <mat-option i18n value="byStudyProgramStudent">După specializare, apoi după numele studentului</mat-option>
+                <mat-option i18n value="byStudyProgramTeacher">După specializare, apoi după numele profesorului și al studentului</mat-option>
               </mat-select>
             </mat-form-field>
             <button i18n mat-button (click)="autoSchedule()">Grupați</button>
@@ -102,7 +102,7 @@
         <mat-icon class="valid-icon">verified</mat-icon>
       }
     </div>
-    <div>{{ paper.student.specialization.name }} ({{ paper.student.specialization.studyForm | uppercase }}) · {{ paper.student.fullName }} · {{ paper.teacher.lastName }} {{ paper.teacher.firstName }}</div>
+    <div>{{ paper.enrollment.studyProgram.name }} ({{ paper.enrollment.studyProgram.studyForm | uppercase }}) · {{ paper.enrollment.user.fullName }} · {{ paper.teacher.lastName }} {{ paper.teacher.firstName }}</div>
   </div>
 
   @if(day) {

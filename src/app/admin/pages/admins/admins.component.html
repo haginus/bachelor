@@ -5,15 +5,11 @@
         <mat-icon>edit</mat-icon>
         <span>Editați utilizatorul</span>
       </button>
-      <button mat-menu-item (click)="deleteUser(user)">
-        <mat-icon>delete</mat-icon>
-        <span>Ștergeți utilizatorul</span>
-      </button>
       <button mat-menu-item (click)="resendActivationCode(user)">
         <mat-icon>token</mat-icon>
         <span>Retrimiteți e-mail activare</span>
       </button>
-      <button mat-menu-item (click)="impersonateUser(user)" [disabled]="user.type == 'admin'">
+      <button mat-menu-item (click)="impersonateSecretary(user)" [disabled]="user.roles.includes('admin')">
         <mat-icon>people</mat-icon>
         <span>Impersonare</span>
       </button>
@@ -35,7 +31,7 @@
       <mat-icon>history</mat-icon>
       <span>Acțiuni asupra utilizatorului</span>
     </button>
-    @if(user.type === 'admin') {
+    @if(user.roles.includes('admin')) {
       <button mat-menu-item appLogLink [filters]="{ impersonatedByUserId: { matching: [user.id] } }">
         <mat-icon>history</mat-icon>
         <span>Acțiuni impersonate de utilizator</span>
@@ -95,9 +91,9 @@
           <td mat-cell *matCellDef="let row"> {{row.email}} </td>
         </ng-container>
 
-        <ng-container matColumnDef="type">
-          <th mat-header-cell *matHeaderCellDef>Tip</th>
-          <td mat-cell *matCellDef="let row"> {{USER_TYPES[row.type] | titlecase}} </td>
+        <ng-container matColumnDef="roles">
+          <th mat-header-cell *matHeaderCellDef>Roluri</th>
+          <td mat-cell *matCellDef="let row"> {{ row.roles | userRoles }} </td>
         </ng-container>
 
         <ng-container matColumnDef="actions">

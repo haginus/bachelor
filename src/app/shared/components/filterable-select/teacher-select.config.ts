@@ -1,17 +1,15 @@
 import { FilterableSelectConfig } from "./filterable-select";
 import { inject } from "@angular/core";
-import { Teacher } from "../../../lib/types";
-import { TeachersService } from "../../../services/teachers.service";
+import { UserLookupResult } from "../../../lib/types";
+import { UsersService } from "../../../services/users.service";
 
-export const getTeacherSelectConfig = (): FilterableSelectConfig<Teacher, number> => {
-  const teachersService = inject(TeachersService);
+export const getTeacherSelectConfig = (): FilterableSelectConfig<UserLookupResult, number> => {
+  const usersService = inject(UsersService);
   return {
     clearable: true,
-    getOptions: (query) => teachersService.findAll({ ...query }),
-    getSelectedOption: (value) => teachersService.findOne(value),
-    getOptionLabel: (option) => [option.firstName, option.lastName].filter(Boolean).join(' '),
+    getOptions: (query) => usersService.lookupTeachers(query),
+    getSelectedOption: (value) => usersService.lookupTeacher(value),
+    getOptionLabel: (option) => option.fullName,
     getOptionValue: (option) => option.id,
-    getOptionSecondaryLabel: (option) => option.email,
-    showSecondaryLabelInTrigger: true,
   };
 };

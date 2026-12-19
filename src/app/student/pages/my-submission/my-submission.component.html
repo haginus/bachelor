@@ -260,15 +260,16 @@
         <mat-icon class="tip-icon">warning_amber</mat-icon>
         <div class="tip-card-content">
           <ng-container i18n>Secretariatul a cerut reîncărcarea unor documente.</ng-container>
-          @if(!extraData()) {
-            <ng-container i18n>Este necesar să completați date suplimentare pentru generarea documentelor.</ng-container>
+          @if(!areDocumentsGenerated()) {
+            <ng-container i18n>Este necesar să generați documentele de înscriere.</ng-container>
+            @if(documentGenerationError()) {
+              <div>{{ documentGenerationError() }}</div>
+            }
           }
         </div>
         <div class="tip-card-action">
-          @if(canEditExtraData() && !extraData()) {
-            <button i18n mat-button (click)="openUserExtraDataEditorDialog()">
-              Completați datele
-            </button>
+          @if(canGenerateDocuments() && !areDocumentsGenerated()) {
+            <button i18n mat-button (click)="generateDocuments()">Generați documentele</button>
           }
         </div>
       </div>
@@ -280,11 +281,21 @@
           Nu ați încărcat documentele la timp.
         </div>
       </div>
-    } @else if(!extraData()) {
+    } @else if(!areDocumentsGenerated()) {
       <div class="tip-card warning rounded">
         <mat-icon class="tip-icon">info</mat-icon>
-        <div i18n class="tip-card-content">Înainte de a începe încărcarea documentelor, trebuie să completați datele necesare înscrierii.</div>
-        <button i18n mat-button (click)="openUserExtraDataEditorDialog()">Completați</button>
+        <div class="tip-card-content">
+          <div i18n>
+            Înainte de a începe încărcarea documentelor, trebuie să generați documentele de înscriere.
+            Acestea vor conține datele dvs. de mai jos. Dacă datele sunt incomplete sau greșite, contactați secretariatul.
+          </div>
+          @if(documentGenerationError()) {
+            <div>{{ documentGenerationError() }}</div>
+          }
+        </div>
+        @if(canGenerateDocuments()) {
+          <button i18n mat-button (click)="generateDocuments()">Generați documentele</button>
+        }
       </div>
     } @else if(!areAllDocumentsUploaded()) {
       <div class="tip-card rounded">
@@ -308,57 +319,18 @@
       <div i18n class="tip-card-content">Dosarul dvs. a fost invalidat de către secretariat.</div>
     </div>
   }
-  @if(extraData()) {
-    <mat-expansion-panel>
-      <mat-expansion-panel-header>
-        <mat-panel-title i18n>Date necesare înscrierii</mat-panel-title>
-        @if(canEditExtraData()) {
-          <button matButton (click)="$event.stopPropagation(); openUserExtraDataEditorDialog()">
-            <mat-icon>edit</mat-icon>
-            <span i18n>Editați</span>
-          </button>
-        }
-      </mat-expansion-panel-header>
-      <div class="extra-data-content">
-        <section>
-          <h4 i18n>Date personale</h4>
-          <div i18n class="extra-data-row">Nume de familie la naștere: {{ extraData().birthLastName }}</div>
-          <div i18n class="extra-data-row">Nume de familie actual: {{ user().lastName }}</div>
-          <div i18n class="extra-data-row">Prenume: {{ user().firstName }}</div>
-          <div i18n class="extra-data-row">Inițiala părintelui: {{ extraData().parentInitial }}</div>
-          <div i18n class="extra-data-row">Prenume tată: {{ extraData().fatherName }}</div>
-          <div i18n class="extra-data-row">Prenume mamă: {{ extraData().motherName }}</div>
-          <div i18n class="extra-data-row">Data nașterii: {{ extraData().dateOfBirth | date:"dd.MM.yyyy"}}</div>
-          <div i18n class="extra-data-row">Stare civilă: {{ CIVIL_STATE[extraData().civilState] }}</div>
-          <div i18n class="extra-data-row">Cetățenie: {{ extraData().citizenship }}</div>
-          <div i18n class="extra-data-row">Etnie: {{ extraData().ethnicity }}</div>
-          <div i18n class="extra-data-row">CNP: {{ user().CNP || '-' }}</div>
-        </section>
-        <section>
-          <h4 i18n>Locul nașterii</h4>
-          <div i18n class="extra-data-row">Țară: {{ extraData().placeOfBirthCountry | countryName }}</div>
-          <div i18n class="extra-data-row">Județ/Sector: {{ extraData().placeOfBirthCounty }}</div>
-          <div i18n class="extra-data-row">Localitate: {{ extraData().placeOfBirthLocality }}</div>
-        </section>
-        <section>
-          <h4 i18n>Date de contact</h4>
-          <div i18n class="extra-data-row">Telefon fix: {{ extraData().landline }}</div>
-          <div i18n class="extra-data-row">Telefon mobil: {{ extraData().mobilePhone }}</div>
-          <div i18n class="extra-data-row">E-mail personal: {{ extraData().personalEmail }}</div>
-        </section>
-        <section>
-          <h4 i18n>Domiciliu</h4>
-          <div i18n class="extra-data-row">Țară: România</div>
-          <div i18n class="extra-data-row">Județ/Sector: {{ extraData().address.county }}</div>
-          <div i18n class="extra-data-row">Localitate: {{ extraData().address.locality }}</div>
-          <div i18n class="extra-data-row">Linia 1: {{ extraData().address.street }} nr. {{ extraData().address.streetNumber }}</div>
-          @if(extraData().address.apartment) {
-            <div i18n class="extra-data-row">Linia 2: Bl. {{ extraData().address.building }}, Sc. {{ extraData().address.stair }}, Et. {{ extraData().address.floor }}, Ap. {{ extraData().address.apartment }}</div>
-          }
-        </section>
-      </div>
-    </mat-expansion-panel>
-  }
+  <mat-expansion-panel>
+    <mat-expansion-panel-header>
+      <mat-panel-title i18n>Date necesare înscrierii</mat-panel-title>
+      @if(canGenerateDocuments() && areDocumentsGenerated()) {
+        <button matButton [disabled]="isWaitingForDocumentGeneration()" (click)="$event.stopPropagation(); generateDocuments()">
+          <mat-icon>refresh</mat-icon>
+          <span i18n>Regenerați documentele</span>
+        </button>
+      }
+    </mat-expansion-panel-header>
+    <app-user-details [user]="user()" />
+  </mat-expansion-panel>
   <div class="document-section">
     <div class="section-header">
       <h4 i18n>Documente administrative</h4>
@@ -372,7 +344,7 @@
       [documentReuploadRequests]="paper().documentReuploadRequests"
       [sessionSettings]="sessionSettings()"
       perspective="student"
-      [canEdit]="paper().isValid == null && !!extraData()"
+      [canEdit]="paper().isValid == null && areDocumentsGenerated()"
       (areDocumentsUploaded)="areSecretaryDocumentsUploaded.set($event)"
       (documentEvents)="onDocumentsChange($event)"
       (reuploadRequestsResolved)="reuploadRequestSecretaryDocuments.set($event)"
@@ -391,7 +363,7 @@
       [documentReuploadRequests]="paper().documentReuploadRequests"
       [sessionSettings]="sessionSettings()"
       perspective="student"
-      [canEdit]="paper().isValid == null && !!extraData()"
+      [canEdit]="paper().isValid == null && areDocumentsGenerated()"
       (areDocumentsUploaded)="arePaperDocumentsUploaded.set($event)"
       (documentEvents)="onDocumentsChange($event)"
       (reuploadRequestsResolved)="reuploadRequestPaperDocuments.set($event)"

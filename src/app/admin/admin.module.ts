@@ -3,14 +3,12 @@ import { CommonModule } from '@angular/common';
 import { AdminRoutingModule } from './admin-routing.module';
 import { AdminComponent } from './admin.component';
 import { AdminStudentsComponent } from './pages/students/students.component';
-import { StudentDialogComponent } from './dialogs/new-student-dialog/student-dialog.component';
+import { StudentDialogComponent } from './dialogs/student-dialog/student-dialog.component';
 import { StudentImportDialogComponent } from './dialogs/student-import-dialog/student-import-dialog.component';
-import { StudentDeleteDialogComponent } from './dialogs/student-delete-dialog/student-delete-dialog.component';
 import { DragDropModule } from '@angular/cdk/drag-drop';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { AdminTeacherDialogComponent } from './dialogs/teacher-dialog/teacher-dialog.component';
+import { StaffDialogComponent } from './dialogs/staff-dialog/staff-dialog.component';
 import { AdminTeachersComponent } from './pages/teachers/teachers.component';
-import { AdminTeacherDeleteDialogComponent } from './dialogs/teacher-delete-dialog/teacher-delete-dialog.component';
 import { AdminDomainsComponent } from './pages/domains/domains.component';
 import { AdminDomainDialogComponent } from './dialogs/domain-dialog/domain-dialog.component';
 import { SharedModule } from '../shared/shared.module';
@@ -35,11 +33,12 @@ import { ReportsComponent } from './pages/reports/reports.component';
 import { SignUpRequestsComponent } from './pages/sign-up-requests/sign-up-requests.component';
 import { SignUpRequestDialogComponent } from './dialogs/sign-up-request-dialog/sign-up-request-dialog.component';
 import { AdminsComponent } from './pages/admins/admins.component';
-import { AdminEditDialogComponent } from './dialogs/admin-edit-dialog/admin-edit-dialog.component';
 import { SudoDialogComponent } from './dialogs/sudo-dialog/sudo-dialog.component';
 import { ImportResultDialogComponent } from './dialogs/import-result-dialog/import-result-dialog.component';
 import { NgxJsonViewerModule } from 'ngx-json-viewer';
 import { UploadFileDirective } from '../shared/directives/upload-file.directive';
+import { UserDetailsComponent } from '../shared/components/user-details/user-details.component';
+import { UserRolesPipe } from '../shared/pipes/user-roles.pipe';
 import { DatetimePipe } from '../shared/pipes/datetime.pipe';
 import { TextProgressSpinnerComponent } from '../shared/components/text-progress-spinner/text-progress-spinner.component';
 import { MatDatepickerModule } from '@angular/material/datepicker';
@@ -69,10 +68,8 @@ const materialDeps = [
     AdminStudentsComponent,
     StudentDialogComponent,
     StudentImportDialogComponent,
-    StudentDeleteDialogComponent,
     AdminTeachersComponent,
-    AdminTeacherDialogComponent,
-    AdminTeacherDeleteDialogComponent,
+    StaffDialogComponent,
     AdminDomainsComponent,
     AdminDomainDialogComponent,
     AdminTopicsComponent,
@@ -90,7 +87,6 @@ const materialDeps = [
     SignUpRequestsComponent,
     SignUpRequestDialogComponent,
     AdminsComponent,
-    AdminEditDialogComponent,
     SudoDialogComponent,
     ImportResultDialogComponent,
     ImportErrorsDialogComponent,
@@ -107,6 +103,8 @@ const materialDeps = [
     UploadFileDirective,
     LogLinkDirective,
     DatetimePipe,
+    UserRolesPipe,
+    UserDetailsComponent,
     FilterableSelect,
     ImportDialogContentComponent,
     ...materialDeps,

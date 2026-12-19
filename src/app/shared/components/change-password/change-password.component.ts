@@ -3,6 +3,7 @@ import { FormControl, FormGroup, FormGroupDirective, ReactiveFormsModule, Valida
 import { ErrorStateMatcher } from '@angular/material/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
+import { getAreaPath } from '../../../lib/utils';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { LoadingComponent } from '../loading/loading.component';
@@ -62,7 +63,7 @@ export class ChangePasswordComponent implements OnInit {
     this.auth.signInWithTokenAndChangePassword(this.token, password).subscribe(res => {
       this.loading = false;
       if(!res.error) {
-        this.router.navigate(["dashboard"]);
+        this.router.navigate([getAreaPath(res.user)]);
       }
     });
   }

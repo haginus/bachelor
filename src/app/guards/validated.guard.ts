@@ -2,6 +2,7 @@ import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, RouterStateSnapshot, Router, CanActivateFn } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AuthService } from '../services/auth.service';
+import { getAreaPath, isAreaValidated } from '../lib/utils';
 
 export const validatedGuard: CanActivateFn = async (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
   const authService = inject(AuthService);
@@ -10,8 +11,8 @@ export const validatedGuard: CanActivateFn = async (route: ActivatedRouteSnapsho
   if(!user) {
     return false;
   }
-  if(!user.validated) {
-    return router.createUrlTree([user.type, 'setup']);
+  if(!isAreaValidated(user)) {
+    return router.createUrlTree([getAreaPath(user), 'setup']);
   }
   return true;
 }

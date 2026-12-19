@@ -87,9 +87,9 @@
           <mat-form-field appearance="outline">
             <mat-label i18n>Programul de studii</mat-label>
             <mat-select formControlName="specializationId">
-              @for(specialization of chosenDomain?.specializations; track specialization.id) {
-                <mat-option [value]="specialization.id">
-                  <span>{{ specialization.name }} ({{ specialization.studyForm.toLocaleUpperCase() }})</span>
+              @for(studyProgram of chosenDomain?.studyPrograms; track studyProgram.id) {
+                <mat-option [value]="studyProgram.id">
+                  <span>{{ studyProgram.name }} ({{ studyProgram.studyForm.toLocaleUpperCase() }})</span>
                 </mat-option>
               }
             </mat-select>

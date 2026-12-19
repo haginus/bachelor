@@ -25,20 +25,20 @@
             </div>
           </div>
         </div>
-        @if(user.type === 'student') {
+        @if(enrollment) {
           <div class="list-item">
             <mat-icon>groups</mat-icon>
             <div class="content">
               <div i18n>Grupă</div>
-              <div>{{ $any(user).group }}</div>
+              <div>{{ enrollment.groupName }}</div>
             </div>
           </div>
-          @if(($any(user)).specialization) {
+          @if(enrollment.studyProgram) {
             <div class="list-item">
               <mat-icon>work_outline</mat-icon>
               <div class="content">
                 <div i18n>Program de studiu</div>
-                <div>{{ ($any(user)).specialization.name }}</div>
+                <div>{{ enrollment.studyProgram.name }}</div>
               </div>
             </div>
           }

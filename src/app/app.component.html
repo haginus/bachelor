@@ -37,8 +37,8 @@
       </div>
     </div>
     <div class="section">
-      @for(identity of alternativeIdentities; track identity.id) {
-        <app-identity-list-item [user]="identity" (click)="switchUser(identity); userMenuTrigger.closeMenu()" />
+      @for(area of otherAreas; track $index) {
+        <app-area-list-item [area]="area" (click)="switchArea(area); userMenuTrigger.closeMenu()" />
       }
       @if(user?._impersonatedBy) {
         <button mat-button (click)="release(); userMenuTrigger.closeMenu()">
@@ -75,8 +75,8 @@
           @if(user) {
             <div class="user-name" fxHide.lt-sm>
               <div>{{ user.firstName }} {{ user.lastName }}</div>
-              @if(isStudent(user)) {
-                <div i18n>Gr. {{ user.group }}</div>
+              @if(currentEnrollment) {
+                <div i18n>Gr. {{ currentEnrollment.groupName }}</div>
               }
             </div>
           }
@@ -102,7 +102,7 @@
               <span i18n>Informații și întrebări</span>
             </a>
           </div>
-          @if(!$any(user).paper) {
+          @if(!currentEnrollment?.paper) {
             <div class="nav-list">
               <a class="nav-list-item" routerLink="student/suggested-teachers" routerLinkActive="active">
                 <mat-icon>stars</mat-icon>

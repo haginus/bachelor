@@ -15,7 +15,8 @@ import { MatStepperModule } from '@angular/material/stepper';
 import { MatListModule } from '@angular/material/list';
 import { UserProfileEditorComponent } from '../../../shared/components/user-profile-editor/user-profile-editor.component';
 import { AsyncPipe, TitleCasePipe } from '@angular/common';
-import { Student, Topic } from '../../../lib/types';
+import { Enrollment, Topic, User } from '../../../lib/types';
+import { getCurrentEnrollment } from '../../../lib/utils';
 
 @Component({
   selector: 'student-setup',
@@ -45,14 +46,17 @@ export class StudentSetupComponent implements OnInit {
   loadingUser: boolean = true;
   loadingValidation: boolean = true;
 
-  user!: Student;
+  user!: User;
+  enrollment!: Enrollment;
 
   STUDY_FORMS = STUDY_FORMS;
   FUNDING_FORMS = FUNDING_FORMS;
 
   async ngOnInit() {
-    this.user = await firstValueFrom(this.authService.userData) as Student;
-    if(!this.user.validated) {
+    const user = await firstValueFrom(this.authService.userData);
+    this.user = user;
+    this.enrollment = getCurrentEnrollment(user);
+    if(!this.enrollment.validated) {
       this.loadingUser = false;
     } else {
       this.router.navigate(['student']);

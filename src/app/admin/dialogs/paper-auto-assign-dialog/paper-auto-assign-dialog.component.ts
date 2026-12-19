@@ -19,7 +19,7 @@ export class PaperAutoAssignDialogComponent extends ImportDialogComponent {
     mimeType: null,
     properties: [
       { name: 'Titlu lucrare', entityPropertyPath: 'title', propertyPath: 'title' },
-      { name: 'Student', entityPropertyPath: 'student.fullName', propertyPath: 'student.fullName' },
+      { name: 'Student', entityPropertyPath: 'enrollment.user.fullName', propertyPath: 'enrollment.user.fullName' },
       { name: 'Profesor', entityPropertyPath: 'teacher.fullName', propertyPath: 'teacher.fullName' },
       { name: 'Comisie', entityPropertyPath: 'committee.name', propertyPath: 'committee.name' },
     ],

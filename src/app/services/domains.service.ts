@@ -1,6 +1,6 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
-import { Domain } from "../lib/types";
+import { Domain, StudyProgram } from "../lib/types";
 import { environment } from "../../environments/environment";
 
 @Injectable({
@@ -35,6 +35,6 @@ export class DomainsService {
   }
 }
 
-type DomainDto = Omit<Domain, 'id' | 'specializations'> & {
-  specializations: (Omit<Domain['specializations'][number], 'id'> & { id?: number })[];
+type DomainDto = Omit<Domain, 'id' | 'identityId' | 'studyPrograms'> & {
+  studyPrograms: (Pick<StudyProgram, 'name' | 'catalogName' | 'studyYears' | 'studyForm'> & { id?: number; secretaryId: number | null; })[];
 }

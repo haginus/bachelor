@@ -6,13 +6,14 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { RecaptchaComponent, RecaptchaModule } from 'ng-recaptcha';
 import { firstValueFrom, Subscription } from 'rxjs';
 import { AuthService } from '../../../services/auth.service';
+import { IdentitySignInService } from '../../../services/identity-sign-in.service';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatButtonModule } from '@angular/material/button';
 import { LoadingComponent } from '../loading/loading.component';
 import { ProblemReportButtonComponent } from '../../../components/problem-report/problem-report.component';
-import { IdentityListItemComponent } from '../identity-list-item/identity-list-item.component';
-import { User } from '../../../lib/types';
+import { getAreaPath, getLandingUrl } from '../../../lib/utils';
+import { SessionUser } from '../../../lib/types';
 import { ThemeService } from '../../../services/theme.service';
 import { AppControlsComponent } from '../app-controls/app-controls.component';
 import { ThemedImageDirective } from '../../directives/themed-image.directive';
@@ -32,7 +33,6 @@ import { ThemedImageDirective } from '../../directives/themed-image.directive';
     ProblemReportButtonComponent,
     LoadingComponent,
     RouterLink,
-    IdentityListItemComponent,
     AppControlsComponent,
     ThemedImageDirective,
   ],
@@ -41,6 +41,7 @@ export class LoginComponent implements OnInit, OnDestroy {
 
   constructor(
     private auth: AuthService,
+    private identitySignIn: IdentitySignInService,
     private router: Router,
     private snackBar: MatSnackBar,
     private route: ActivatedRoute,
@@ -51,6 +52,10 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.routeSub = this.route.queryParams.subscribe(params => {
       this.nextRoute = params['next'];
     });
+    this.identitySignIn.prepare().then(
+      isAvailable => this.canUseIdentity = isAvailable,
+      error => console.error(error),
+    );
   }
 
   ngOnDestroy(): void {
@@ -60,6 +65,7 @@ export class LoginComponent implements OnInit, OnDestroy {
   routeSub: Subscription;
 
   loading: boolean = false;
+  canUseIdentity = false;
 
   loginForm = new FormGroup({
     'email': new FormControl(null, [Validators.email, Validators.required]),
@@ -70,9 +76,7 @@ export class LoginComponent implements OnInit, OnDestroy {
     'email': new FormControl(null, [Validators.email, Validators.required]),
   });
 
-  identities: User[] = [];
-
-  view: 'login' | 'forgotPassword' | 'pickIdentity' = 'login';
+  view: 'login' | 'forgotPassword' = 'login';
 
   nextRoute: string = null;
 
@@ -89,11 +93,30 @@ export class LoginComponent implements OnInit, OnDestroy {
     this.captchaToken = null;
   }
 
-  handleSuccessfulLogin(user: User) {
-    if(this.nextRoute) {
-      this.router.navigateByUrl(this.nextRoute);
+  handleSuccessfulLogin(user: SessionUser) {
+    if(user.type) {
+      this.router.navigateByUrl(getLandingUrl(user, this.nextRoute));
     } else {
-      this.router.navigate([user.type]);
+      this.router.navigate([getAreaPath(user)], { queryParams: { next: this.nextRoute } });
+    }
+  }
+
+  async signInWithIdentity() {
+    let request: Awaited<ReturnType<IdentitySignInService['requestCode']>>;
+    try {
+      request = await this.identitySignIn.requestCode();
+    } catch(error) {
+      if(error?.code !== 'POPUP_CLOSED_BY_USER') {
+        this.snackBar.open($localize`Autentificarea cu FMI Identity a eșuat. Încercați din nou.`);
+      }
+      return;
+    }
+    this.loading = true;
+    const result = await firstValueFrom(this.auth.signInWithIdentity(request.code, request.codeVerifier));
+    if(result.error) {
+      this.loading = false;
+    } else {
+      this.handleSuccessfulLogin(result.user);
     }
   }
 
@@ -106,30 +129,9 @@ export class LoginComponent implements OnInit, OnDestroy {
         this.handleError(res.error);
         this.loading = false;
       } else {
-        if(res.alternativeIdentities?.length > 0) {
-          this.identities = [res.user, ...res.alternativeIdentities];
-          this.changeView('pickIdentity');
-          this.loading = false;
-        } else {
-          this.handleSuccessfulLogin(res.user);
-        }
+        this.handleSuccessfulLogin(res.user);
       }
     })
-  }
-
-  async pickIdentity(identityIndex: number) {
-    this.loading = true;
-    try {
-      if(identityIndex != 0) {
-        const result = await firstValueFrom(this.auth.switchUser(this.identities[identityIndex].id));
-        if(result.error) {
-          return;
-        }
-      }
-      this.handleSuccessfulLogin(this.identities[identityIndex]);
-    } finally {
-      this.loading = false;
-    }
   }
 
   async sendForgotPasswordEmail() {

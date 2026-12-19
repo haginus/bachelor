@@ -4,7 +4,7 @@
       <mat-icon>edit</mat-icon>
       <span i18n>Editați lucrarea</span>
     </button>
-    @if(paper.student.submission?.isSubmitted) {
+    @if(paper.enrollment.submission?.isSubmitted) {
       <button mat-menu-item (click)="unsubmitPaper(paper)" [disabled]="!canEditPapers">
         <mat-icon>close</mat-icon>
         <span i18n>Anulați înscrierea</span>
@@ -76,7 +76,7 @@
       <ng-container matColumnDef="status">
         <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let row">
-          @if(row.student.submission?.isSubmitted) {
+          @if(row.enrollment.submission?.isSubmitted) {
             <mat-icon class="status-icon" matTooltip="Lucrare înscrisă">task</mat-icon>
           }
           @if(!paperNeedsAttentionMap[row.id]) {
@@ -106,12 +106,12 @@
 
       <ng-container matColumnDef="student">
         <th i18n mat-header-cell *matHeaderCellDef mat-sort-header> Student </th>
-        <td mat-cell *matCellDef="let row"> {{row.student?.lastName}} {{row.student?.firstName}} </td>
+        <td mat-cell *matCellDef="let row"> {{ row.enrollment.user.lastName }} {{ row.enrollment.user.firstName }} </td>
       </ng-container>
 
       <ng-container matColumnDef="promotion">
         <th i18n mat-header-cell *matHeaderCellDef mat-sort-header> Promoție </th>
-        <td mat-cell *matCellDef="let row"> {{row.student?.promotion }} </td>
+        <td mat-cell *matCellDef="let row"> {{ row.enrollment.promotionYear }} </td>
       </ng-container>
 
       <ng-container matColumnDef="committee">
@@ -142,7 +142,7 @@
               }
             </div>
             <div class="contact-info">
-              <app-user-snippet [user]="paper.student"></app-user-snippet>
+              <app-user-snippet [user]="paper.enrollment.user" [enrollment]="paper.enrollment"></app-user-snippet>
             </div>
             @if(paper.gradeAverage != null) {
               <div class="grade-badge">

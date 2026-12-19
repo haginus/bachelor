@@ -4,11 +4,15 @@
       <mat-icon>edit</mat-icon>
       <span>Editați lucrarea</span>
     </button>
+    <button mat-menu-item (click)="generateDocuments(paper)" [disabled]="paper.isValid != null">
+      <mat-icon>note_add</mat-icon>
+      <span>Generați documentele de înscriere</span>
+    </button>
     <button mat-menu-item (click)="requestDocumentReupload(paper)" [disabled]="paper.isValid != null">
       <mat-icon>file_present</mat-icon>
       <span>Solicitați reîncărcarea documentelor</span>
     </button>
-    @if(paper.student.submission?.isSubmitted) {
+    @if(paper.enrollment.submission?.isSubmitted) {
     <button mat-menu-item [disabled]="paper.isValid != null" (click)="submitPaper(paper, false)">
       <mat-icon>close</mat-icon>
       <span>Anulați înscrierea</span>
@@ -109,13 +113,13 @@
         </mat-form-field>
         <mat-form-field appearance="outline" fxFlex="50" fxFlex.lt-md="100">
           <mat-label>Program de studiu</mat-label>
-          <mat-select formControlName="specializationId">
+          <mat-select formControlName="studyProgramId">
             <mat-option [value]="null">--</mat-option>
             @for (domain of domains | async; track domain.id) {
               @if(domain.id === paperFilterForm.get('domainId').value) {
-                @for (specialization of domain.specializations; track specialization) {
-                  <mat-option [value]="specialization.id">
-                    {{ specialization.name }} ({{ STUDY_FORMS[specialization.studyForm] }})
+                @for (studyProgram of domain.studyPrograms; track studyProgram.id) {
+                  <mat-option [value]="studyProgram.id">
+                    {{ studyProgram.name }} ({{ STUDY_FORMS[studyProgram.studyForm] }})
                   </mat-option>
                 }
               }
@@ -172,8 +176,8 @@
 
       <ng-container matColumnDef="student">
         <th mat-header-cell *matHeaderCellDef> Student </th>
-        <td mat-cell *matCellDef="let row" class="clickable" (click)="openStudentDialog(row.student.id, $event)">
-          {{row.student?.lastName}} {{row.student?.firstName}} </td>
+        <td mat-cell *matCellDef="let row" class="clickable" (click)="openStudentDialog(row.enrollment, $event)">
+          {{ row.enrollment.user.lastName }} {{ row.enrollment.user.firstName }} </td>
       </ng-container>
 
       <ng-container matColumnDef="teacher">
@@ -215,15 +219,15 @@
                 <mat-icon class="status-icon severe">close</mat-icon>
                 }
                 <b>Lucrare {{ paper.isValid ? 'validată' : 'invalidată' }}</b>
-                @if(paper.isValid && paper.student?.generalAverage) {
-                <b>&nbsp;(M.G. {{ paper.student.generalAverage.toFixed(2) }})</b>
+                @if(paper.isValid && paper.enrollment.generalAverage) {
+                <b>&nbsp;(M.G. {{ paper.enrollment.generalAverage.toFixed(2) }})</b>
                 }
               </div>
               <button mat-icon-button matTooltip="Reluați validarea" (click)="undoValidatePaper(paper)">
                 <mat-icon>undo</mat-icon>
               </button>
             </div>
-            } @else if(paper.student.submission?.isSubmitted) {
+            } @else if(paper.enrollment.submission?.isSubmitted) {
             <div fxLayout="row" fxLayoutAlign="center" fxLayoutGap="10px" class="paper-actions">
               <div [matTooltip]="!paper.documentsUploaded ? 'Studentul nu a încărcat toate documentele.' : ''">
                 <button matButton="filled" color="primary" (click)="validatePaper(paper, true)"
@@ -241,7 +245,7 @@
               <div mat-subheader>Documente</div>
               <app-paper-document-list
                 [paperId]="paper.id"
-                [signUserId]="paper.studentId"
+                [signUserId]="paper.enrollment.userId"
                 [requiredDocuments]="paper.requiredDocuments"
                 [documentReuploadRequests]="paper.documentReuploadRequests || []" [documents]="paper.documents"
                 perspective="admin" [canEdit]="paper.isValid == null" [documentNameSuffix]="paper | paperTitle"

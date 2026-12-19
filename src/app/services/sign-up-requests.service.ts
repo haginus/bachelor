@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../environments/environment';
-import { SignUpRequest, Student } from '../lib/types';
+import { SignUpRequest, User } from '../lib/types';
 import { removeEmptyProperties } from '../lib/utils';
 import { FilesService } from './files.service';
 
@@ -26,8 +26,8 @@ export class SignUpRequestsService {
     return this.http.get<SignUpRequest>(`${this.baseUrl}/${id}`);
   }
 
-  accept(id: number, additionalDetails?: SignUpRequestPartialDto): Observable<Student> {
-    return this.http.post<Student>(`${this.baseUrl}/${id}/accept`, removeEmptyProperties(additionalDetails || {}));
+  accept(id: number, additionalDetails?: SignUpRequestPartialDto): Observable<User> {
+    return this.http.post<User>(`${this.baseUrl}/${id}/accept`, removeEmptyProperties(additionalDetails || {}));
   }
 
   decline(id: number): Observable<void> {

@@ -63,7 +63,7 @@
         </context-group>
       </trans-unit>
       <trans-unit id="1979192284281227015" datatype="html">
-        <source>Gr. <x id="INTERPOLATION" equiv-text="{{ user.group }}"/></source>
+        <source>Gr. <x id="INTERPOLATION" equiv-text="{{ currentEnrollment.groupName }}"/></source>
         <target state="translated">Group <x id="INTERPOLATION" equiv-text="{{ user.group }}" /></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/app.component.html</context>
@@ -91,7 +91,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/student-routing.module.ts</context>
-          <context context-type="linenumber">32</context>
+          <context context-type="linenumber">33</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7432841482119056142" datatype="html">
@@ -143,7 +143,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/student-routing.module.ts</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3770902665364909452" datatype="html">
@@ -155,7 +155,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/teacher-routing.module.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5010913151313530900" datatype="html">
@@ -174,12 +174,12 @@
           <context context-type="linenumber">167,168</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7809193669170354120" datatype="html">
-        <source>Finalizare studii</source>
-        <target state="translated">Graduation</target>
+      <trans-unit id="6820746514551800200" datatype="html">
+        <source>Alegeți zona</source>
+        <target state="translated">Choose an area</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/app.component.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="sourcefile">src/app/app.routes.ts</context>
+          <context context-type="linenumber">35</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2256434636039833043" datatype="html">
@@ -327,7 +327,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">178,179</context>
+          <context context-type="linenumber">169,170</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/grade-paper/grade-paper.component.html</context>
@@ -382,16 +382,172 @@
           <context context-type="linenumber">119</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5711545194630160326" datatype="html">
+        <source>Bună, <x id="INTERPOLATION" equiv-text="{{ user.firstName }}"/></source>
+        <target state="translated">Hello, <x id="INTERPOLATION" equiv-text="{{ user.firstName }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">4,5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2664166372389183656" datatype="html">
+        <source>Alegeți zona în care doriți să intrați.</source>
+        <target state="translated">Choose the area you would like to enter.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5505741739925572643" datatype="html">
+        <source> Contul dvs. este pregătit, dar nu aveți încă acces la nicio zonă. Dacă sunteți student și nu vă vedeți înmatriculările, contactați administrația pentru a le asocia contului dvs. </source>
+        <target state="translated"> Your account is ready, but you don't have access to an area yet. If you are a student and don't see your enrolments, contact the administration to link them to your account. </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2149300564474427551" datatype="html">
+        <source>Administrator</source>
+        <target state="translated">Administrator</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1951700598853747032" datatype="html">
+        <source>Gestionați utilizatorii, lucrările, comisiile și sesiunea de examinare.</source>
+        <target state="translated">Manage users, theses, committees and the examination session.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="426456457801654385" datatype="html">
+        <source>Intrați în zona de administrare</source>
+        <target state="translated">Enter the administration area</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">24,25</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3582268647976022928" datatype="html">
+        <source>Secretar</source>
+        <target state="translated">Secretary</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">32,33</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lib/constants.ts</context>
+          <context context-type="linenumber">54</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6489477658570273000" datatype="html">
+        <source>Gestionați studenții și dosarele de înscriere.</source>
+        <target state="translated">Manage students and their registration documents.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">34,35</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2507873655983918400" datatype="html">
+        <source>Intrați în zona secretariatului</source>
+        <target state="translated">Enter the faculty office area</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">36,37</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2916542310798441362" datatype="html">
+        <source>Profesor</source>
+        <target state="translated">Teacher</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">44,45</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/application-list/application-list.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
+          <context context-type="linenumber">161</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6076758511084857935" datatype="html">
+        <source>Gestionați ofertele, lucrările pe care le coordonați și comisiile din care faceți parte.</source>
+        <target state="translated">Manage your offers, the theses you supervise and the committees you are part of.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">46,47</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1775060198119968354" datatype="html">
+        <source>Intrați în zona profesorului</source>
+        <target state="translated">Enter the teacher area</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1951089763019042037" datatype="html">
+        <source>Student</source>
+        <target state="translated">Student</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">56,57</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/application-list/application-list.component.html</context>
+          <context context-type="linenumber">24</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
+          <context context-type="linenumber">158</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/teacher/pages/committee-papers/committee-papers.component.html</context>
+          <context context-type="linenumber">170</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2415527262798857273" datatype="html">
+        <source>Alegeți înmatricularea pentru care doriți să continuați.</source>
+        <target state="translated">Choose the enrolment you want to continue with.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">58,59</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1643426132095065248" datatype="html">
+        <source>Grupa <x id="INTERPOLATION" equiv-text="{{ area.enrollment.groupName }}"/> · Promoția <x id="INTERPOLATION_1" equiv-text="{{ area.enrollment.promotionYear }}"/></source>
+        <target state="translated">Group <x id="INTERPOLATION" equiv-text="{{ area.enrollment.groupName }}"/> · Class of <x id="INTERPOLATION_1" equiv-text="{{ area.enrollment.promotionYear }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">66,67</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7809193669170354120" datatype="html">
+        <source>Finalizare studii</source>
+        <target state="translated">Graduation</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lib/constants.ts</context>
+          <context context-type="linenumber">3</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3219672882391837582" datatype="html">
         <source>licență</source>
         <target state="translated">bachelor's</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">4</context>
+          <context context-type="linenumber">6</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">39</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2704093083009355370" datatype="html">
@@ -399,7 +555,7 @@
         <target state="translated">master's</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">5</context>
+          <context context-type="linenumber">7</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8100134447503564681" datatype="html">
@@ -407,7 +563,7 @@
         <target state="translated">state-funded</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">9</context>
+          <context context-type="linenumber">11</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1271789217212608607" datatype="html">
@@ -415,7 +571,7 @@
         <target state="translated">self-funded</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">10</context>
+          <context context-type="linenumber">12</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1144330176264442835" datatype="html">
@@ -423,7 +579,7 @@
         <target state="translated">Full-time study</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">14</context>
+          <context context-type="linenumber">16</context>
         </context-group>
       </trans-unit>
       <trans-unit id="633718360348251170" datatype="html">
@@ -431,7 +587,7 @@
         <target state="translated">Part-time study</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">17</context>
         </context-group>
       </trans-unit>
       <trans-unit id="823260042749163958" datatype="html">
@@ -439,7 +595,7 @@
         <target state="translated">Distance learning</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">16</context>
+          <context context-type="linenumber">18</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8066562879192184833" datatype="html">
@@ -447,7 +603,7 @@
         <target state="translated">student</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">22</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2463416209219724237" datatype="html">
@@ -455,7 +611,7 @@
         <target state="translated">teacher</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">21</context>
+          <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
       <trans-unit id="728403974485298250" datatype="html">
@@ -463,7 +619,7 @@
         <target state="translated">committee</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">22</context>
+          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8307427334498878455" datatype="html">
@@ -471,7 +627,7 @@
         <target state="translated">administrator</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">23</context>
+          <context context-type="linenumber">25</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5468120982113564495" datatype="html">
@@ -479,7 +635,7 @@
         <target state="translated">secretary</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="linenumber">26</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5303897998988211918" datatype="html">
@@ -487,7 +643,7 @@
         <target state="translated">diploma</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">29</context>
+          <context context-type="linenumber">40</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6331649003962549688" datatype="html">
@@ -495,7 +651,7 @@
         <target state="translated">master's</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">30</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6950936925798703909" datatype="html">
@@ -503,7 +659,7 @@
         <target state="translated">Single</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2539642145870782684" datatype="html">
@@ -511,7 +667,7 @@
         <target state="translated">Married</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">35</context>
+          <context context-type="linenumber">46</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2517270999636542233" datatype="html">
@@ -519,7 +675,7 @@
         <target state="translated">Divorced</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">36</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2288864247444305389" datatype="html">
@@ -527,7 +683,7 @@
         <target state="translated">Widowed</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">37</context>
+          <context context-type="linenumber">48</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1898555401523400393" datatype="html">
@@ -535,7 +691,7 @@
         <target state="translated">Remarried</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">49</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8203606244896660750" datatype="html">
@@ -543,23 +699,11 @@
         <target state="translated">Chair</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="linenumber">53</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
           <context context-type="linenumber">23</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3582268647976022928" datatype="html">
-        <source>Secretar</source>
-        <target state="translated">Secretary</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">43</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
-          <context context-type="linenumber">24</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6059914645063968921" datatype="html">
@@ -567,7 +711,7 @@
         <target state="translated">Member</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">55</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
@@ -583,11 +727,11 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/auth.service.ts</context>
-          <context context-type="linenumber">250</context>
+          <context context-type="linenumber">254</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/auth.service.ts</context>
-          <context context-type="linenumber">258</context>
+          <context context-type="linenumber">262</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/loader.service.ts</context>
@@ -607,11 +751,11 @@
         </context-group>
       </trans-unit>
       <trans-unit id="1542581053445978964" datatype="html">
-        <source> · Gr. <x id="PH" equiv-text="user.group"/></source>
+        <source> · Gr. <x id="PH" equiv-text="groupName"/></source>
         <target state="translated"> · Group <x id="PH" equiv-text="user.group" /></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/utils.ts</context>
-          <context context-type="linenumber">94</context>
+          <context context-type="linenumber">130</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3825802286872185103" datatype="html">
@@ -880,34 +1024,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/application-list/application-list.component.html</context>
           <context context-type="linenumber">16,21</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1951089763019042037" datatype="html">
-        <source>Student</source>
-        <target state="translated">Student</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/application-list/application-list.component.html</context>
-          <context context-type="linenumber">24</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">167</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/teacher/pages/committee-papers/committee-papers.component.html</context>
-          <context context-type="linenumber">170</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2916542310798441362" datatype="html">
-        <source>Profesor</source>
-        <target state="translated">Teacher</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/application-list/application-list.component.html</context>
-          <context context-type="linenumber">26</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">170</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5295957571517897305" datatype="html">
@@ -1179,7 +1295,7 @@
         <target state="translated">Document uploaded.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/document-upload-dialog/document-upload-dialog.component.ts</context>
-          <context context-type="linenumber">48</context>
+          <context context-type="linenumber">50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1552869985291696066" datatype="html">
@@ -1327,7 +1443,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.ts</context>
-          <context context-type="linenumber">179</context>
+          <context context-type="linenumber">176</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3290085489094536351" datatype="html">
@@ -1558,6 +1674,14 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">77,78</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7416563330625555846" datatype="html">
+        <source>Se finalizează autentificarea...</source>
+        <target state="translated">Finishing sign-in...</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/identity-callback/identity-callback.component.ts</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="languageSavedDevelopment" datatype="html">
         <source>Preferința de limbă a fost salvată. Acest server de dezvoltare afișează o singură limbă.</source>
         <target state="translated">Language preference saved. This development server displays only one language.</target>
@@ -1566,24 +1690,36 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="754950724862209558" datatype="html">
+        <source>Autentificare cu FMI Identity</source>
+        <target state="translated">Sign in with FMI Identity</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
+          <context context-type="linenumber">16,17</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6418587205563450811" datatype="html">
+        <source>sau cu parolă</source>
+        <target state="translated">or with a password</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
+          <context context-type="linenumber">18</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1890300073702152532" datatype="html">
         <source>E-mail</source>
         <target state="translated">Email</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">15</context>
+          <context context-type="linenumber">23</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">33</context>
+          <context context-type="linenumber">41</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/sign-up/sign-up.component.html</context>
           <context context-type="linenumber">41</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">133</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/user-snippet/user-snippet.component.html</context>
@@ -1593,17 +1729,13 @@ The student will then be able to find another supervisor.</target>
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
           <context context-type="linenumber">70</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">127</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="7101237836888988638" datatype="html">
         <source>Parolă</source>
         <target state="translated">Password</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">19</context>
+          <context context-type="linenumber">27</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7303438244592320442" datatype="html">
@@ -1611,7 +1743,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Sign in</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">27,28</context>
+          <context context-type="linenumber">35,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6251404168062375696" datatype="html">
@@ -1619,15 +1751,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Send password reset email</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">41,42</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2476247895493979474" datatype="html">
-        <source>Alegeți identitatea cu care doriți să vă autentificați:</source>
-        <target state="translated">Choose the identity you want to sign in with:</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">46,47</context>
+          <context context-type="linenumber">49,50</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4431584005079357921" datatype="html">
@@ -1635,7 +1759,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;" />Forgotten your password?<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;" /></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">59,60</context>
+          <context context-type="linenumber">58,59</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8478421854405709358" datatype="html">
@@ -1643,7 +1767,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;" />Create a student account<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;" /></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">63,64</context>
+          <context context-type="linenumber">62,63</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2873960100499004408" datatype="html">
@@ -1651,7 +1775,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;" />Back to sign in<x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;" /></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">68,69</context>
+          <context context-type="linenumber">67,68</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/sign-up/sign-up.component.html</context>
@@ -1663,7 +1787,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Faculty of Mathematics and Computer Science,</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">75,76</context>
+          <context context-type="linenumber">74,75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7406243485786944625" datatype="html">
@@ -1671,7 +1795,15 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">University of Bucharest</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.html</context>
-          <context context-type="linenumber">77</context>
+          <context context-type="linenumber">76</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2827538248483082859" datatype="html">
+        <source>Autentificarea cu FMI Identity a eșuat. Încercați din nou.</source>
+        <target state="translated">Signing in with FMI Identity failed. Please try again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/login/login.component.ts</context>
+          <context context-type="linenumber">110</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7877152033950867269" datatype="html">
@@ -1679,7 +1811,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">The password reset email has been sent.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/login/login.component.ts</context>
-          <context context-type="linenumber">140</context>
+          <context context-type="linenumber">142</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4414526973182147521" datatype="html">
@@ -1775,7 +1907,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Document deleted.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/paper-document-list/paper-document-list.component.ts</context>
-          <context context-type="linenumber">298</context>
+          <context context-type="linenumber">300</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6959862024358027648" datatype="html">
@@ -1783,7 +1915,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Document not found.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/paper-document-list/paper-document-list.component.ts</context>
-          <context context-type="linenumber">322</context>
+          <context context-type="linenumber">324</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4027722088773632322" datatype="html">
@@ -2037,10 +2169,6 @@ The student will then be able to find another supervisor.</target>
           <context context-type="sourcefile">src/app/shared/components/paper-scheduler/paper-scheduler.component.ts</context>
           <context context-type="linenumber">59,60</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">318,319</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="1927742153129826979" datatype="html">
         <source>Lucrările au fost programate.</source>
@@ -2198,10 +2326,6 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">54,55</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">203,204</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/teacher-offer-dialog/teacher-offer-dialog.component.html</context>
           <context context-type="linenumber">87,88</context>
         </context-group>
@@ -2211,7 +2335,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">The document has been signed.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/sign-dialog/sign-dialog.component.ts</context>
-          <context context-type="linenumber">75</context>
+          <context context-type="linenumber">77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4033412473710815480" datatype="html">
@@ -2242,6 +2366,10 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">17,18</context>
         </context-group>
         <context-group purpose="location">
+          <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
+          <context context-type="linenumber">119</context>
+        </context-group>
+        <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/pages/setup/setup.component.html</context>
           <context context-type="linenumber">26,27</context>
         </context-group>
@@ -2254,20 +2382,12 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">27</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">34</context>
-        </context-group>
-        <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/setup/student-setup.component.html</context>
           <context context-type="linenumber">21,22</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
           <context context-type="linenumber">66</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">123</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/pages/setup/setup.component.html</context>
@@ -2280,10 +2400,6 @@ The student will then be able to find another supervisor.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/sign-up/sign-up.component.html</context>
           <context context-type="linenumber">33</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">83</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/setup/student-setup.component.html</context>
@@ -2538,44 +2654,12 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">23</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5319449106358428128" datatype="html">
-        <source>Se salveză datele...</source>
-        <target state="translated">Saving details...</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">4,5</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="4215126045450704323" datatype="html">
-        <source>Completați datele necesare înscrierii</source>
-        <target state="translated">Complete the registration details</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">8,10</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">117</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7178283706313135830" datatype="html">
-        <source> Editarea datelor va duce la regenerarea documentelor necesare înscrierii, acestea trebuind semnate din nou. </source>
-        <target state="translated">Editing your details will regenerate the registration documents. You will need to sign them again.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">15,16</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="8608484979197310166" datatype="html">
         <source>Date personale</source>
         <target state="translated">Personal details</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">21,22</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">324,325</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">2,3</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/setup/student-setup.component.html</context>
@@ -2586,260 +2670,192 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">14,15</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8893454546279736927" datatype="html">
-        <source>Nume de familie la naștere</source>
-        <target state="translated">Surname at birth</target>
+      <trans-unit id="7211518705046832243" datatype="html">
+        <source>Nume de familie la naștere: <x id="INTERPOLATION" equiv-text="{{ user().birthLastName || &apos;-&apos; }}"/></source>
+        <target state="translated">Surname at birth: <x id="INTERPOLATION" equiv-text="{{ extraData().birthLastName }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">24</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">3,4</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3999155929776034194" datatype="html">
-        <source>Nume de familie la înmatriculare</source>
-        <target state="translated">Surname at enrolment</target>
+      <trans-unit id="4784744775169434274" datatype="html">
+        <source>Nume de familie actual: <x id="INTERPOLATION" equiv-text="{{ user().lastName }}"/></source>
+        <target state="translated">Current surname: <x id="INTERPOLATION" equiv-text="{{ user().lastName }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">4,5</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7461123504074137800" datatype="html">
-        <source>Inițiala părintelui</source>
-        <target state="translated">Parent's initials</target>
+      <trans-unit id="5503028086220100177" datatype="html">
+        <source>Prenume: <x id="INTERPOLATION" equiv-text="{{ user().firstName }}"/></source>
+        <target state="translated">Given name: <x id="INTERPOLATION" equiv-text="{{ user().firstName }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">41</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">5,6</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7129896725514157426" datatype="html">
-        <source>Exemplu: A. G. B.</source>
-        <target state="translated">Example: A. G. B.</target>
+      <trans-unit id="1186153773281967894" datatype="html">
+        <source>Inițiala părintelui: <x id="INTERPOLATION" equiv-text="{{ user().parentInitial || &apos;-&apos; }}"/></source>
+        <target state="translated">Parent's initials: <x id="INTERPOLATION" equiv-text="{{ extraData().parentInitial }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">42</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">6,7</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3132217830675310253" datatype="html">
-        <source>Inițiala trebuie să fie majusculă, urmată de punct. Se acceptă maximum 3 inițiale separate prin spațiu. </source>
-        <target state="translated">Use capital letters followed by full stops. Up to 3 initials, separated by spaces, are accepted.</target>
+      <trans-unit id="2039561155793225528" datatype="html">
+        <source>Prenume tată: <x id="INTERPOLATION" equiv-text="{{ user().fatherFirstName || &apos;-&apos; }}"/></source>
+        <target state="translated">Father's given name: <x id="INTERPOLATION" equiv-text="{{ extraData().fatherName }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">43,44</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">7,8</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="2232334311829742983" datatype="html">
-        <source>Prenume tată</source>
-        <target state="translated">Father's given name</target>
+      <trans-unit id="7767918546570603365" datatype="html">
+        <source>Prenume mamă: <x id="INTERPOLATION" equiv-text="{{ user().motherFirstName || &apos;-&apos; }}"/></source>
+        <target state="translated">Mother's given name: <x id="INTERPOLATION" equiv-text="{{ extraData().motherName }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">50</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">8,9</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8933581688173212641" datatype="html">
-        <source>Prenume mamă</source>
-        <target state="translated">Mother's given name</target>
+      <trans-unit id="5735897484863762087" datatype="html">
+        <source>Data nașterii: <x id="INTERPOLATION" equiv-text="{{ (user().dateOfBirth | date:&quot;dd.MM.yyyy&quot;) || &apos;-&apos; }}"/></source>
+        <target state="translated">Date of birth: <x id="INTERPOLATION" equiv-text="{{ extraData().dateOfBirth | date:&quot;dd.MM.yyyy&quot;}}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">9,10</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="9066551872395018601" datatype="html">
-        <source>Data nașterii</source>
-        <target state="translated">Date of birth</target>
+      <trans-unit id="1440016246532057290" datatype="html">
+        <source>Stare civilă: <x id="INTERPOLATION" equiv-text="{{ CIVIL_STATUS[user().civilStatus] || &apos;-&apos; }}"/></source>
+        <target state="translated">Marital status: <x id="INTERPOLATION" equiv-text="{{ CIVIL_STATE[extraData().civilState] }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">10,11</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="1282593222407569651" datatype="html">
-        <source>Stare civilă</source>
-        <target state="translated">Marital status</target>
+      <trans-unit id="8646367800998978032" datatype="html">
+        <source>Cetățenie: <x id="INTERPOLATION" equiv-text="{{ (user().citizenship | countryName) || &apos;-&apos; }}"/></source>
+        <target state="translated">Citizenship: <x id="INTERPOLATION" equiv-text="{{ extraData().citizenship }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">65</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">11,12</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5032901024461226011" datatype="html">
-        <source>Cetățenie</source>
-        <target state="translated">Citizenship</target>
+      <trans-unit id="2901509413293784433" datatype="html">
+        <source>Etnie: <x id="INTERPOLATION" equiv-text="{{ user().ethnicity || &apos;-&apos; }}"/></source>
+        <target state="translated">Ethnicity: <x id="INTERPOLATION" equiv-text="{{ extraData().ethnicity }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">74</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">12,13</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="675264826692241250" datatype="html">
-        <source>Etnie</source>
-        <target state="translated">Ethnicity</target>
+      <trans-unit id="3303977315007119617" datatype="html">
+        <source>CNP: <x id="INTERPOLATION" equiv-text="{{ user().cnp || &apos;-&apos; }}"/></source>
+        <target state="translated">CNP: <x id="INTERPOLATION" equiv-text="{{ user().CNP || '-' }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">78</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">13,14</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7067541674798871643" datatype="html">
         <source>Locul nașterii</source>
         <target state="translated">Place of birth</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">88,89</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">338,339</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">16,17</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8677224837814349771" datatype="html">
-        <source>Țară</source>
-        <target state="translated">Country</target>
+      <trans-unit id="286775627100625186" datatype="html">
+        <source>Țară: <x id="INTERPOLATION" equiv-text="{{ (user().placeOfBirth?.country | countryName) || &apos;-&apos; }}"/></source>
+        <target state="translated">Country: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthCountry | countryName }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">91</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">17,18</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">141</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="6827548274806560255" datatype="html">
-        <source>Județ/Sector</source>
-        <target state="translated">County/Bucharest sector</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">101</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">151</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">29,30</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="2538718313181658258" datatype="html">
-        <source>Regiune</source>
-        <target state="translated">Region</target>
+      <trans-unit id="940082220051129325" datatype="html">
+        <source>Județ/Sector: <x id="INTERPOLATION" equiv-text="{{ user().placeOfBirth?.region || &apos;-&apos; }}"/></source>
+        <target state="translated">County/Bucharest sector: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthCounty }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">110</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">18,19</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">160</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">30,31</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5442954864172680373" datatype="html">
-        <source>Localitate</source>
-        <target state="translated">Town/City</target>
+      <trans-unit id="5626600342048780038" datatype="html">
+        <source>Localitate: <x id="INTERPOLATION" equiv-text="{{ user().placeOfBirth?.locality || &apos;-&apos; }}"/></source>
+        <target state="translated">Town/City: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthLocality }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">116</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">19,20</context>
         </context-group>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">166</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">31,32</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8937166019779146122" datatype="html">
         <source>Date de contact</source>
         <target state="translated">Contact details</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">121,122</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">344,345</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">22,23</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7794287411545218429" datatype="html">
-        <source>Telefon fix</source>
-        <target state="translated">Landline</target>
+      <trans-unit id="3562713196257456329" datatype="html">
+        <source>Telefon fix: <x id="INTERPOLATION" equiv-text="{{ user().landline || &apos;-&apos; }}"/></source>
+        <target state="translated">Landline: <x id="INTERPOLATION" equiv-text="{{ extraData().landline }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">124</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">23,24</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="8580430445148546118" datatype="html">
-        <source>Telefon mobil</source>
-        <target state="translated">Mobile phone</target>
+      <trans-unit id="3003295010657604241" datatype="html">
+        <source>Telefon mobil: <x id="INTERPOLATION" equiv-text="{{ user().mobile || &apos;-&apos; }}"/></source>
+        <target state="translated">Mobile phone: <x id="INTERPOLATION" equiv-text="{{ extraData().mobilePhone }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">128</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">24,25</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="353143166487689396" datatype="html">
-        <source>Adresă de domiciliu</source>
+      <trans-unit id="570318434870813453" datatype="html">
+        <source>E-mail personal: <x id="INTERPOLATION" equiv-text="{{ user().personalEmail || &apos;-&apos; }}"/></source>
+        <target state="translated">Personal email: <x id="INTERPOLATION" equiv-text="{{ extraData().personalEmail }}" /></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">25,26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5400647621860435716" datatype="html">
+        <source>Domiciliu</source>
         <target state="translated">Home address</target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">138,139</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">28,29</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7395683006282225398" datatype="html">
-        <source>Stradă</source>
-        <target state="translated">Street</target>
+      <trans-unit id="2646042286972590467" datatype="html">
+        <source>Linia 1: <x id="INTERPOLATION" equiv-text="{{ user().address?.street || &apos;-&apos; }}"/> nr. <x id="INTERPOLATION_1" equiv-text="{{ user().address?.number || &apos;-&apos; }}"/></source>
+        <target state="translated">Line 1: <x id="INTERPOLATION" equiv-text="{{ extraData().address.street }}" />, no. <x id="INTERPOLATION_1" equiv-text="{{ extraData().address.streetNumber }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">171</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">32,33</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7973434536348732130" datatype="html">
-        <source>Număr</source>
-        <target state="translated">Number</target>
+      <trans-unit id="4851193088773343979" datatype="html">
+        <source>Linia 2: Bl. <x id="INTERPOLATION" equiv-text="{{ user().address.building }}"/>, Sc. <x id="INTERPOLATION_1" equiv-text="{{ user().address.stair }}"/>, Et. <x id="INTERPOLATION_2" equiv-text="{{ user().address.floor }}"/>, Ap. <x id="INTERPOLATION_3" equiv-text="{{ user().address.apartment }}"/></source>
+        <target state="translated">Line 2: Building <x id="INTERPOLATION" equiv-text="{{ extraData().address.building }}" />, Staircase <x id="INTERPOLATION_1" equiv-text="{{ extraData().address.stair }}" />, Floor <x id="INTERPOLATION_2" equiv-text="{{ extraData().address.floor }}" />, Flat <x id="INTERPOLATION_3" equiv-text="{{ extraData().address.apartment }}" /></target>
         <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">175</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5801031688756436755" datatype="html">
-        <source>Bloc</source>
-        <target state="translated">Building</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">180</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2891194204479633919" datatype="html">
-        <source>Scară</source>
-        <target state="translated">Staircase</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">184</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3795666362348238336" datatype="html">
-        <source>Etaj </source>
-        <target state="translated">Floor</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">188</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="25975217127662201" datatype="html">
-        <source>Apartament</source>
-        <target state="translated">Flat</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">192</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="8903948637246292153" datatype="html">
-        <source> Anulați </source>
-        <target state="translated">Cancel</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.html</context>
-          <context context-type="linenumber">200,201</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7473154621392309609" datatype="html">
-        <source>Datele suplimentare au fost salvate.</source>
-        <target state="translated">Your additional details have been saved.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.ts</context>
-          <context context-type="linenumber">164</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1244886972766221650" datatype="html">
-        <source> Documentele vor fi regenerate.</source>
-        <target state="translated"> The documents will be regenerated.</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/shared/components/user-extra-data-editor/user-extra-data-editor.component.ts</context>
-          <context context-type="linenumber">166</context>
+          <context context-type="sourcefile">src/app/shared/components/user-details/user-details.component.html</context>
+          <context context-type="linenumber">34,36</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5707240848259469842" datatype="html">
@@ -3139,7 +3155,7 @@ The student will then be able to find another supervisor.</target>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">155,157</context>
+          <context context-type="linenumber">146,148</context>
         </context-group>
       </trans-unit>
       <trans-unit id="19341206797375264" datatype="html">
@@ -3302,20 +3318,24 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">262</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="3936156818979243931" datatype="html">
-        <source>Este necesar să completați date suplimentare pentru generarea documentelor.</source>
-        <target state="translated">You need to provide additional details so that your documents can be generated.</target>
+      <trans-unit id="1095696709959643838" datatype="html">
+        <source>Este necesar să generați documentele de înscriere.</source>
+        <target state="translated">You need to generate the registration documents.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
           <context context-type="linenumber">264</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7275987960687971792" datatype="html">
-        <source> Completați datele </source>
-        <target state="translated">Complete your details</target>
+      <trans-unit id="1001876780098685342" datatype="html">
+        <source>Generați documentele</source>
+        <target state="translated">Generate documents</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">270</context>
+          <context context-type="linenumber">272,273</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
+          <context context-type="linenumber">297,298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7736679587434855835" datatype="html">
@@ -3323,23 +3343,15 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">The document upload period has ended.<x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;" />You did not upload your documents in time.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">279,281</context>
+          <context context-type="linenumber">280,282</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4051853234611035700" datatype="html">
-        <source>Înainte de a începe încărcarea documentelor, trebuie să completați datele necesare înscrierii.</source>
-        <target state="translated">Before uploading documents, you need to complete your registration details.</target>
+      <trans-unit id="4602036078848467413" datatype="html">
+        <source> Înainte de a începe încărcarea documentelor, trebuie să generați documentele de înscriere. Acestea vor conține datele dvs. de mai jos. Dacă datele sunt incomplete sau greșite, contactați secretariatul. </source>
+        <target state="translated"> Before you start uploading documents, you need to generate the registration documents. They will contain your details below. If the details are incomplete or wrong, contact the faculty office. </target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">286,287</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="6879984664296213773" datatype="html">
-        <source>Completați</source>
-        <target state="translated">Complete</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">287,288</context>
+          <context context-type="linenumber">289,290</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6982134610020043174" datatype="html">
@@ -3347,7 +3359,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">You have documents to upload. Upload them before the deadline to complete your registration.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">292,293</context>
+          <context context-type="linenumber">303,304</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2175310138468386765" datatype="html">
@@ -3355,7 +3367,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">You have uploaded all the documents.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">297,298</context>
+          <context context-type="linenumber">308,309</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8950902247311963472" datatype="html">
@@ -3363,7 +3375,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Your registration documents have been validated by the faculty office.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">303,304</context>
+          <context context-type="linenumber">314,315</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5072793870570882428" datatype="html">
@@ -3371,7 +3383,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Your registration documents have been rejected by the faculty office.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">308,309</context>
+          <context context-type="linenumber">319,320</context>
         </context-group>
       </trans-unit>
       <trans-unit id="313517563028312368" datatype="html">
@@ -3379,183 +3391,15 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Registration details</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">314</context>
+          <context context-type="linenumber">324</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="7211518705046832243" datatype="html">
-        <source>Nume de familie la naștere: <x id="INTERPOLATION" equiv-text="{{ extraData().birthLastName }}"/></source>
-        <target state="translated">Surname at birth: <x id="INTERPOLATION" equiv-text="{{ extraData().birthLastName }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">325,326</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="4784744775169434274" datatype="html">
-        <source>Nume de familie actual: <x id="INTERPOLATION" equiv-text="{{ user().lastName }}"/></source>
-        <target state="translated">Current surname: <x id="INTERPOLATION" equiv-text="{{ user().lastName }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">326,327</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5503028086220100177" datatype="html">
-        <source>Prenume: <x id="INTERPOLATION" equiv-text="{{ user().firstName }}"/></source>
-        <target state="translated">Given name: <x id="INTERPOLATION" equiv-text="{{ user().firstName }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">327,328</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1186153773281967894" datatype="html">
-        <source>Inițiala părintelui: <x id="INTERPOLATION" equiv-text="{{ extraData().parentInitial }}"/></source>
-        <target state="translated">Parent's initials: <x id="INTERPOLATION" equiv-text="{{ extraData().parentInitial }}" /></target>
+      <trans-unit id="7224516272995771741" datatype="html">
+        <source>Regenerați documentele</source>
+        <target state="translated">Regenerate documents</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
           <context context-type="linenumber">328,329</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2039561155793225528" datatype="html">
-        <source>Prenume tată: <x id="INTERPOLATION" equiv-text="{{ extraData().fatherName }}"/></source>
-        <target state="translated">Father's given name: <x id="INTERPOLATION" equiv-text="{{ extraData().fatherName }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">329,330</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7767918546570603365" datatype="html">
-        <source>Prenume mamă: <x id="INTERPOLATION" equiv-text="{{ extraData().motherName }}"/></source>
-        <target state="translated">Mother's given name: <x id="INTERPOLATION" equiv-text="{{ extraData().motherName }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">330,331</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5735897484863762087" datatype="html">
-        <source>Data nașterii: <x id="INTERPOLATION" equiv-text="{{ extraData().dateOfBirth | date:&quot;dd.MM.yyyy&quot;}}"/></source>
-        <target state="translated">Date of birth: <x id="INTERPOLATION" equiv-text="{{ extraData().dateOfBirth | date:&quot;dd.MM.yyyy&quot;}}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">331,332</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1440016246532057290" datatype="html">
-        <source>Stare civilă: <x id="INTERPOLATION" equiv-text="{{ CIVIL_STATE[extraData().civilState] }}"/></source>
-        <target state="translated">Marital status: <x id="INTERPOLATION" equiv-text="{{ CIVIL_STATE[extraData().civilState] }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">332,333</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="8646367800998978032" datatype="html">
-        <source>Cetățenie: <x id="INTERPOLATION" equiv-text="{{ extraData().citizenship }}"/></source>
-        <target state="translated">Citizenship: <x id="INTERPOLATION" equiv-text="{{ extraData().citizenship }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">333,334</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2901509413293784433" datatype="html">
-        <source>Etnie: <x id="INTERPOLATION" equiv-text="{{ extraData().ethnicity }}"/></source>
-        <target state="translated">Ethnicity: <x id="INTERPOLATION" equiv-text="{{ extraData().ethnicity }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">334,335</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3303977315007119617" datatype="html">
-        <source>CNP: <x id="INTERPOLATION" equiv-text="{{ user().CNP || &apos;-&apos; }}"/></source>
-        <target state="translated">CNP: <x id="INTERPOLATION" equiv-text="{{ user().CNP || '-' }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">335,336</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="286775627100625186" datatype="html">
-        <source>Țară: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthCountry | countryName }}"/></source>
-        <target state="translated">Country: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthCountry | countryName }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">339,340</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="940082220051129325" datatype="html">
-        <source>Județ/Sector: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthCounty }}"/></source>
-        <target state="translated">County/Bucharest sector: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthCounty }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">340,341</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">352,353</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5626600342048780038" datatype="html">
-        <source>Localitate: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthLocality }}"/></source>
-        <target state="translated">Town/City: <x id="INTERPOLATION" equiv-text="{{ extraData().placeOfBirthLocality }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">341,342</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">353,354</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3562713196257456329" datatype="html">
-        <source>Telefon fix: <x id="INTERPOLATION" equiv-text="{{ extraData().landline }}"/></source>
-        <target state="translated">Landline: <x id="INTERPOLATION" equiv-text="{{ extraData().landline }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">345,346</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="3003295010657604241" datatype="html">
-        <source>Telefon mobil: <x id="INTERPOLATION" equiv-text="{{ extraData().mobilePhone }}"/></source>
-        <target state="translated">Mobile phone: <x id="INTERPOLATION" equiv-text="{{ extraData().mobilePhone }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">346,347</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="570318434870813453" datatype="html">
-        <source>E-mail personal: <x id="INTERPOLATION" equiv-text="{{ extraData().personalEmail }}"/></source>
-        <target state="translated">Personal email: <x id="INTERPOLATION" equiv-text="{{ extraData().personalEmail }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">347,348</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="5400647621860435716" datatype="html">
-        <source>Domiciliu</source>
-        <target state="translated">Home address</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">350,351</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="6085490403586290986" datatype="html">
-        <source>Țară: România</source>
-        <target state="translated">Country: Romania</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">351,352</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2646042286972590467" datatype="html">
-        <source>Linia 1: <x id="INTERPOLATION" equiv-text="{{ extraData().address.street }}"/> nr. <x id="INTERPOLATION_1" equiv-text="{{ extraData().address.streetNumber }}"/></source>
-        <target state="translated">Line 1: <x id="INTERPOLATION" equiv-text="{{ extraData().address.street }}" />, no. <x id="INTERPOLATION_1" equiv-text="{{ extraData().address.streetNumber }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">354,355</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="4851193088773343979" datatype="html">
-        <source>Linia 2: Bl. <x id="INTERPOLATION" equiv-text="{{ extraData().address.building }}"/>, Sc. <x id="INTERPOLATION_1" equiv-text="{{ extraData().address.stair }}"/>, Et. <x id="INTERPOLATION_2" equiv-text="{{ extraData().address.floor }}"/>, Ap. <x id="INTERPOLATION_3" equiv-text="{{ extraData().address.apartment }}"/></source>
-        <target state="translated">Line 2: Building <x id="INTERPOLATION" equiv-text="{{ extraData().address.building }}" />, Staircase <x id="INTERPOLATION_1" equiv-text="{{ extraData().address.stair }}" />, Floor <x id="INTERPOLATION_2" equiv-text="{{ extraData().address.floor }}" />, Flat <x id="INTERPOLATION_3" equiv-text="{{ extraData().address.apartment }}" /></target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">356,358</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4217758666857733335" datatype="html">
@@ -3563,7 +3407,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Administrative documents</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">364,365</context>
+          <context context-type="linenumber">336,337</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1009338288772500328" datatype="html">
@@ -3571,11 +3415,11 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Deadline: <x id="INTERPOLATION" equiv-text="{{ sessionSettings().fileSubmissionEndDate | date:&quot;dd.MM.yyyy&quot; }}" /></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">365,366</context>
+          <context context-type="linenumber">337,338</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">384,385</context>
+          <context context-type="linenumber">356,357</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6907395914523981816" datatype="html">
@@ -3583,7 +3427,15 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Thesis documents</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">383,384</context>
+          <context context-type="linenumber">355,356</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3979755409904968385" datatype="html">
+        <source>Generați documentele de înscriere</source>
+        <target state="translated">Generate the registration documents</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
+          <context context-type="linenumber">117</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2868427538090797925" datatype="html">
@@ -3602,12 +3454,20 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">119</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="5917740865933254641" datatype="html">
+        <source>Documentele sunt actualizate.</source>
+        <target state="translated">The documents are up to date.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
+          <context context-type="linenumber">180</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="4535177560533837783" datatype="html">
         <source>V-ați înscris în această sesiune.</source>
         <target state="translated">You have registered for this session.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">203</context>
+          <context context-type="linenumber">211</context>
         </context-group>
       </trans-unit>
       <trans-unit id="575896793520390476" datatype="html">
@@ -3615,7 +3475,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">You have withdrawn from this session.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">206</context>
+          <context context-type="linenumber">214</context>
         </context-group>
       </trans-unit>
       <trans-unit id="273676688000422197" datatype="html">
@@ -3623,7 +3483,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">You have appealed your written examination mark.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">218</context>
+          <context context-type="linenumber">226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5508182458516447065" datatype="html">
@@ -3635,7 +3495,7 @@ The student will then be able to find another supervisor.</target>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/student-routing.module.ts</context>
-          <context context-type="linenumber">20</context>
+          <context context-type="linenumber">19</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/pages/setup/setup.component.html</context>
@@ -3783,7 +3643,7 @@ The student will then be able to find another supervisor.</target>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">144,145</context>
+          <context context-type="linenumber">135,136</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/pages/setup/setup.component.html</context>
@@ -4023,23 +3883,23 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Applications</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/student-routing.module.ts</context>
-          <context context-type="linenumber">38</context>
+          <context context-type="linenumber">40</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/student-routing.module.ts</context>
-          <context context-type="linenumber">44</context>
+          <context context-type="linenumber">47</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/teacher-routing.module.ts</context>
-          <context context-type="linenumber">28</context>
+          <context context-type="linenumber">29</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/teacher-routing.module.ts</context>
-          <context context-type="linenumber">34</context>
+          <context context-type="linenumber">35</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/teacher-routing.module.ts</context>
-          <context context-type="linenumber">40</context>
+          <context context-type="linenumber">41</context>
         </context-group>
       </trans-unit>
       <trans-unit id="866104629533973208" datatype="html">
@@ -4121,13 +3981,9 @@ The student will then be able to find another supervisor.</target>
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
           <context context-type="linenumber">62</context>
         </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">119</context>
-        </context-group>
       </trans-unit>
       <trans-unit id="2858108303318362686" datatype="html">
-        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Grupa <x id="INTERPOLATION" equiv-text="{{ student.group }}"/>, <x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Specializarea <x id="INTERPOLATION_1" equiv-text="{{ student.specialization?.name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
+        <source><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Grupa <x id="INTERPOLATION" equiv-text="{{ enrollment.groupName }}"/>, <x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;"/>Specializarea <x id="INTERPOLATION_1" equiv-text="{{ enrollment.studyProgram.name }}"/><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;"/></source>
         <target state="translated"><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;" />Group <x id="INTERPOLATION" equiv-text="{{ student.group }}" />, <x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;" /><x id="START_TAG_SPAN" ctype="x-span" equiv-text="&lt;span&gt;" />Study programme <x id="INTERPOLATION_1" equiv-text="{{ student.specialization?.name }}" /><x id="CLOSE_TAG_SPAN" ctype="x-span" equiv-text="&lt;/span&gt;" /></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
@@ -4155,7 +4011,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Review details</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">150</context>
+          <context context-type="linenumber">141</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6660502596402974058" datatype="html">
@@ -4163,7 +4019,7 @@ The student will then be able to find another supervisor.</target>
         <target state="translated">Add</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/add-paper/add-paper.component.html</context>
-          <context context-type="linenumber">179,180</context>
+          <context context-type="linenumber">170,171</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1330472027155895676" datatype="html">
@@ -4175,7 +4031,7 @@ The student will then be able to find another supervisor.</target>
         </context-group>
       </trans-unit>
       <trans-unit id="1731799628740524790" datatype="html">
-        <source> Titlu lucrare: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/><x id="INTERPOLATION" equiv-text="{{ paper.title }}"/><x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> Student: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ paper.student.fullName }}"/> <x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> Profesor coordonator: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/><x id="INTERPOLATION_2" equiv-text="{{ paper.teacher.fullName }}"/> <x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/></source>
+        <source> Titlu lucrare: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/><x id="INTERPOLATION" equiv-text="{{ paper.title }}"/><x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> Student: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/><x id="INTERPOLATION_1" equiv-text="{{ paper.enrollment.user.fullName }}"/> <x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> Profesor coordonator: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/><x id="INTERPOLATION_2" equiv-text="{{ paper.teacher.fullName }}"/> <x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/></source>
         <target state="translated">Thesis title: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;" /><x id="INTERPOLATION" equiv-text="{{ paper.title }}" /><x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;" />Student: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;" /><x id="INTERPOLATION_1" equiv-text="{{ paper.student.fullName }}" /><x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;" /><x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;" />Supervisor: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;" /><x id="INTERPOLATION_2" equiv-text="{{ paper.teacher.fullName }}" /><x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;" /></target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/dialogs/grade-paper/grade-paper.component.html</context>
@@ -4897,7 +4753,7 @@ Students will also be able to see their marks.</target>
         </context-group>
       </trans-unit>
       <trans-unit id="7670668622936707293" datatype="html">
-        <source>Sunteți sigur că doriți să rupeți asocierea cu <x id="PH" equiv-text="paper.student.fullName"/>?
+        <source>Sunteți sigur că doriți să rupeți asocierea cu <x id="PH" equiv-text="paper.enrollment.user.fullName"/>?
 Studentul va trebui să își găsească alt profesor.</source>
         <target state="translated">Are you sure you want to stop supervising <x id="PH" equiv-text="paper.student.fullName" />?
 The student will need to find another supervisor.</target>
@@ -4935,7 +4791,7 @@ The student will need to find another supervisor.</target>
         <target state="translated">Theses</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/teacher-routing.module.ts</context>
-          <context context-type="linenumber">46</context>
+          <context context-type="linenumber">47</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2618187860700150212" datatype="html">
@@ -4943,7 +4799,7 @@ The student will need to find another supervisor.</target>
         <target state="translated">Your committees</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/teacher-routing.module.ts</context>
-          <context context-type="linenumber">52</context>
+          <context context-type="linenumber">53</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1207691726982730175" datatype="html">

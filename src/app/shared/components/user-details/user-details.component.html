@@ -1,0 +1,36 @@
+<section>
+  <h4 i18n>Date personale</h4>
+  <div i18n>Nume de familie la naștere: {{ user().birthLastName || '-' }}</div>
+  <div i18n>Nume de familie actual: {{ user().lastName }}</div>
+  <div i18n>Prenume: {{ user().firstName }}</div>
+  <div i18n>Inițiala părintelui: {{ user().parentInitial || '-' }}</div>
+  <div i18n>Prenume tată: {{ user().fatherFirstName || '-' }}</div>
+  <div i18n>Prenume mamă: {{ user().motherFirstName || '-' }}</div>
+  <div i18n>Data nașterii: {{ (user().dateOfBirth | date:"dd.MM.yyyy") || '-' }}</div>
+  <div i18n>Stare civilă: {{ CIVIL_STATUS[user().civilStatus] || '-' }}</div>
+  <div i18n>Cetățenie: {{ (user().citizenship | countryName) || '-' }}</div>
+  <div i18n>Etnie: {{ user().ethnicity || '-' }}</div>
+  <div i18n>CNP: {{ user().cnp || '-' }}</div>
+</section>
+<section>
+  <h4 i18n>Locul nașterii</h4>
+  <div i18n>Țară: {{ (user().placeOfBirth?.country | countryName) || '-' }}</div>
+  <div i18n>Județ/Sector: {{ user().placeOfBirth?.region || '-' }}</div>
+  <div i18n>Localitate: {{ user().placeOfBirth?.locality || '-' }}</div>
+</section>
+<section>
+  <h4 i18n>Date de contact</h4>
+  <div i18n>Telefon fix: {{ user().landline || '-' }}</div>
+  <div i18n>Telefon mobil: {{ user().mobile || '-' }}</div>
+  <div i18n>E-mail personal: {{ user().personalEmail || '-' }}</div>
+</section>
+<section>
+  <h4 i18n>Domiciliu</h4>
+  <div i18n>Țară: {{ (user().address?.country | countryName) || '-' }}</div>
+  <div i18n>Județ/Sector: {{ user().address?.region || '-' }}</div>
+  <div i18n>Localitate: {{ user().address?.locality || '-' }}</div>
+  <div i18n>Linia 1: {{ user().address?.street || '-' }} nr. {{ user().address?.number || '-' }}</div>
+  @if(user().address?.apartment) {
+    <div i18n>Linia 2: Bl. {{ user().address.building }}, Sc. {{ user().address.stair }}, Et. {{ user().address.floor }}, Ap. {{ user().address.apartment }}</div>
+  }
+</section>

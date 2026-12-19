@@ -1,11 +1,11 @@
 import { createPaginatedResolver, parseBooleanParam, parseEnumParam, parseSortDirectionParam } from "../../lib/resolver-factory";
 import { removeEmptyProperties } from "../../lib/utils";
-import { TeachersService } from "../../services/teachers.service";
+import { UsersService } from "../../services/users.service";
 import { inject } from "@angular/core";
 
 export const teachersResolver = createPaginatedResolver({
   pageSizes: [25, 50, 100],
-  getData: (params) => inject(TeachersService).findAll(params),
+  getData: (params) => inject(UsersService).findAll({ ...params, role: 'teacher' }),
   getAdditionalParams: (params) => {
     return removeEmptyProperties({
       sortBy: parseEnumParam(params['sortBy'], ['id', 'firstName', 'lastName', 'email', 'offerCount', 'paperCount', 'plagiarismReportCount', 'missingPlagiarismReportCount']),

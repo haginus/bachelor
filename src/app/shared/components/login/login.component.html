@@ -10,6 +10,14 @@
     </div>
     <div class="form-container">
       @if(view === 'login') {
+        @if(canUseIdentity) {
+          <div class="identity-sign-in">
+            <button matButton="filled" [disabled]="loading" (click)="signInWithIdentity()">
+              <span i18n>Autentificare cu FMI Identity</span>
+            </button>
+            <div class="separator"><span i18n>sau cu parolă</span></div>
+          </div>
+        }
         <form [formGroup]="loginForm">
           <mat-form-field appearance="outline">
             <mat-label i18n>E-mail</mat-label>
@@ -41,15 +49,6 @@
               (click)="sendForgotPasswordEmail()">Trimiteți e-mail de resetare</button>
           </div>
         </form>
-      } @else if(view === 'pickIdentity') {
-        <div>
-          <h2 i18n>Alegeți identitatea cu care doriți să vă autentificați:</h2>
-          <div class="identity-list">
-            @for (identity of identities; track identity.id) {
-              <app-identity-list-item [user]="identity" (click)="pickIdentity($index)" />
-            }
-          </div>
-        </div>
       }
       <div class="divider"></div>
 
@@ -63,7 +62,7 @@
               <span>Creare cont student</span>
             </button>
           </router-link>
-        } @else if(view === 'forgotPassword' || view === 'pickIdentity') {
+        } @else if(view === 'forgotPassword') {
           <button i18n mat-button (click)="changeView('login')">
             <span>Înapoi la autentificare</span>
           </button>

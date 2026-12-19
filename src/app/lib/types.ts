@@ -57,24 +57,28 @@ export type DomainType = 'bachelor' | 'master';
 export type PaperType = 'bachelor' | 'diploma' | 'master';
 export type FundingForm = 'budget' | 'tax';
 
-export interface Specialization {
+export interface StudyProgram {
   id: number;
+  identityId?: string | null;
   name: string;
   catalogName: string | null;
   studyYears: number;
   studyForm: StudyForm;
-  secretary: Secretary | null;
+  secretary: User | null;
   studentCount?: number;
   domain?: Domain;
 }
 
 export interface Domain {
   id: number;
+  /** Set if the domain is linked to FMI Identity, where its name, type and study programs are managed */
+  identityId?: string | null;
   name: string;
   type: DomainType;
-  paperType: PaperType;
+  /** Null until an administrator chooses it, for domains received from FMI Identity */
+  paperType: PaperType | null;
   hasWrittenExam: boolean;
-  specializations: Specialization[];
+  studyPrograms: StudyProgram[];
 }
 
 export interface Profile {
@@ -84,84 +88,116 @@ export interface Profile {
 }
 
 export type UserType = 'admin' | 'secretary' | 'teacher' | 'student';
+export type StaffRole = Exclude<UserType, 'student'>;
 
+export type CivilStatus = 'not_married' | 'married' | 'divorced' | 'widow' | 're_married';
+
+export interface PlaceOfBirth {
+  /** ISO 3166-1 alpha-2 country code */
+  country: string | null;
+  region: string | null;
+  locality: string | null;
+}
+
+export interface Address extends PlaceOfBirth {
+  street: string | null;
+  number: string | null;
+  building: string | null;
+  stair: string | null;
+  floor: string | null;
+  apartment: string | null;
+}
+
+/** A person, with any number of roles. Academic data is found in their enrollments. */
 export interface User {
   id: number;
-  type: UserType;
+  /** Set if the user is linked to FMI Identity, where their details are managed */
+  identityId?: string | null;
+  roles: UserType[];
   email: string;
+  /** Whether a staff member has confirmed their account. Students confirm each enrollment instead. */
   validated: boolean;
   firstName: string;
   lastName: string;
-  title?: string;
+  title?: string | null;
   fullName: string;
-  CNP: string;
-  _impersonatedBy?: boolean;
   profile?: Profile;
-}
+  enrollments?: Enrollment[];
 
-export interface Admin extends User {
-  type: 'admin';
-}
-
-export interface Secretary extends User {
-  type: 'secretary';
+  cnp?: string | null;
+  birthLastName?: string | null;
+  parentInitial?: string | null;
+  fatherFirstName?: string | null;
+  motherFirstName?: string | null;
+  /** YYYY-MM-DD */
+  dateOfBirth?: string | null;
+  civilStatus?: CivilStatus | null;
+  /** ISO 3166-1 alpha-2 country code */
+  citizenship?: string | null;
+  ethnicity?: string | null;
+  placeOfBirth?: PlaceOfBirth | null;
+  landline?: string | null;
+  mobile?: string | null;
+  personalEmail?: string | null;
+  address?: Address | null;
 }
 
 export interface Teacher extends User {
-  type: 'teacher';
+  offerCount?: number;
+  paperCount?: number;
+  submittedPaperCount?: number;
+  plagiarismReportCount?: number;
+  missingPlagiarismReportCount?: number;
 }
 
-export interface Student extends User {
-  type: 'student';
-  group: string;
-  promotion: string;
-  identificationCode: string;
-  matriculationYear: number;
-  fundingForm: FundingForm;
-  generalAverage: number;
-  specialization: Specialization;
-  paper?: Paper;
+/** What is needed to pick a user, for those that cannot list users */
+export type UserLookupResult = Pick<User, 'id' | 'title' | 'firstName' | 'lastName' | 'fullName'>;
+
+/** A student's enrollment in a study program */
+export interface Enrollment {
+  id: number;
+  identityId?: string | null;
+  userId: number;
+  user?: User;
+  studyProgramId: number;
+  studyProgram?: StudyProgram;
+  groupName: string;
+  promotionYear: number;
+  enrollmentNumber?: string;
+  enrollmentYear?: number;
+  fundingForm?: FundingForm | null;
+  generalAverage?: number | null;
+  validated?: boolean;
+  graduatedAt?: string | null;
+  paper?: Paper | null;
   submission?: Submission;
   hasPaper?: boolean;
 }
 
-export function isStudent(user: User): user is Student {
+/** What a user acts as: one of their staff roles, or a student for one of their enrollments */
+export interface SessionArea {
+  type: UserType;
+  enrollmentId: number | null;
+}
+
+export interface UserArea extends SessionArea {
+  enrollment?: Enrollment;
+}
+
+/** The signed in user */
+export interface SessionUser extends User {
+  /** Null until the user enters an area */
+  type: UserType | null;
+  enrollmentId: number | null;
+  _impersonatedBy?: number;
+}
+
+export function isStudent(user: SessionUser): boolean {
   return user.type === 'student';
 }
 
-export function isTeacher(user: User): user is Teacher {
+export function isTeacher(user: SessionUser): boolean {
   return user.type === 'teacher';
-}
-
-export interface Address {
-  county: string;
-  locality: string;
-  street: string;
-  streetNumber: string;
-  building?: string;
-  stair?: string;
-  floor?: string;
-  apartment?: string;
-}
-
-export type CivilState = 'not_married' | 'married' | 'divorced' | 'widow' | 're_married';
-
-export interface UserExtraData {
-  birthLastName: string;
-  parentInitial: string;
-  fatherName: string;
-  motherName: string;
-  civilState: CivilState;
-  dateOfBirth: Date | any;
-  citizenship: string;
-  ethnicity: string;
-  placeOfBirthCountry: string;
-  placeOfBirthCounty: string;
-  placeOfBirthLocality: string;
-  landline: string;
-  mobilePhone: string;
-  personalEmail: string;
-  address: Address;
 }
 
 export interface SignUpRequest {
@@ -175,7 +211,7 @@ export interface SignUpRequest {
   promotion: string;
   group: string;
   fundingForm: FundingForm
-  specialization: Specialization;
+  specialization: StudyProgram;
 }
 
 export interface Topic {
@@ -209,7 +245,7 @@ export interface Application {
   usedTechnologies: string;
   accepted: boolean | null;
   offer: Offer;
-  student: Student;
+  enrollment: Enrollment;
 }
 
 export interface WrittenExamGrade {
@@ -224,7 +260,8 @@ export interface Submission {
   id: number;
   isSubmitted: boolean;
   writtenExamGrade?: WrittenExamGrade;
-  student: Student;
+  enrollmentId: number;
+  enrollment?: Enrollment;
   submittedAt: string;
 }
 
@@ -235,9 +272,9 @@ export interface Paper {
   type: PaperType;
   isValid: boolean;
   scheduledGrading: string;
-  studentId: number;
+  enrollmentId: number;
   teacherId: number;
-  student: Student;
+  enrollment?: Enrollment;
   teacher: Teacher;
   documents: Document[];
   requiredDocuments: RequiredDocument[];
