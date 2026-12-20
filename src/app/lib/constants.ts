@@ -1,4 +1,4 @@
-import { CivilStatus, CommitteeMemberRole, UserType } from "./types";
+import { CivilStatus, CommitteeMemberRole, EquivalationStatus, ExamPart, UserType } from "./types";
 
 export const DEFAULT_TITLE = $localize`Finalizare studii`;
 
@@ -41,6 +41,18 @@ export const PAPER_TYPES = {
   diploma: $localize`diplomă`,
   master: $localize`disertație`,
 };
+
+export const EXAM_PARTS = {
+  written_exam: $localize`Proba scrisă`,
+  paper: $localize`Prezentarea lucrării`,
+} as const satisfies Record<ExamPart, string>;
+
+export const EQUIVALATION_STATUSES = {
+  pending: $localize`În așteptare`,
+  approved: $localize`Aprobată`,
+  rejected: $localize`Respinsă`,
+  cancelled: $localize`Anulată`,
+} as const satisfies Record<EquivalationStatus, string>;
 
 export const CIVIL_STATUS = {
   not_married: $localize`Necăsătorit(ă)`,

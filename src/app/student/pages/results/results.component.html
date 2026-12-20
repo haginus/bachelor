@@ -1,3 +1,30 @@
+@for(request of visibleRequests(); track request.id) {
+  <mat-card>
+    <div class="tip-card rounded request" [class.success]="request.status === 'approved'" [class.severe]="request.status === 'rejected'">
+      <mat-icon class="tip-icon">published_with_changes</mat-icon>
+      <div class="tip-card-content">
+        <b i18n>{{ EXAM_PARTS[request.part] }}: nota {{ request.grade | fixed }} din sesiunea {{ request.sourceSessionName }}</b>
+        @switch(request.status) {
+          @case('pending') {
+            <div i18n>Cererea de echivalare așteaptă răspunsul secretariatului. Până este aprobată, proba trebuie susținută din nou.</div>
+          }
+          @case('approved') {
+            <div i18n>Nota a fost echivalată în sesiunea curentă. Nu mai trebuie să susțineți această probă.</div>
+          }
+          @case('rejected') {
+            <div i18n>Cererea de echivalare a fost respinsă. Proba trebuie susținută din nou.</div>
+            @if(request.comment) {
+              <div i18n>Motiv: {{ request.comment }}</div>
+            }
+          }
+        }
+      </div>
+      @if(request.status === 'pending') {
+        <button i18n matButton [disabled]="isLoading()" (click)="cancelRequest(request)">Renunțați</button>
+      }
+    </div>
+  </mat-card>
+}
 @if(!results()) {
   <div class="loading"><mat-spinner diameter="48" /></div>
 }
@@ -18,6 +45,7 @@
       [hasWrittenExam]="result.hasWrittenExam"
       [writtenExamFinalGrade]="result.writtenExamGrade"
       [paperGrade]="result.paperGrade"
+      [equivalatedPart]="result.equivalatedPart"
     />
     <div class="tip-card rounded" [class.success]="result.isPromoted" [class.severe]="!result.isPromoted">
       <mat-icon class="tip-icon">{{ result.isPromoted ? 'check_circle' : 'cancel' }}</mat-icon>
@@ -29,6 +57,20 @@
         }
       </div>
     </div>
+    @if(canRequest() && getPassedParts(result); as parts) {
+      @if(parts.length > 0) {
+        <div class="equivalation">
+          <p i18n>
+            Puteți cere ca o probă promovată să fie echivalată în sesiunea curentă, ca să nu o mai susțineți. Se poate echivala o singură probă.
+          </p>
+          @for(part of parts; track part.part) {
+            <button matButton="outlined" [disabled]="isLoading()" (click)="request(result, part)">
+              <ng-container i18n>Cereți echivalarea: {{ EXAM_PARTS[part.part] }} ({{ part.grade | fixed }})</ng-container>
+            </button>
+          }
+        </div>
+      }
+    }
   </mat-card>
 } @empty {
   @if(results()) {

@@ -15,6 +15,9 @@
         <ng-container i18n>Absent</ng-container>
       } @else {
         {{ row.grade | fixed }}
+        @if(row.isEquivalated) {
+          <ng-container i18n>(echivalată)</ng-container>
+        }
       }
     </td>
     <td mat-footer-cell *matFooterCellDef>

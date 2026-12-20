@@ -98,6 +98,11 @@ const routes: Routes = [
     runGuardsAndResolvers: 'always',
   },
   {
+    path: 'equivalations',
+    loadComponent: () => import('./pages/equivalations/equivalations.component').then(m => m.EquivalationsComponent),
+    title: 'Echivalări',
+  },
+  {
     path: 'logs',
     loadComponent: () => import('./pages/logs/logs.component').then(m => m.LogsComponent),
     canActivate: [rolesGuard('admin')],

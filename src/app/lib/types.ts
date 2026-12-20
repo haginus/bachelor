@@ -44,6 +44,11 @@ export class SessionSettings implements ISessionSettings {
     return startDate.getTime() <= Date.now() && Date.now() <= endDate.getTime();
   }
 
+  /** Students can also ask before the documents are submitted. */
+  public canRequestEquivalation() {
+    return Date.now() < inclusiveDate(this.fileSubmissionEndDate).getTime();
+  }
+
   public canUploadSecretaryFiles() {
     const startDate = parseDate(this.fileSubmissionStartDate);
     const endDate = inclusiveDate(this.fileSubmissionEndDate);
@@ -277,9 +282,34 @@ export interface Submission {
   documents?: Document[];
   documentReuploadRequests?: DocumentReuploadRequest[];
   writtenExamGrade?: WrittenExamGrade;
+  /** The part whose grade is from a previous session */
+  equivalatedPart?: ExamPart | null;
+  equivalatedGrade?: number | null;
   enrollmentId: number;
   enrollment?: Enrollment;
   submittedAt: string;
+}
+
+/** The parts of the final examination, for domains that have a written exam */
+export type ExamPart = 'written_exam' | 'paper';
+
+export type EquivalationStatus = 'pending' | 'approved' | 'rejected' | 'cancelled';
+
+/** A request to use the grade of a part that the student passed in a previous session */
+export interface EquivalationRequest {
+  id: number;
+  submissionId: number;
+  submission?: Submission;
+  part: ExamPart;
+  grade: number;
+  status: EquivalationStatus;
+  /** Null if the grade was added by staff */
+  sourceSubmissionId: number | null;
+  sourceSessionName: string;
+  comment: string | null;
+  reviewedBy?: User | null;
+  reviewedAt: string | null;
+  createdAt: string;
 }
 
 /** How a student did in a closed session */
@@ -294,6 +324,8 @@ export interface SessionResult {
   paperGrade: number | null;
   average: number | null;
   isPromoted: boolean;
+  /** The part whose grade is from a previous session */
+  equivalatedPart: ExamPart | null;
   paper: { title: string; type: PaperType; teacherName: string | null; } | null;
 }
 

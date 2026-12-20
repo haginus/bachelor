@@ -89,6 +89,11 @@ export class LogEntryComponent {
       case LogName.SubmissionDeleted:
       case LogName.WrittenExamGradeGiven:
       case LogName.WrittenExamGradeDisputed:
+      case LogName.EquivalationRequested:
+      case LogName.EquivalationCancelled:
+      case LogName.EquivalationApproved:
+      case LogName.EquivalationRejected:
+      case LogName.EquivalationUndone:
         byLogAttributes = [
           'userId',
           'user',

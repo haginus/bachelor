@@ -25,3 +25,15 @@ app-submission-grade-table {
   justify-content: center;
   padding: 48px 16px;
 }
+
+.equivalation {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  p {
+    flex-basis: 100%;
+    margin: 0;
+  }
+}

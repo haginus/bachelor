@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.no-data {
+  padding: 16px;
+}
+
+.secondary {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+
+  &.approved mat-icon {
+    color: var(--success-surface);
+  }
+
+  &.rejected mat-icon {
+    color: var(--mat-sys-error);
+  }
+
+  &.pending mat-icon {
+    color: var(--warn-surface);
+  }
+}

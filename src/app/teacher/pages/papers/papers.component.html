@@ -1,6 +1,6 @@
 <mat-menu #paperMenu="matMenu">
   <ng-template matMenuContent let-paper="paper">
-    <button mat-menu-item (click)="editPaper(paper)" [disabled]="!canEditPapers">
+    <button mat-menu-item (click)="editPaper(paper)" [disabled]="!canEditPapers || paper.submission.equivalatedPart === 'paper'">
       <mat-icon>edit</mat-icon>
       <span i18n>Editați lucrarea</span>
     </button>
@@ -10,7 +10,7 @@
         <span i18n>Anulați înscrierea</span>
       </button>
     }
-    <button mat-menu-item (click)="removePaper(paper)">
+    <button mat-menu-item (click)="removePaper(paper)" [disabled]="paper.submission.equivalatedPart === 'paper'">
       <mat-icon>person_remove</mat-icon>
       <span i18n>Rupeți asocierea</span>
     </button>
@@ -150,6 +150,14 @@
                 <div class="text">
                   <div i18n class="first-line">Nota obținută</div>
                   <div class="second-line">{{ paper.gradeAverage | number:'1.2-2' }}</div>
+                </div>
+              </div>
+            }
+            @if(paper.submission.equivalatedPart === 'paper') {
+              <div class="tip-card rounded">
+                <mat-icon class="tip-icon">published_with_changes</mat-icon>
+                <div i18n class="tip-card-content">
+                  Lucrarea a fost notată într-o sesiune anterioară și nu va mai fi prezentată. Nu trebuie să încărcați referatul.
                 </div>
               </div>
             }

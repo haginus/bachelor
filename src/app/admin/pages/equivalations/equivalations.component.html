@@ -1,0 +1,93 @@
+<app-table #table appSort fullHeight usePagination useSearch syncUrl
+  [queryLoader]="queryLoader"
+  [filters]="filters"
+  searchPlaceholder="Căutați după numele studentului..."
+>
+  <ng-container toolbarLeft>
+    @if (!isReadOnly()) {
+      <button matButton="filled" (click)="add()">Adăugați o notă</button>
+    }
+  </ng-container>
+  <ng-container toolbarRight>
+    <button mat-icon-button aria-label="Reîncărcați" (click)="table.refresh()">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </ng-container>
+
+  <ng-container appColumnDef="id">
+    <th app-header-cell app-sort-header="id" *appHeaderCellDef>ID</th>
+    <td app-cell *appCellDef="let request">{{ request.id }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="student">
+    <th app-header-cell app-sort-header="student" *appHeaderCellDef>Student</th>
+    <td app-cell *appCellDef="let request">
+      <div>{{ request.submission.enrollment.user.fullName }}</div>
+      <div class="secondary">{{ getEnrollmentDescription(request.submission.enrollment) }}</div>
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="part">
+    <th app-header-cell *appHeaderCellDef>Probă</th>
+    <td app-cell *appCellDef="let request">{{ EXAM_PARTS[request.part] }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="grade">
+    <th app-header-cell app-sort-header="grade" *appHeaderCellDef>Notă</th>
+    <td app-cell *appCellDef="let request">{{ request.grade | fixed }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="source">
+    <th app-header-cell *appHeaderCellDef>Obținută în</th>
+    <td app-cell *appCellDef="let request">
+      <div>{{ request.sourceSessionName }}</div>
+      @if (!request.sourceSubmissionId) {
+        <div class="secondary">Adăugată manual</div>
+      }
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="status">
+    <th app-header-cell *appHeaderCellDef>Stare</th>
+    <td app-cell *appCellDef="let request">
+      <div class="status" [class]="request.status">
+        <mat-icon>{{ STATUS_ICONS[request.status] }}</mat-icon>
+        <span>{{ EQUIVALATION_STATUSES[request.status] }}</span>
+      </div>
+      @if (request.reviewedBy) {
+        <div class="secondary">{{ request.reviewedBy.fullName }}, {{ request.reviewedAt | date:'dd.MM.yyyy' }}</div>
+      }
+      @if (request.comment) {
+        <div class="secondary">Motiv: {{ request.comment }}</div>
+      }
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="actions" stickyEnd>
+    <th app-header-cell *appHeaderCellDef>Acțiuni</th>
+    <td app-cell *appCellDef="let request">
+      @if (request.status === 'pending') {
+        <button mat-icon-button matTooltip="Aprobați" aria-label="Aprobați" (click)="approve(request)">
+          <mat-icon>check_circle</mat-icon>
+        </button>
+        <button mat-icon-button matTooltip="Respingeți" aria-label="Respingeți" (click)="reject(request)">
+          <mat-icon>cancel</mat-icon>
+        </button>
+      } @else if (request.status === 'approved') {
+        <button mat-icon-button matTooltip="Anulați echivalarea" aria-label="Anulați echivalarea" (click)="undoApproval(request)">
+          <mat-icon>undo</mat-icon>
+        </button>
+      }
+    </td>
+  </ng-container>
+
+  <tr app-header-row *appHeaderRowDef="displayedColumns()"></tr>
+  <tr app-row *appRowDef="let request; columns: displayedColumns()"></tr>
+  <ng-template appNoDataRow>
+    <tr>
+      <td class="no-data" colspan="1000">
+        {{ table.isError() ? 'Cererile nu au putut fi încărcate.' : 'Nu există cereri de echivalare.' }}
+      </td>
+    </tr>
+  </ng-template>
+</app-table>

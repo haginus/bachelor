@@ -1,7 +1,7 @@
 <mat-menu #paperMenu="matMenu">
   <ng-template matMenuContent let-paper="paper">
     @if(!isReadOnly()) {
-      <button mat-menu-item (click)="editPaper(paper)" [disabled]="paper.submission.isValid != null">
+      <button mat-menu-item (click)="editPaper(paper)" [disabled]="paper.submission.isValid != null || paper.submission.equivalatedPart === 'paper'">
         <mat-icon>edit</mat-icon>
         <span>Editați lucrarea</span>
       </button>
@@ -24,7 +24,7 @@
         <span>Înscrieți lucrarea</span>
       </button>
       }
-      <button mat-menu-item [disabled]="paper.submission.isValid != null" (click)="removePaper(paper)">
+      <button mat-menu-item [disabled]="paper.submission.isValid != null || paper.submission.equivalatedPart === 'paper'" (click)="removePaper(paper)">
         <mat-icon>delete</mat-icon>
         <span>Rupeți asocierea</span>
       </button>
@@ -244,7 +244,15 @@
               </button>
             </div>
             }
-            @if(paper.submission.isValid) {
+            @if(paper.submission.equivalatedPart) {
+              <div class="tip-card rounded" style="margin-top: 12px;">
+                <mat-icon class="tip-icon">published_with_changes</mat-icon>
+                <div class="tip-card-content">
+                  {{ EXAM_PARTS[paper.submission.equivalatedPart] }}: notă echivalată, <b>{{ paper.submission.equivalatedGrade | fixed }}</b>.
+                </div>
+              </div>
+            }
+            @if(paper.submission.isValid && paper.submission.equivalatedPart !== 'paper') {
             <app-paper-grade-table [paper]="paper"></app-paper-grade-table>
             }
             <div class="document-list">

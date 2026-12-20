@@ -9,7 +9,7 @@ import { firstValueFrom, merge, Subject, Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
 import { UserDialogComponent, UserDialogData } from '../../dialogs/user-dialog/user-dialog.component';
 import { PaperValidationDialogComponent, PaperValidationDialogData } from '../../dialogs/paper-validation-dialog/paper-validation-dialog.component';
-import { DOMAIN_TYPES, PAPER_TYPES, STUDY_FORMS } from '../../../lib/constants';
+import { EXAM_PARTS, DOMAIN_TYPES, PAPER_TYPES, STUDY_FORMS } from '../../../lib/constants';
 import { AreDocumentsUploaded, DocumentMapElement } from '../../../shared/components/paper-document-list/paper-document-list.component';
 import { detailExpand } from '../../../row-animations';
 import { PaperQueryDto, PapersService } from '../../../services/papers.service';
@@ -157,6 +157,8 @@ export class AdminPapersComponent {
   }
 
   protected readonly isReadOnly = this.sessionSelection.isReadOnly;
+
+  protected readonly EXAM_PARTS = EXAM_PARTS;
 
   refreshResults() {
     this.performedActions.next('refresh');

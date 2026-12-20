@@ -674,6 +674,22 @@
           <context context-type="linenumber">42</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="464553160411852086" datatype="html">
+        <source>Proba scrisă</source>
+        <target state="translated">Written exam</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lib/constants.ts</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5199791055122291024" datatype="html">
+        <source>Prezentarea lucrării</source>
+        <target state="translated">Thesis presentation</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lib/constants.ts</context>
+          <context context-type="linenumber">47</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="6950936925798703909" datatype="html">
         <source>Necăsătorit(ă)</source>
         <target state="translated">Single</target>
@@ -1144,6 +1160,14 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/application-list/application-list.component.html</context>
           <context context-type="linenumber">69,70</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8460763698221156834" datatype="html">
+        <source>Anulată</source>
+        <target state="translated">Cancelled</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lib/constants.ts</context>
+          <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8369169125961217903" datatype="html">
@@ -2702,6 +2726,14 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">124</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="7890423657462050960" datatype="html">
+        <source>(echivalată)</source>
+        <target state="translated">(recognised)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/shared/components/submission-grade-table/submission-grade-table.component.html</context>
+          <context context-type="linenumber">19</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="5383809230984841272" datatype="html">
         <source>Notă minimă</source>
         <target state="translated">Minimum mark</target>
@@ -3154,12 +3186,40 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">68</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="2210734045348746063" datatype="html">
+        <source> Dacă ați promovat o probă într-o sesiune anterioară, puteți cere echivalarea notei, ca să nu o mai susțineți. </source>
+        <target state="translated">If you passed a component in a previous session, you can ask for its mark to be recognised, so that you do not have to take it again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4480748557422256509" datatype="html">
+        <source>Vedeți rezultatele</source>
+        <target state="translated">See your results</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="21763612674883775" datatype="html">
         <source>I. Proba scrisă - Cunoștințe fundamentale și de specialitate</source>
         <target state="translated">I. Written examination - Core and specialist knowledge</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
           <context context-type="linenumber">3,4</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1877872768037537593" datatype="html">
+        <source>Notă echivalată dintr-o sesiune anterioară</source>
+        <target state="translated">Mark recognised from a previous session</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
+          <context context-type="linenumber">20,21</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
+          <context context-type="linenumber">144,145</context>
         </context-group>
       </trans-unit>
       <trans-unit id="9131505620002977924" datatype="html">
@@ -3208,6 +3268,14 @@ The student will then be able to find another supervisor.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
           <context context-type="linenumber">57</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7899004125416770490" datatype="html">
+        <source>Aprobată</source>
+        <target state="translated">Approved</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lib/constants.ts</context>
+          <context context-type="linenumber">52</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3400321081109638166" datatype="html">
@@ -3566,6 +3634,54 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">226</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="6664844379566505458" datatype="html">
+        <source><x id="INTERPOLATION" equiv-text="{{ EXAM_PARTS[request.part] }}"/>: nota <x id="INTERPOLATION_1" equiv-text="{{ request.grade | fixed }}"/> din sesiunea <x id="INTERPOLATION_2" equiv-text="{{ request.sourceSessionName }}"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ EXAM_PARTS[request.part] }}"/>: mark <x id="INTERPOLATION_1" equiv-text="{{ request.grade | fixed }}"/> from the <x id="INTERPOLATION_2" equiv-text="{{ request.sourceSessionName }}"/> session</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">6,7</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8729689726194076953" datatype="html">
+        <source>Cererea de echivalare așteaptă răspunsul secretariatului. Până este aprobată, proba trebuie susținută din nou.</source>
+        <target state="translated">Your recognition request is waiting for the secretariat. Until it is approved, you have to take this component again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7596213900087712116" datatype="html">
+        <source>Nota a fost echivalată în sesiunea curentă. Nu mai trebuie să susțineți această probă.</source>
+        <target state="translated">The mark is recognised in the current session. You do not have to take this component again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">12,13</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8182139007439913857" datatype="html">
+        <source>Cererea de echivalare a fost respinsă. Proba trebuie susținută din nou.</source>
+        <target state="translated">Your recognition request was rejected. You have to take this component again.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3034215338243494617" datatype="html">
+        <source>Motiv: <x id="INTERPOLATION" equiv-text="{{ request.comment }}"/></source>
+        <target state="translated">Reason: <x id="INTERPOLATION" equiv-text="{{ request.comment }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">17,18</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2283202474608079775" datatype="html">
+        <source>Renunțați</source>
+        <target state="translated">Withdraw</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">23,24</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="277414882256591027" datatype="html">
         <source>Încheiată pe <x id="INTERPOLATION" equiv-text="{{ result.closedAt | date:&apos;longDate&apos; }}"/></source>
         <target state="translated">Closed on <x id="INTERPOLATION" equiv-text="{{ result.closedAt | date:&apos;longDate&apos; }}"/></target>
@@ -3606,12 +3722,52 @@ The student will then be able to find another supervisor.</target>
           <context context-type="linenumber">28</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="3147060637771767481" datatype="html">
+        <source> Puteți cere ca o probă promovată să fie echivalată în sesiunea curentă, ca să nu o mai susțineți. Se poate echivala o singură probă. </source>
+        <target state="translated">You can ask for a component that you passed to be recognised in the current session, so that you do not have to take it again. Only one component can be recognised.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">64</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6639328692916178360" datatype="html">
+        <source>Cereți echivalarea: <x id="INTERPOLATION" equiv-text="{{ EXAM_PARTS[part.part] }}"/> (<x id="INTERPOLATION_1" equiv-text="{{ part.grade | fixed }}"/>)</source>
+        <target state="translated">Request recognition: <x id="INTERPOLATION" equiv-text="{{ EXAM_PARTS[part.part] }}"/> (<x id="INTERPOLATION_1" equiv-text="{{ part.grade | fixed }}"/>)</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">68,69</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="1243363629638128056" datatype="html">
         <source>Nu ați participat încă la o sesiune încheiată.</source>
         <target state="translated">You have not taken part in a closed session yet.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
           <context context-type="linenumber">35,38</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="823729951227144816" datatype="html">
+        <source>După aprobare, vă veți înscrie cu lucrarea din acea sesiune și nu o veți mai prezenta. Nu veți putea echivala și proba scrisă.</source>
+        <target state="translated">Once approved, you will register with the thesis from that session and will not present it again. You will not be able to have the written exam recognised as well.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.ts</context>
+          <context context-type="linenumber">91</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1502217374469023480" datatype="html">
+        <source>După aprobare, nu veți mai susține proba scrisă. Nu veți putea echivala și prezentarea lucrării.</source>
+        <target state="translated">Once approved, you will not take the written exam again. You will not be able to have the thesis presentation recognised as well.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.ts</context>
+          <context context-type="linenumber">92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4805852638478844519" datatype="html">
+        <source>Cereți echivalarea?</source>
+        <target state="translated">Request recognition?</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.ts</context>
+          <context context-type="linenumber">95</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5508182458516447065" datatype="html">
@@ -4812,6 +4968,14 @@ Students will also be able to see their marks.</target>
           <context context-type="linenumber">151,152</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="8083643190052961449" datatype="html">
+        <source> Lucrarea a fost notată într-o sesiune anterioară și nu va mai fi prezentată. Nu trebuie să încărcați referatul. </source>
+        <target state="translated">The thesis was marked in a previous session and will not be presented again. You do not have to upload the report.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/teacher/pages/papers/papers.component.html</context>
+          <context context-type="linenumber">160</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="8953372513910663162" datatype="html">
         <source> Nu aveți lucrări. </source>
         <target state="translated">You have no theses.</target>
@@ -4850,6 +5014,22 @@ Students will also be able to see their marks.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/teacher/pages/papers/papers.component.ts</context>
           <context context-type="linenumber">217</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8625238312973465836" datatype="html">
+        <source>Trimiteți cererea</source>
+        <target state="translated">Send request</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.ts</context>
+          <context context-type="linenumber">99</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="604665030812551667" datatype="html">
+        <source>Ați renunțat la cerere.</source>
+        <target state="translated">You withdrew your request.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.ts</context>
+          <context context-type="linenumber">119</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7430028418073474607" datatype="html">

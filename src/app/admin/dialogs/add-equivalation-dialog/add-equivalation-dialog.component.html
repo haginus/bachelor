@@ -1,0 +1,35 @@
+@if (isLoading()) {
+  <app-loading-page-bar [overlay]="true" position="absolute" />
+}
+<h2 mat-dialog-title>Echivalați o notă</h2>
+<form [formGroup]="form" (ngSubmit)="save()" autocomplete="off">
+  <mat-dialog-content>
+    <p>Pentru note din sesiuni care nu se află în platformă. Pentru celelalte, studenții pot trimite o cerere.</p>
+    <mat-form-field>
+      <mat-label>Student</mat-label>
+      <app-filterable-select formControlName="enrollmentId" [config]="studentSelectConfig" />
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Probă</mat-label>
+      <mat-select formControlName="part">
+        @for (part of parts; track part.value) {
+          <mat-option [value]="part.value">{{ part.label }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Notă</mat-label>
+      <input matInput type="number" min="5" max="10" step="0.01" formControlName="grade">
+      <mat-error>Nota trebuie să fie între 5 și 10.</mat-error>
+    </mat-form-field>
+    <mat-form-field>
+      <mat-label>Sesiunea în care a fost obținută</mat-label>
+      <input matInput type="text" formControlName="sourceSessionName" placeholder="Exemplu: Iulie 2025">
+      <mat-error>Introduceți numele sesiunii.</mat-error>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button matButton type="button" mat-dialog-close>Anulați</button>
+    <button matButton type="submit" [disabled]="form.invalid || isLoading()">Echivalați</button>
+  </mat-dialog-actions>
+</form>

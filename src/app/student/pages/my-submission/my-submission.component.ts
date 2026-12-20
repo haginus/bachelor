@@ -10,7 +10,7 @@ import { CommitteeSnippetComponent } from '../../../shared/components/committee-
 import { toSignal } from '@angular/core/rxjs-interop';
 import { AuthService } from '../../../services/auth.service';
 import { PapersService } from '../../../services/papers.service';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Paper, Submission } from '../../../lib/types';
 import { PAPER_TYPES } from '../../../lib/constants';
 import { formatDate, getCurrentEnrollment, getErrorMessage, getNowSignal, inclusiveDate, parseDate } from '../../../lib/utils';
@@ -46,6 +46,7 @@ import { SubmissionGradeTableComponent } from "../../../shared/components/submis
     MatExpansionModule,
     FixedPipe,
     SubmissionGradeTableComponent,
+    RouterLink,
   ],
   templateUrl: './my-submission.component.html',
   styleUrl: './my-submission.component.scss',
@@ -82,17 +83,28 @@ export class MySubmissionComponent {
 
   now = getNowSignal();
 
+  isWrittenExamEquivalated = computed(() => this.submission().equivalatedPart === 'written_exam');
+  isPaperEquivalated = computed(() => this.submission().equivalatedPart === 'paper');
+  paperGrade = computed(() => this.isPaperEquivalated() ? this.submission().equivalatedGrade : this.paper().gradeAverage);
+  /** Whether to tell the student that they can use a grade from a previous session */
+  canRequestEquivalation = computed(() => (
+    this.now() && this.hasWrittenExam() && getCurrentEnrollment(this.user())?.hasResults &&
+    !this.submission().equivalatedPart && this.paper().submission.isValid == null && this.sessionSettings().canRequestEquivalation()
+  ));
+
   canDisputeWrittenExamGrade = computed(() => (
     this.sessionSettings().writtenExamDisputeEndDate &&
     this.now() <= inclusiveDate(this.sessionSettings().writtenExamDisputeEndDate) &&
     (this.submission().writtenExamGrade?.initialGrade ?? 0) !== 0
   ));
   writtenExamTemporaryGrade = computed(() => {
+    if(this.isWrittenExamEquivalated()) return this.submission().equivalatedGrade;
     const grade = this.submission().writtenExamGrade;
     const maxGrade = Math.max(grade?.initialGrade ?? 0, grade?.disputeGrade ?? 0);
     return maxGrade === 0 ? null : maxGrade;
   });
   writtenExamFinalGrade = computed(() => {
+    if(this.isWrittenExamEquivalated()) return this.submission().equivalatedGrade;
     const grade = this.submission().writtenExamGrade;
     if(!grade || (this.canDisputeWrittenExamGrade() && !grade.isDisputed)) return null;
     if(grade.isDisputed && !grade.disputeGrade) return null;
@@ -116,7 +128,9 @@ export class MySubmissionComponent {
     return [
       { title: $localize`Generați documentele de înscriere`, fulfilled: this.areDocumentsGenerated() },
       { title: $localize`Semnați cererea de înscriere`, fulfilled: this.paper().submission.documents.some(d => d.name === 'sign_up_form' && d.type === 'signed') },
-      { title: $localize`Încărcați lucrarea de ${PAPER_TYPES[this.paper().type]}`, fulfilled: this.paper().submission.documents.some(d => d.name === 'paper') },
+      ...(this.isPaperEquivalated() ? [] : [
+        { title: $localize`Încărcați lucrarea de ${PAPER_TYPES[this.paper().type]}`, fulfilled: this.paper().submission.documents.some(d => d.name === 'paper') },
+      ]),
     ];
   });
   allSubmissionRequirementsFulfilled = computed(() => this.submissionRequirements().every(r => r.fulfilled));
@@ -126,7 +140,7 @@ export class MySubmissionComponent {
     const SEVEN_DAYS = 7 * 24 * 60 * 60 * 1000;
     const nowMs = this.now().getTime();
     const endDateSecretary = inclusiveDate(this.sessionSettings().fileSubmissionEndDate).getTime();
-    return (
+    return !this.isPaperEquivalated() && (
       (paperCreatedAt.getTime() + SEVEN_DAYS <= nowMs || nowMs + SEVEN_DAYS >= endDateSecretary) &&
       nowMs <= endDateSecretary
     );

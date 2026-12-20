@@ -1,6 +1,28 @@
+@if(canRequestEquivalation()) {
+  <mat-card class="section-card">
+    <div class="tip-card rounded" style="margin-bottom: 0;">
+      <mat-icon class="tip-icon">published_with_changes</mat-icon>
+      <div i18n class="tip-card-content">
+        Dacă ați promovat o probă într-o sesiune anterioară, puteți cere echivalarea notei, ca să nu o mai susțineți.
+      </div>
+      <a i18n matButton routerLink="/student/results">Vedeți rezultatele</a>
+    </div>
+  </mat-card>
+}
 @if(hasWrittenExam()) {
   <mat-card class="section-card">
     <h1 i18n>I. Proba scrisă - Cunoștințe fundamentale și de specialitate</h1>
+    @if(isWrittenExamEquivalated()) {
+      <div class="list">
+        <div class="list-item">
+          <mat-icon>star</mat-icon>
+          <div class="content">
+            <div i18n>Notă echivalată dintr-o sesiune anterioară</div>
+            <div>{{ submission().equivalatedGrade | fixed }}</div>
+          </div>
+        </div>
+      </div>
+    } @else {
     <div class="list">
       <div class="list-item">
         <mat-icon>edit_calendar</mat-icon>
@@ -76,6 +98,7 @@
         </div>
       }
     </div>
+    }
   </mat-card>
 }
 
@@ -113,7 +136,17 @@
           }
         }
       </div>
-      @if(paper().gradeAverage !== undefined) {
+      @if(isPaperEquivalated()) {
+        <div class="list">
+          <div class="list-item">
+            <mat-icon>star</mat-icon>
+            <div class="content">
+              <div i18n>Notă echivalată dintr-o sesiune anterioară</div>
+              <div>{{ submission().equivalatedGrade | fixed }}</div>
+            </div>
+          </div>
+        </div>
+      } @else if(paper().gradeAverage !== undefined) {
         <div class="list">
           <div class="list-item">
             <mat-icon>grade</mat-icon>
@@ -144,7 +177,7 @@
   </div>
 </mat-card>
 
-@if((!hasWrittenExam() || writtenExamTemporaryGrade() !== null) && paper().gradeAverage !== undefined) {
+@if((!hasWrittenExam() || writtenExamTemporaryGrade() !== null) && paperGrade() !== undefined) {
   @defer {
     <mat-card class="section-card">
       <h1 i18n>Media examenului de finalizare a studiilor</h1>
@@ -152,7 +185,8 @@
         #submissionGradeTable
         [hasWrittenExam]="hasWrittenExam()"
         [writtenExamFinalGrade]="writtenExamTemporaryGrade()"
-        [paperGrade]="paper().gradeAverage"
+        [paperGrade]="paperGrade()"
+        [equivalatedPart]="submission().equivalatedPart"
       />
       @if(hasWrittenExam() && submission().writtenExamGrade?.isDisputed && !writtenExamFinalGrade()) {
         <div class="tip-card rounded" style="margin-top: 12px;">
@@ -350,7 +384,7 @@
       (reuploadRequestsResolved)="reuploadRequestSecretaryDocuments.set($event)"
     />
   </div>
-  <div class="document-section">
+  <div class="document-section" [style.display]="isPaperEquivalated() ? 'none' : null">
     <div class="section-header">
       <h4 i18n>Documente lucrare</h4>
       <div i18n>Termen limită: {{ sessionSettings().paperSubmissionEndDate | date:"dd.MM.yyyy" }}</div>

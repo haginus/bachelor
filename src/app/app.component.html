@@ -232,6 +232,10 @@
                 <span>Proba scrisă</span>
               </a>
             }
+            <a class="nav-list-item" routerLink="admin/equivalations" routerLinkActive="active">
+              <mat-icon>published_with_changes</mat-icon>
+              <span>Echivalări</span>
+            </a>
           </div>
           @if(['secretary', 'admin'].includes(user?.type)) {
             <div class="nav-list">
