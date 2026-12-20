@@ -42,6 +42,11 @@ export class ReportsService {
     return this.filesService.getFileWithProgress(`${this.baseUrl}/final-report/download`);
   }
 
+  /** The report saved when the session was closed */
+  getArchivedReport() {
+    return this.filesService.getFileWithProgress(`${this.baseUrl}/archived-report/download`);
+  }
+
 }
 
 export type ReportFile =

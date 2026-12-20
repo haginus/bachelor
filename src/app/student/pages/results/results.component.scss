@@ -1,0 +1,27 @@
+mat-card {
+  margin: 16px;
+  padding: 24px;
+}
+
+h1, h2 {
+  margin: 0;
+}
+
+h2 {
+  margin-top: 16px;
+}
+
+.closed-at, .paper-details {
+  color: var(--mat-sys-on-surface-variant);
+}
+
+app-submission-grade-table {
+  display: block;
+  margin: 16px 0;
+}
+
+.loading, .empty {
+  display: flex;
+  justify-content: center;
+  padding: 48px 16px;
+}

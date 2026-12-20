@@ -1,6 +1,6 @@
 <mat-menu #committeeMenu="matMenu">
   <ng-template matMenuContent let-row="row">
-    @if (user.type == 'admin') {
+    @if (canEdit) {
       <button mat-menu-item (click)="editCommittee(row.committee)">
         <mat-icon>mode</mat-icon>
         <span>Editați comisia</span>
@@ -76,7 +76,7 @@
 
 <div class="table-container">
   <mat-toolbar>
-    @if (user.type == 'admin') {
+    @if (canEdit) {
       <button fxHide.lt-sm matButton="filled" (click)="addCommittee()">Adăugați comisie</button>
       <button fxHide.lt-sm matButton="tonal" (click)="autoAssign()">Atribuire automată</button>
       <button fxHide fxShow.lt-sm mat-mini-fab color="primary" (click)="addCommittee()">
@@ -179,7 +179,7 @@
       <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef>Acțiuni</th>
         <td mat-cell *matCellDef="let row">
-          @if (user.type == 'admin') {
+          @if (canEdit) {
             <button mat-mini-fab color="primary" matTooltip="Atribuire lucrări"
               [routerLink]="[row.committee.id, 'assign-papers']">
               <mat-icon>description</mat-icon>

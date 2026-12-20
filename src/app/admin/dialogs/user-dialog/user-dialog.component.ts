@@ -21,6 +21,7 @@ import { CommonDialogComponent, CommonDialogData } from '../../../shared/compone
 import { LoadingPageBarComponent } from '../../../shared/components/loading-page-bar/loading-page-bar.component';
 import { UserRolesPipe } from '../../../shared/pipes/user-roles.pipe';
 import { CNPValidator } from '../../../validators/CNP-validator';
+import { SessionSelectionService } from '../../../services/session-selection.service';
 import { UserOverviewComponent } from '../../components/user-overview/user-overview.component';
 
 const ACADEMIC_TITLES = ['Prof.univ.dr.', 'Conf.univ.dr.', 'Lect.univ.dr.', 'Asist.dr.', 'Asist. drd.', 'Asist.(det.) drd.', 'Drd.'];
@@ -56,6 +57,7 @@ export class UserDialogComponent {
   private readonly snackBar = inject(MatSnackBar);
   private readonly usersService = inject(UsersService);
   private readonly auth = inject(AuthService);
+  private readonly sessionSelection = inject(SessionSelectionService);
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
 
   private readonly currentUser = toSignal(this.auth.userData);
@@ -131,6 +133,11 @@ export class UserDialogComponent {
 
   protected get isLinked() {
     return !!this.user()?.identityId;
+  }
+
+  /** Users do not belong to a session, but nothing can be edited while looking at a closed one. */
+  protected get isReadOnly() {
+    return this.isLinked || this.sessionSelection.isReadOnly();
   }
 
   protected get isStudent() {

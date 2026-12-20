@@ -64,6 +64,9 @@
                     <strong>{{ area.enrollment.studyProgram.name }}</strong>
                     <span class="detail">{{ STUDY_FORMS[area.enrollment.studyProgram.studyForm] }}</span>
                     <span class="detail" i18n>Grupa {{ area.enrollment.groupName }} · Promoția {{ area.enrollment.promotionYear }}</span>
+                    @if(area.enrollment.graduatedAt) {
+                      <span class="detail" i18n>Absolvent · Vedeți rezultatele</span>
+                    }
                   </span>
                   <mat-icon>arrow_forward</mat-icon>
                 </button>

@@ -26,6 +26,7 @@ import { SubmissionsService } from '../../../services/submissions.service';
 import { AddPaperComponent } from '../../../teacher/dialogs/add-paper/add-paper.component';
 import { CommonDialogComponent, CommonDialogData } from '../../../shared/components/common-dialog/common-dialog.component';
 import { AuthService } from '../../../services/auth.service';
+import { SessionSelectionService } from '../../../services/session-selection.service';
 import { PaperDocumentsArchiveDialogComponent } from '../../../shared/components/paper-documents-archive-dialog/paper-documents-archive-dialog.component';
 
 @Component({
@@ -51,6 +52,7 @@ export class AdminPapersComponent {
     private dialog: MatDialog,
     private snackbar: MatSnackBar,
     private readonly authService: AuthService,
+    private readonly sessionSelection: SessionSelectionService,
   ) {
     this.route.data.pipe(takeUntilDestroyed()).subscribe(data => {
       this.resolverData = data['resolverData'];
@@ -153,6 +155,8 @@ export class AdminPapersComponent {
       ...filterDebouncedForm,
     };
   }
+
+  protected readonly isReadOnly = this.sessionSelection.isReadOnly;
 
   refreshResults() {
     this.performedActions.next('refresh');

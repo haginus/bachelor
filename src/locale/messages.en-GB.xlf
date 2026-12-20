@@ -146,6 +146,18 @@
           <context context-type="linenumber">54</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4982109017213255859" datatype="html">
+        <source>Rezultate</source>
+        <target state="translated">Results</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/app.component.html</context>
+          <context context-type="linenumber">147,148</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/student-routing.module.ts</context>
+          <context context-type="linenumber">65</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="3770902665364909452" datatype="html">
         <source>Ofertele dvs.</source>
         <target state="translated">Your offers</target>
@@ -530,6 +542,14 @@
           <context context-type="linenumber">66,67</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="4546439660379368029" datatype="html">
+        <source>Absolvent · Vedeți rezultatele</source>
+        <target state="translated">Graduated · See your results</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/dashboard/dashboard.component.html</context>
+          <context context-type="linenumber">68,69</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="7809193669170354120" datatype="html">
         <source>Finalizare studii</source>
         <target state="translated">Graduation</target>
@@ -756,6 +776,14 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/utils.ts</context>
           <context context-type="linenumber">130</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8927754781440875892" datatype="html">
+        <source><x id="PH" equiv-text="str"/> · Absolvent</source>
+        <target state="translated"><x id="PH" equiv-text="str"/> · Graduated</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/lib/utils.ts</context>
+          <context context-type="linenumber">132</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3825802286872185103" datatype="html">
@@ -3536,6 +3564,54 @@ The student will then be able to find another supervisor.</target>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
           <context context-type="linenumber">226</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="277414882256591027" datatype="html">
+        <source>Încheiată pe <x id="INTERPOLATION" equiv-text="{{ result.closedAt | date:&apos;longDate&apos; }}"/></source>
+        <target state="translated">Closed on <x id="INTERPOLATION" equiv-text="{{ result.closedAt | date:&apos;longDate&apos; }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">7,8</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4523575317072187983" datatype="html">
+        <source>Lucrare de <x id="INTERPOLATION" equiv-text="{{ PAPER_TYPES[paper.type] }}"/></source>
+        <target state="translated"><x id="INTERPOLATION" equiv-text="{{ PAPER_TYPES[paper.type] }}"/> thesis</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">11,12</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4566010848199001853" datatype="html">
+        <source>Profesor coordonator: <x id="INTERPOLATION" equiv-text="{{ paper.teacherName }}"/></source>
+        <target state="translated">Supervisor: <x id="INTERPOLATION" equiv-text="{{ paper.teacherName }}"/></target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5319894977846851594" datatype="html">
+        <source>Ați promovat examenul de finalizare studii.</source>
+        <target state="translated">You have passed the final examination.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">26</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="5395772308222588948" datatype="html">
+        <source>Nu ați promovat examenul de finalizare studii.</source>
+        <target state="translated">You have not passed the final examination.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">28</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1243363629638128056" datatype="html">
+        <source>Nu ați participat încă la o sesiune încheiată.</source>
+        <target state="translated">You have not taken part in a closed session yet.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
+          <context context-type="linenumber">35,38</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5508182458516447065" datatype="html">

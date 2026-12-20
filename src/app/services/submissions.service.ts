@@ -2,7 +2,7 @@ import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
 import { environment } from "../../environments/environment";
-import { Paginated, Submission } from "../lib/types";
+import { Paginated, SessionResult, Submission } from "../lib/types";
 import { removeEmptyProperties } from "../lib/utils";
 import { FilesService } from "./files.service";
 
@@ -24,6 +24,10 @@ export class SubmissionsService {
 
   findMine(): Observable<Submission> {
     return this.http.get<Submission>(`${this.apiUrl}/me`);
+  }
+
+  findMyResults(): Observable<SessionResult[]> {
+    return this.http.get<SessionResult[]>(`${this.apiUrl}/me/results`);
   }
 
   findOne(id: number): Observable<Submission> {

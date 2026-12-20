@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { notValidatedGuard } from '../guards/not-validated.guard';
+import { notGraduatedGuard } from '../guards/not-graduated.guard';
 import { paperGuard } from '../guards/paper.guard';
 import { validatedGuard } from '../guards/validated.guard';
 import { paperResolver } from './resolvers/paper.resolver';
@@ -10,7 +11,7 @@ const routes: Routes = [
   {
     path: '',
     loadComponent: () => import('./pages/dashboard/dashboard.component').then(m => m.DashboardComponent),
-    canActivate: [validatedGuard],
+    canActivate: [notGraduatedGuard, validatedGuard],
     runGuardsAndResolvers: 'always',
   },
   {
@@ -25,28 +26,28 @@ const routes: Routes = [
     loadComponent: () => import('./pages/teachers-grid/teachers-grid.component').then(m => m.StudentTeachersGridComponent),
     title: $localize`Toți profesorii`,
     data: { mode: "all", hasPaper: false },
-    canActivate: [validatedGuard, paperGuard]
+    canActivate: [notGraduatedGuard, validatedGuard, paperGuard]
   },
   {
     path: 'suggested-teachers',
     loadComponent: () => import('./pages/teachers-grid/teachers-grid.component').then(m => m.StudentTeachersGridComponent),
     title: $localize`Profesori sugerați`,
     data: { mode: "suggested", hasPaper: false },
-    canActivate: [validatedGuard, paperGuard]
+    canActivate: [notGraduatedGuard, validatedGuard, paperGuard]
   },
   {
     path: 'applications',
     loadComponent: () => import('./pages/applications/applications.component').then(m => m.StudentApplicationsComponent),
     title: $localize`Cereri`,
     data: { hasPaper: false },
-    canActivate: [validatedGuard, paperGuard]
+    canActivate: [notGraduatedGuard, validatedGuard, paperGuard]
   },
   {
     path: 'applications/:state',
     loadComponent: () => import('./pages/applications/applications.component').then(m => m.StudentApplicationsComponent),
     title: $localize`Cereri`,
     data: { hasPaper: false },
-    canActivate: [validatedGuard, paperGuard]
+    canActivate: [notGraduatedGuard, validatedGuard, paperGuard]
   },
   {
     path: 'submission',
@@ -56,7 +57,12 @@ const routes: Routes = [
       submission: submissionResolver,
       paper: paperResolver,
     },
-    canActivate: [validatedGuard, paperGuard]
+    canActivate: [notGraduatedGuard, validatedGuard, paperGuard]
+  },
+  {
+    path: 'results',
+    loadComponent: () => import('./pages/results/results.component').then(m => m.StudentResultsComponent),
+    title: $localize`Rezultate`,
   },
   { path: 'paper', redirectTo: 'submission', pathMatch: 'full' },
 ];

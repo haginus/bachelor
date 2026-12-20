@@ -1,0 +1,15 @@
+@if(sessions().length > 1) {
+  <button matButton [matMenuTriggerFor]="sessionMenu" aria-label="Alegeți sesiunea">
+    <mat-icon>event</mat-icon>
+    <span class="name">{{ currentSession()?.sessionName }}</span>
+    <mat-icon iconPositionEnd>arrow_drop_down</mat-icon>
+  </button>
+  <mat-menu #sessionMenu="matMenu">
+    @for(session of sessions(); track session.id) {
+      <button mat-menu-item (click)="select(session.id, !!session.closedAt)">
+        <mat-icon>{{ session.id === selectedId() ? 'check' : '' }}</mat-icon>
+        <span>{{ session.sessionName }}{{ session.closedAt ? '' : ' (curentă)' }}</span>
+      </button>
+    }
+  </mat-menu>
+}

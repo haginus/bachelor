@@ -82,7 +82,7 @@
     <div class="list-item">
       <div class="content">
         <div>Generați listă lucrări</div>
-        <div>Conține toate lucrările din platformă</div>
+        <div>Conține toate lucrările din această sesiune</div>
       </div>
       <button mat-stroked-button (click)="openReportFile('paper_list_xlsx')">Generați</button>
     </div>
@@ -94,6 +94,15 @@
     <mat-card-title>Raport sesiune</mat-card-title>
   </mat-card-header>
   <div class="list">
+    @if(isClosedSession()) {
+      <div class="list-item">
+        <div class="content">
+          <div>Descărcați raportul arhivat</div>
+          <div>Conține cataloagele, comisiile și datele studenților, așa cum erau la închiderea sesiunii, fără documentele încărcate</div>
+        </div>
+        <button mat-stroked-button (click)="getArchivedReport()">Descărcați</button>
+      </div>
+    }
     @if(!finalReportStatus) {
       <div class="list-item">
         <div class="content">
@@ -121,7 +130,7 @@
       <div class="list-item">
         <div class="content">
           <div>Generați raport sesiune</div>
-          <div>Raportul cuprinde toate informațiile din platformă.</div>
+          <div>Raportul cuprinde toate informațiile din această sesiune.</div>
         </div>
         <button mat-stroked-button (click)="generateFinalReport()">Generați</button>
       </div>

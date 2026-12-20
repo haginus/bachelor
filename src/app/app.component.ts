@@ -17,6 +17,9 @@ import { FlexLayoutModule } from '@angular/flex-layout';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 import { LoaderService } from './services/loader.service';
 import { AreaListItemComponent } from "./shared/components/area-list-item/area-list-item.component";
+import { SessionPickerComponent } from './shared/components/session-picker/session-picker.component';
+import { SessionSelectionService } from './services/session-selection.service';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
 import { ApiUrlPipe } from './shared/pipes/api-url';
 import { getAreaPath, getCurrentEnrollment, getUserDescription, isSameArea } from './lib/utils';
 import { Enrollment, SessionSettings, SessionUser, UserArea } from './lib/types';
@@ -44,6 +47,9 @@ const SideWidth = 800;
     RouterModule,
     ProblemReportButtonComponent,
     AreaListItemComponent,
+    SessionPickerComponent,
+    DatePipe,
+    NgTemplateOutlet,
     ApiUrlPipe,
     MatTooltip,
   ],
@@ -61,6 +67,7 @@ export class AppComponent implements OnInit {
     private auth: AuthService,
     private dialog: MatDialog,
     private loader: LoaderService,
+    protected readonly sessionSelection: SessionSelectionService,
   ) {}
 
   user: SessionUser | undefined = undefined;

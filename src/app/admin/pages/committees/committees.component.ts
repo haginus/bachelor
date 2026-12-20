@@ -10,6 +10,7 @@ import { CommitteeFile, CommitteesService } from '../../../services/committees.s
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SessionUser, Teacher, Committee } from '../../../lib/types';
 import { ReportFile, ReportsService } from '../../../services/reports.service';
+import { SessionSelectionService } from '../../../services/session-selection.service';
 import { FilesService } from '../../../services/files.service';
 import { PaperAutoAssignDialogComponent } from '../../dialogs/paper-auto-assign-dialog/paper-auto-assign-dialog.component';
 
@@ -30,7 +31,8 @@ export class CommitteesComponent {
     private dialog: MatDialog,
     private filesService: FilesService,
     private auth: AuthService,
-    private snackbar: MatSnackBar
+    private snackbar: MatSnackBar,
+    private readonly sessionSelection: SessionSelectionService,
   ) {
     this.performedActions.pipe(
       takeUntilDestroyed(),
@@ -59,6 +61,10 @@ export class CommitteesComponent {
 
   performedActions: BehaviorSubject<string> = new BehaviorSubject('');
   user: SessionUser;
+
+  protected get canEdit() {
+    return this.user.type === 'admin' && !this.sessionSelection.isReadOnly();
+  }
 
   private mapResult() {
     this.data = this.committees.map(committee => {

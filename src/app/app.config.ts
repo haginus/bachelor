@@ -14,6 +14,7 @@ import { CodeEditorModule } from '@ngstack/code-editor';
 import { authInterceptor } from './interceptors/auth.interceptor';
 import { errorInterceptor } from './interceptors/error.interceptor';
 import { sudoInterceptor } from './interceptors/sudo.interceptor';
+import { sessionInterceptor } from './interceptors/session.interceptor';
 import { languageInterceptor } from './interceptors/language.interceptor';
 
 /** Changing the filters of a table only changes the query parameters, so the page should not be animated. */
@@ -37,6 +38,7 @@ export const appConfig: ApplicationConfig = {
         languageInterceptor,
         sudoInterceptor,
         authInterceptor,
+        sessionInterceptor,
         errorInterceptor
       ])
     ),

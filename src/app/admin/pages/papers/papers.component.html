@@ -1,32 +1,34 @@
 <mat-menu #paperMenu="matMenu">
   <ng-template matMenuContent let-paper="paper">
-    <button mat-menu-item (click)="editPaper(paper)" [disabled]="paper.submission.isValid != null">
-      <mat-icon>edit</mat-icon>
-      <span>Editați lucrarea</span>
-    </button>
-    <button mat-menu-item (click)="generateDocuments(paper)" [disabled]="paper.submission.isValid != null">
-      <mat-icon>note_add</mat-icon>
-      <span>Generați documentele de înscriere</span>
-    </button>
-    <button mat-menu-item (click)="requestDocumentReupload(paper)" [disabled]="paper.submission.isValid != null">
-      <mat-icon>file_present</mat-icon>
-      <span>Solicitați reîncărcarea documentelor</span>
-    </button>
-    @if(paper.submission.isSubmitted) {
-    <button mat-menu-item [disabled]="paper.submission.isValid != null" (click)="submitPaper(paper, false)">
-      <mat-icon>close</mat-icon>
-      <span>Anulați înscrierea</span>
-    </button>
-    } @else {
-    <button mat-menu-item (click)="submitPaper(paper, true)">
-      <mat-icon>send</mat-icon>
-      <span>Înscrieți lucrarea</span>
-    </button>
+    @if(!isReadOnly()) {
+      <button mat-menu-item (click)="editPaper(paper)" [disabled]="paper.submission.isValid != null">
+        <mat-icon>edit</mat-icon>
+        <span>Editați lucrarea</span>
+      </button>
+      <button mat-menu-item (click)="generateDocuments(paper)" [disabled]="paper.submission.isValid != null">
+        <mat-icon>note_add</mat-icon>
+        <span>Generați documentele de înscriere</span>
+      </button>
+      <button mat-menu-item (click)="requestDocumentReupload(paper)" [disabled]="paper.submission.isValid != null">
+        <mat-icon>file_present</mat-icon>
+        <span>Solicitați reîncărcarea documentelor</span>
+      </button>
+      @if(paper.submission.isSubmitted) {
+      <button mat-menu-item [disabled]="paper.submission.isValid != null" (click)="submitPaper(paper, false)">
+        <mat-icon>close</mat-icon>
+        <span>Anulați înscrierea</span>
+      </button>
+      } @else {
+      <button mat-menu-item (click)="submitPaper(paper, true)">
+        <mat-icon>send</mat-icon>
+        <span>Înscrieți lucrarea</span>
+      </button>
+      }
+      <button mat-menu-item [disabled]="paper.submission.isValid != null" (click)="removePaper(paper)">
+        <mat-icon>delete</mat-icon>
+        <span>Rupeți asocierea</span>
+      </button>
     }
-    <button mat-menu-item [disabled]="paper.submission.isValid != null" (click)="removePaper(paper)">
-      <mat-icon>delete</mat-icon>
-      <span>Rupeți asocierea</span>
-    </button>
     @if((user$ | async)?.type === 'admin') {
       <button mat-menu-item appLogLink [filters]="{ paperId: { matching: [paper.id] } }">
         <mat-icon>history</mat-icon>
@@ -38,9 +40,11 @@
 
 <div class="table-container">
   <mat-toolbar color="white">
-    <button matButton="filled" (click)="addPaper()">
-      Adăugați o lucrare
-    </button>
+    @if(!isReadOnly()) {
+      <button matButton="filled" (click)="addPaper()">
+        Adăugați o lucrare
+      </button>
+    }
     <span class="toolbar-spacer"></span>
     <button mat-icon-button (click)="refreshResults()">
       <mat-icon>refresh</mat-icon>
@@ -223,11 +227,13 @@
                 <b>&nbsp;(M.G. {{ paper.enrollment.generalAverage.toFixed(2) }})</b>
                 }
               </div>
-              <button mat-icon-button matTooltip="Reluați validarea" (click)="undoValidatePaper(paper)">
-                <mat-icon>undo</mat-icon>
-              </button>
+              @if(!isReadOnly()) {
+                <button mat-icon-button matTooltip="Reluați validarea" (click)="undoValidatePaper(paper)">
+                  <mat-icon>undo</mat-icon>
+                </button>
+              }
             </div>
-            } @else if(paper.submission.isSubmitted) {
+            } @else if(paper.submission.isSubmitted && !isReadOnly()) {
             <div fxLayout="row" fxLayoutAlign="center" fxLayoutGap="10px" class="paper-actions">
               <div [matTooltip]="!paper.documentsUploaded ? 'Studentul nu a încărcat toate documentele.' : ''">
                 <button matButton="filled" color="primary" (click)="validatePaper(paper, true)"
@@ -248,7 +254,7 @@
                 [signUserId]="paper.enrollment.userId"
                 [requiredDocuments]="paper.submission.requiredDocuments"
                 [documentReuploadRequests]="paper.submission.documentReuploadRequests || []" [documents]="paper.submission.documents"
-                perspective="admin" [canEdit]="paper.submission.isValid == null" [documentNameSuffix]="paper | paperTitle"
+                perspective="admin" [canEdit]="paper.submission.isValid == null && !isReadOnly()" [documentNameSuffix]="paper | paperTitle"
                 (areDocumentsUploaded)="handleAreDocumentsUploadedEvent($event, paper)"
                 (reuploadRequest)="handleReuploadRequestEvent(paper, $event)"
               />

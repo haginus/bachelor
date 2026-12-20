@@ -15,6 +15,7 @@ import { GradeWrittenExamDialogComponent } from '../../dialogs/grade-written-exa
 import { BulkGradeWrittenExamDialogComponent } from '../../dialogs/written-exam-grade-import-dialog/written-exam-grade-import-dialog.component';
 import { SudoService } from '../../../services/sudo.service';
 import { SessionSettingsService } from '../../../services/session-settings.service';
+import { SessionSelectionService } from '../../../services/session-selection.service';
 import { AuthService } from '../../../services/auth.service';
 import { SubmissionStats } from '../../../services/submissions.service';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -36,6 +37,7 @@ export class WrittenExamGradesComponent {
   private readonly authService = inject(AuthService);
   private readonly sessionSettingsService = inject(SessionSettingsService);
   private readonly domainsService = inject(DomainsService);
+  private readonly sessionSelection = inject(SessionSelectionService);
   private readonly sudoService = inject(SudoService);
   protected readonly reportsService = inject(ReportsService);
 
@@ -60,7 +62,7 @@ export class WrittenExamGradesComponent {
   DOMAIN_TYPES = DOMAIN_TYPES;
   now = getNowSignal();
   examHeld = computed(() => !!this.sessionSettings()?.writtenExamDate && this.now().getTime() > new Date(this.sessionSettings().writtenExamDate).getTime());
-  hasGradingRights = computed(() => this.user()?.type === 'admin');
+  hasGradingRights = computed(() => this.user()?.type === 'admin' && !this.sessionSelection.isReadOnly());
   displayedColumns = computed(() => {
     const columns = ['status', 'student.fullName', 'student.domain.name', 'writtenExamGrade.initialGrade', 'writtenExamGrade.disputeGrade', 'writtenExamGrade.finalGrade'];
     if(this.hasGradingRights()) {

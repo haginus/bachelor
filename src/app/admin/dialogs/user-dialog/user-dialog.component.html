@@ -1,14 +1,18 @@
 @if (isLoading()) {
   <app-loading-page-bar [overlay]="true" position="absolute" />
 }
-<h2 mat-dialog-title>{{ isLinked ? 'Detalii utilizator' : isEdit() ? 'Editați utilizator' : isAdmin ? 'Adăugați utilizator' : 'Adăugați student' }}</h2>
-@if (isLinked) {
+<h2 mat-dialog-title>{{ isReadOnly ? 'Detalii utilizator' : isEdit() ? 'Editați utilizator' : isAdmin ? 'Adăugați utilizator' : 'Adăugați student' }}</h2>
+@if (isReadOnly) {
   <mat-dialog-content>
-    <div class="tip-card rounded">
-      <mat-icon class="tip-icon">info</mat-icon>
-      <div class="tip-card-content">Acest utilizator este gestionat în FMI Identity și nu poate fi editat aici.</div>
-    </div>
-    <app-user-overview [userId]="user().id" />
+    @if (isLinked) {
+      <div class="tip-card rounded">
+        <mat-icon class="tip-icon">info</mat-icon>
+        <div class="tip-card-content">Acest utilizator este gestionat în FMI Identity și nu poate fi editat aici.</div>
+      </div>
+    }
+    @if (user(); as user) {
+      <app-user-overview [userId]="user.id" />
+    }
   </mat-dialog-content>
   <mat-dialog-actions align="end">
     <button mat-button mat-dialog-close>Închideți</button>

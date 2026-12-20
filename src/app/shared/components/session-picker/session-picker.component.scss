@@ -1,0 +1,12 @@
+.name {
+  display: inline-block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+
+  @media (max-width: 599px) {
+    display: none;
+  }
+}

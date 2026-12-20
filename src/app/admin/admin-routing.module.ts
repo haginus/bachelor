@@ -11,6 +11,7 @@ import { ReportsComponent } from './pages/reports/reports.component';
 import { SessionSettingsComponent } from './pages/session-settings/session-settings.component';
 import { SignUpRequestsComponent } from './pages/sign-up-requests/sign-up-requests.component';
 import { AdminTopicsComponent } from './pages/topics/topics.component';
+import { activeSessionGuard } from '../guards/active-session.guard';
 import { sudoModeGuard } from '../guards/sudo-mode.guard';
 import { papersResolver } from './resolvers/papers.resolver';
 import { WrittenExamGradesComponent } from './pages/written-exam-grades/written-exam-grades.component';
@@ -30,6 +31,7 @@ const routes: Routes = [
   {
     path: 'users',
     loadComponent: () => import('./pages/users/users.component').then(m => m.UsersComponent),
+    canActivate: [activeSessionGuard],
     title: 'Utilizatori',
   },
   // The pages that were replaced by the one above
@@ -39,24 +41,25 @@ const routes: Routes = [
   {
     path: 'sign-up-requests',
     component: SignUpRequestsComponent,
+    canActivate: [activeSessionGuard],
     title: 'Cereri de înregistrare'
   },
   {
     path: 'domains',
     component: AdminDomainsComponent,
-    canActivate: [rolesGuard('admin')],
+    canActivate: [rolesGuard('admin'), activeSessionGuard],
     title: 'Domenii',
   },
   {
     path: 'topics',
     component: AdminTopicsComponent,
-    canActivate: [rolesGuard('admin')],
+    canActivate: [rolesGuard('admin'), activeSessionGuard],
     title: 'Teme',
   },
   {
     path: 'session',
     component: SessionSettingsComponent,
-    canActivate: [rolesGuard('admin'), sudoModeGuard],
+    canActivate: [rolesGuard('admin'), activeSessionGuard, sudoModeGuard],
     title: 'Setări sesiune de examinare',
   },
   {
@@ -81,7 +84,7 @@ const routes: Routes = [
   {
     path: 'committees/:committeeId/assign-papers',
     component: PaperAssignComponent,
-    canActivate: [rolesGuard('admin')],
+    canActivate: [rolesGuard('admin'), activeSessionGuard],
     title: 'Atribuire lucrări',
   },
   {

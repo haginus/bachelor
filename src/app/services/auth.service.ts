@@ -1,4 +1,4 @@
-import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpErrorResponse } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
 import { Router } from '@angular/router';
@@ -6,7 +6,9 @@ import { combineLatest, firstValueFrom, Observable, of, ReplaySubject } from 'rx
 import { catchError, first, map, switchMap, take, tap } from 'rxjs/operators';
 import { environment } from '../../environments/environment';
 import { SudoService } from './sudo.service';
-import { Profile, SessionArea, SessionSettings, SessionUser, SignUpRequest, UserArea } from '../lib/types';
+import { SessionSelectionService } from './session-selection.service';
+import { skipErrorToken } from '../interceptors/error.interceptor';
+import { ISessionSettings, Profile, SessionArea, SessionSettings, SessionUser, SignUpRequest, UserArea } from '../lib/types';
 import { getCurrentEnrollment } from '../lib/utils';
 import { AccessTokenService } from './access-token.service';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
@@ -22,6 +24,7 @@ export class AuthService {
     private readonly router: Router,
     private readonly snackbar: MatSnackBar,
     private readonly sudoService: SudoService,
+    private readonly sessionSelection: SessionSelectionService,
   ) {
     if(this.isSignedIn()) {
       combineLatest([this.getUserData(), this.getAreas()]).pipe(takeUntilDestroyed()).subscribe(([user, areas]) => {
@@ -32,9 +35,7 @@ export class AuthService {
       this.userDataSource.next(undefined);
       this.areasSource.next([]);
     }
-    this.getSessionSettings().pipe(first()).subscribe(settings => {
-      this.sessionSettingsSource.next(settings);
-    });
+    this.loadSessionSettings();
     this.accessTokenService.tokenChanges$.pipe(takeUntilDestroyed()).subscribe(tokens => {
       if(!tokens) {
         this._onSignOut();
@@ -48,6 +49,7 @@ export class AuthService {
 
   private handleAuthSuccess(res: AuthResponse) {
     this.sudoService.reset();
+    this.leaveClosedSession();
     this.accessTokenService.setTokens({
       accessToken: res.accessToken,
       refreshToken: res.refreshToken,
@@ -129,6 +131,7 @@ export class AuthService {
 
   _onSignOut() {
     this.sudoService.reset();
+    this.leaveClosedSession();
     this.userDataSource.next(undefined);
     this.areasSource.next([]);
     this.router.navigate(["login"]);
@@ -177,6 +180,31 @@ export class AuthService {
   sessionSettingsSource: ReplaySubject<SessionSettings> = new ReplaySubject<SessionSettings>(1);
   sessionSettings = this.sessionSettingsSource.asObservable();
 
+  /** Loads the settings of the session that the user is looking at, or of the active one. */
+  private loadSessionSettings() {
+    const selectedId = this.sessionSelection.selectedId();
+    const context = new HttpContext().set(skipErrorToken, true);
+    const settings$ = selectedId === null ? this.getSessionSettings() : this.http.get<ISessionSettings>(`${environment.apiUrl}/sessions/${selectedId}`, { context }).pipe(
+      map(settings => new SessionSettings(settings)),
+      catchError(() => {
+        this.sessionSelection.clear();
+        return this.getSessionSettings();
+      }),
+    );
+    settings$.pipe(first()).subscribe(settings => {
+      this.sessionSettingsSource.next(settings);
+    });
+  }
+
+  /** The next user may not be allowed to see closed sessions. */
+  private leaveClosedSession() {
+    if(this.sessionSelection.isReadOnly()) {
+      this.sessionSelection.clear();
+      this.loadSessionSettings();
+    }
+  }
+
+  /** Settings of the active session */
   getSessionSettings(): Observable<SessionSettings> {
     const url = `${environment.apiUrl}/session`;
     return this.http.get<any>(url).pipe(

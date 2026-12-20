@@ -70,6 +70,9 @@
       @if(hideDrawer) {
         <app-controls />
       }
+      @if(['secretary', 'admin'].includes(user?.type)) {
+        <app-session-picker />
+      }
       <button mat-button class="user-preview-container" [matMenuTriggerFor]="userMenu">
         <div class="content">
           @if(user) {
@@ -95,7 +98,9 @@
     <mat-drawer #drawer [mode]="drawerMode" class="main-drawer">
       <div class="scroll-menu">
         <!-- STUDENT -->
-        @if(user?.type === 'student') {
+        @if(user?.type === 'student' && currentEnrollment?.graduatedAt) {
+          <ng-container [ngTemplateOutlet]="resultsLink" />
+        } @else if(user?.type === 'student') {
           <div class="nav-list">
             <a class="nav-list-item" routerLink="student" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
               <mat-icon>lightbulb</mat-icon>
@@ -131,7 +136,18 @@
               </a>
             </div>
           }
+          @if(currentEnrollment?.hasResults) {
+            <ng-container [ngTemplateOutlet]="resultsLink" />
+          }
         }
+        <ng-template #resultsLink>
+          <div class="nav-list">
+            <a class="nav-list-item" routerLink="student/results" routerLinkActive="active">
+              <mat-icon>grade</mat-icon>
+              <span i18n>Rezultate</span>
+            </a>
+          </div>
+        </ng-template>
         @if(user?.type === 'teacher') {
           <div class="nav-list">
             <a class="nav-list-item" routerLink="teacher" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
@@ -175,29 +191,31 @@
               <span>Panou de bord</span>
             </a>
           </div>
-          <div class="nav-list">
-            <a class="nav-list-item" routerLink="admin/users" routerLinkActive="active">
-              <mat-icon>people</mat-icon>
-              <span>{{ user.type === 'admin' ? 'Utilizatori' : 'Studenți' }}</span>
-            </a>
-            <a class="nav-list-item" routerLink="admin/sign-up-requests" routerLinkActive="active">
-              <mat-icon>pending</mat-icon>
-              <span>Cereri înregistrare</span>
-            </a>
-          </div>
-          @if(user.type === 'admin') {
+          @if(!sessionSelection.isReadOnly()) {
             <div class="nav-list">
-              <a class="nav-list-item" routerLink="admin/domains" routerLinkActive="active">
-                <mat-icon>category</mat-icon>
-                <span>Domenii</span>
+              <a class="nav-list-item" routerLink="admin/users" routerLinkActive="active">
+                <mat-icon>people</mat-icon>
+                <span>{{ user.type === 'admin' ? 'Utilizatori' : 'Studenți' }}</span>
+              </a>
+              <a class="nav-list-item" routerLink="admin/sign-up-requests" routerLinkActive="active">
+                <mat-icon>pending</mat-icon>
+                <span>Cereri înregistrare</span>
               </a>
             </div>
-            <div class="nav-list">
-              <a class="nav-list-item" routerLink="admin/topics" routerLinkActive="active">
-                <mat-icon>topic</mat-icon>
-                <span>Teme</span>
-              </a>
-            </div>
+            @if(user.type === 'admin') {
+              <div class="nav-list">
+                <a class="nav-list-item" routerLink="admin/domains" routerLinkActive="active">
+                  <mat-icon>category</mat-icon>
+                  <span>Domenii</span>
+                </a>
+              </div>
+              <div class="nav-list">
+                <a class="nav-list-item" routerLink="admin/topics" routerLinkActive="active">
+                  <mat-icon>topic</mat-icon>
+                  <span>Teme</span>
+                </a>
+              </div>
+            }
           }
           <div class="nav-list">
             <a class="nav-list-item" routerLink="admin/papers" routerLinkActive="active">
@@ -222,10 +240,12 @@
                 <span>Rapoarte</span>
               </a>
               @if(user.type === 'admin') {
-                <a class="nav-list-item" routerLink="admin/session" routerLinkActive="active">
-                  <mat-icon>settings</mat-icon>
-                  <span>Setări sesiune de examinare</span>
-                </a>
+                @if(!sessionSelection.isReadOnly()) {
+                  <a class="nav-list-item" routerLink="admin/session" routerLinkActive="active">
+                    <mat-icon>settings</mat-icon>
+                    <span>Setări sesiune de examinare</span>
+                  </a>
+                }
                 <a class="nav-list-item" routerLink="admin/logs" routerLinkActive="active">
                   <mat-icon>history</mat-icon>
                   <span>Loguri</span>
@@ -248,6 +268,16 @@
     </mat-drawer>
 
     <div class="main-content">
+      @if(sessionSelection.isReadOnly() && sessionSettings) {
+        <div class="tip-card nm warning closed-session-banner">
+          <mat-icon class="tip-icon">lock_clock</mat-icon>
+          <div class="tip-card-content">
+            Vizualizați sesiunea <b>{{ sessionSettings.sessionName }}</b>, încheiată pe {{ sessionSettings.closedAt | date:'longDate' }}.
+            Datele nu pot fi modificate.
+          </div>
+          <button matButton (click)="sessionSelection.select(null)">Reveniți la sesiunea curentă</button>
+        </div>
+      }
       <router-outlet #outlet="outlet"></router-outlet>
     </div>
   </mat-drawer-container>

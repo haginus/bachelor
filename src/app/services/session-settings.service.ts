@@ -17,6 +17,11 @@ export class SessionSettingsService {
 
   private readonly baseUrl = `${environment.apiUrl}/session`;
 
+  /** Lists every session, starting with the active one. */
+  findAll() {
+    return this.http.get<ISessionSettings[]>(`${environment.apiUrl}/sessions`);
+  }
+
   updateSessionSettings(settings: Partial<ISessionSettings>) {
     return this.http.patch<ISessionSettings>(this.baseUrl, settings).pipe(
       map(response => new SessionSettings(response)),

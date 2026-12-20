@@ -14,6 +14,8 @@ export interface ISessionSettings {
   writtenExamDisputeEndDate: string | null;
   writtenExamGradesPublic: boolean;
   writtenExamDisputedGradesPublic: boolean;
+  /** Null for the active session */
+  closedAt?: string | null;
 }
 
 export class SessionSettings implements ISessionSettings {
@@ -30,6 +32,7 @@ export class SessionSettings implements ISessionSettings {
   public writtenExamDisputeEndDate: string | null;
   public writtenExamGradesPublic: boolean;
   public writtenExamDisputedGradesPublic: boolean;
+  public closedAt?: string | null;
 
   constructor(sessionSettings: ISessionSettings) {
     Object.assign(this, sessionSettings);
@@ -177,6 +180,8 @@ export interface Enrollment {
   graduatedAt?: string | null;
   /** The paper from the active session */
   paper?: Paper | null;
+  /** Whether the student took part in a closed session */
+  hasResults?: boolean;
   hasPaper?: boolean;
 }
 
@@ -275,6 +280,21 @@ export interface Submission {
   enrollmentId: number;
   enrollment?: Enrollment;
   submittedAt: string;
+}
+
+/** How a student did in a closed session */
+export interface SessionResult {
+  submissionId: number;
+  sessionName: string;
+  closedAt: string;
+  hasWrittenExam: boolean;
+  /** Null if the student was absent */
+  writtenExamGrade: number | null;
+  /** Null if the student was absent */
+  paperGrade: number | null;
+  average: number | null;
+  isPromoted: boolean;
+  paper: { title: string; type: PaperType; teacherName: string | null; } | null;
 }
 
 export interface Paper {

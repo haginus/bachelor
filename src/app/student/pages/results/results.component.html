@@ -1,0 +1,37 @@
+@if(!results()) {
+  <div class="loading"><mat-spinner diameter="48" /></div>
+}
+@for(result of results(); track result.submissionId) {
+  <mat-card>
+    <h1 i18n>Sesiunea {{ result.sessionName }}</h1>
+    <div class="closed-at" i18n>Încheiată pe {{ result.closedAt | date:'longDate' }}</div>
+    @if(result.paper; as paper) {
+      <h2>{{ paper.title }}</h2>
+      <div class="paper-details">
+        <ng-container i18n>Lucrare de {{ PAPER_TYPES[paper.type] }}</ng-container>
+        @if(paper.teacherName) {
+          · <ng-container i18n>Profesor coordonator: {{ paper.teacherName }}</ng-container>
+        }
+      </div>
+    }
+    <app-submission-grade-table
+      [hasWrittenExam]="result.hasWrittenExam"
+      [writtenExamFinalGrade]="result.writtenExamGrade"
+      [paperGrade]="result.paperGrade"
+    />
+    <div class="tip-card rounded" [class.success]="result.isPromoted" [class.severe]="!result.isPromoted">
+      <mat-icon class="tip-icon">{{ result.isPromoted ? 'check_circle' : 'cancel' }}</mat-icon>
+      <div class="tip-card-content">
+        @if(result.isPromoted) {
+          <ng-container i18n>Ați promovat examenul de finalizare studii.</ng-container>
+        } @else {
+          <ng-container i18n>Nu ați promovat examenul de finalizare studii.</ng-container>
+        }
+      </div>
+    </div>
+  </mat-card>
+} @empty {
+  @if(results()) {
+    <p class="empty" i18n>Nu ați participat încă la o sesiune încheiată.</p>
+  }
+}

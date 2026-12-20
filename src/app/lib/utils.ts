@@ -120,7 +120,7 @@ export function getLandingUrl(area: Pick<SessionArea, 'type'>, requestedUrl?: st
   return requestedUrl && ['/', '?'].some(separator => requestedUrl.startsWith(path + separator)) ? requestedUrl : path;
 }
 
-export function getEnrollmentDescription({ studyProgram, groupName, promotionYear }: Enrollment) {
+export function getEnrollmentDescription({ studyProgram, groupName, promotionYear, graduatedAt }: Enrollment) {
   let str = '';
   if(studyProgram) {
     const domain = studyProgram.domain;
@@ -128,7 +128,8 @@ export function getEnrollmentDescription({ studyProgram, groupName, promotionYea
     str += `${studyProgram.name} (${studyProgram.studyForm.toLocaleUpperCase()})`;
   }
   str += $localize` · Gr. ${groupName}`;
-  return `${str} · ${promotionYear}`;
+  str += ` · ${promotionYear}`;
+  return graduatedAt ? $localize`${str} · Absolvent` : str;
 }
 
 export function getAreaDescription({ type, enrollment }: UserArea) {
