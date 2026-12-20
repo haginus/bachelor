@@ -1,4 +1,4 @@
-import { CivilStatus, CommitteeMemberRole, EquivalationStatus, ExamPart, UserType } from "./types";
+import { CivilStatus, CommitteeMemberRole, EquivalationStatus, ExamPart, ExamStatus, SubmissionStatus, UserType } from "./types";
 
 export const DEFAULT_TITLE = $localize`Finalizare studii`;
 
@@ -53,6 +53,21 @@ export const EQUIVALATION_STATUSES = {
   rejected: $localize`Respinsă`,
   cancelled: $localize`Anulată`,
 } as const satisfies Record<EquivalationStatus, string>;
+
+// Only used by staff, whose pages are not translated
+
+export const SUBMISSION_STATUSES = {
+  not_submitted: 'Neînscris',
+  pending: 'De verificat',
+  valid: 'Validat',
+  invalid: 'Respins',
+} as const satisfies Record<SubmissionStatus, string>;
+
+export const EXAM_STATUSES = {
+  pending: 'Note incomplete',
+  promoted: 'Promovat',
+  failed: 'Nepromovat',
+} as const satisfies Record<ExamStatus, string>;
 
 export const CIVIL_STATUS = {
   not_married: $localize`Necăsătorit(ă)`,

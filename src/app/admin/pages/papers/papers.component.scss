@@ -1,51 +1,39 @@
-table {
-  width: 100%;
+:host {
+  display: block;
+  height: 100%;
 }
 
-.detail-row {
-  height: 0px;
+.no-data {
+  padding: 16px;
 }
 
-.paper-detail {
-  overflow: hidden;
+.title {
+  white-space: normal;
+  min-width: 200px;
+}
 
-  .paper-header {
+.name {
+  white-space: normal;
+  min-width: 100px;
+}
+
+.secondary {
+  color: var(--mat-sys-on-surface-variant);
+  font-size: 12px;
+}
+
+.details {
+  padding: 8px 0 16px;
+  white-space: normal;
+
+  p {
+    margin: 0 0 12px;
+    white-space: pre-wrap;
+  }
+
+  .topics {
     display: flex;
-    margin-top: 12px;
-
-    .paper-description {
-      flex: 1;
-      color: var(--mat-sys-on-surface-variant);
-    }
+    flex-wrap: wrap;
+    gap: 4px;
   }
-
-  .paper-actions {
-    margin-top: 16px;
-
-    .validation-result {
-      display: flex;
-      align-items: center;
-
-      mat-icon {
-        margin-right: 8px;
-      }
-    }
-  }
-
-  .document-list {
-    padding-top: 8px;
-  }
-}
-
-.paper-row td {
-  border-bottom-width: 0;
-}
-
-tr.paper-row:not(.expanded-row):hover {
-  background: var(--mat-sys-secondary-container);
-  color: var(--mat-sys-on-secondary-container);
-}
-
-tr.paper-row:not(.expanded-row):active {
-  background: var(--mat-sys-surface-variant);
 }

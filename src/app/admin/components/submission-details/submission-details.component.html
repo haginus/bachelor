@@ -1,0 +1,284 @@
+<mat-menu #actionsMenu="matMenu">
+  <ng-template matMenuContent>
+    @if (submission(); as submission) {
+      @if (!isReadOnly()) {
+        @if (submission.isSubmitted) {
+          <button mat-menu-item [disabled]="submission.isValid !== null" (click)="submit(false)">
+            <mat-icon>close</mat-icon>
+            <span>Anulați înscrierea</span>
+          </button>
+        } @else {
+          <button mat-menu-item [disabled]="!submission.paper || submission.isValid !== null" (click)="submit(true)">
+            <mat-icon>send</mat-icon>
+            <span>Înscrieți studentul</span>
+          </button>
+        }
+        <button mat-menu-item [disabled]="!submission.paper || submission.isValid !== null" (click)="generateDocuments()">
+          <mat-icon>note_add</mat-icon>
+          <span>Generați documentele de înscriere</span>
+        </button>
+        <button mat-menu-item [disabled]="!submission.paper || submission.isValid !== null" (click)="requestReupload()">
+          <mat-icon>file_present</mat-icon>
+          <span>Solicitați reîncărcarea documentelor</span>
+        </button>
+      }
+      @if (isAdmin()) {
+        <button mat-menu-item appLogLink [filters]="{ submissionId: { matching: [submission.id] } }">
+          <mat-icon>history</mat-icon>
+          <span>Vedeți istoricul</span>
+        </button>
+      }
+    }
+  </ng-template>
+</mat-menu>
+
+@if (submission(); as submission) {
+  @if (submission.exam.hasWrittenExam) {
+    <mat-card appearance="outlined" class="section-card">
+      <h3>I. Proba scrisă - Cunoștințe fundamentale și de specialitate</h3>
+      <div class="list">
+        @if (submission.equivalatedPart === 'written_exam') {
+          <div class="list-item">
+            <mat-icon>star</mat-icon>
+            <div class="content">
+              <div>Notă echivalată{{ submission.equivalatedFrom ? ' din sesiunea ' + submission.equivalatedFrom : '' }}</div>
+              <div>{{ submission.equivalatedGrade | fixed }}</div>
+            </div>
+          </div>
+        } @else {
+          <div class="list-item">
+            <mat-icon>edit_calendar</mat-icon>
+            <div class="content">
+              <div>Dată probă scrisă</div>
+              <div>{{ submission.writtenExamDate ? (submission.writtenExamDate | date: 'longDate') : '–' }}</div>
+            </div>
+          </div>
+          <div class="list-item">
+            <mat-icon>grade</mat-icon>
+            <div class="content">
+              <div>Notă inițială</div>
+              <div>{{ submission.writtenExamGrade ? (submission.writtenExamGrade.initialGrade || 'Absent') : '–' }}</div>
+            </div>
+          </div>
+          @if (submission.writtenExamGrade?.isDisputed) {
+            <div class="list-item">
+              <mat-icon>gavel</mat-icon>
+              <div class="content">
+                <div>Notă după contestație</div>
+                <div>{{ submission.writtenExamGrade.disputeGrade ?? 'În așteptare' }}</div>
+              </div>
+            </div>
+          }
+          @if (writtenExamGrade() !== undefined) {
+            <div class="list-item">
+              <mat-icon>star</mat-icon>
+              <div class="content">
+                <div>Notă finală</div>
+                <div>{{ writtenExamGrade() === null ? 'Absent' : (writtenExamGrade() | fixed) }}</div>
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </mat-card>
+  }
+
+  <mat-card appearance="outlined" class="section-card">
+    <h3>{{ submission.exam.hasWrittenExam ? 'II.' : 'I.' }} Prezentarea și susținerea lucrării</h3>
+    @if (submission.paper; as paper) {
+      <div class="paper-title">{{ paper.title }}</div>
+      <div class="secondary">Lucrare de {{ PAPER_TYPES[paper.type] }}</div>
+      @if (paper.topics?.length > 0) {
+        <div class="paper-topics">
+          @for (topic of paper.topics; track topic.id) {
+            <span class="badge">{{ topic.name }}</span>
+          }
+        </div>
+      }
+      <div class="paper-snippets">
+        @if (paper.teacher) {
+          <app-user-snippet [user]="paper.teacher">Profesor coordonator</app-user-snippet>
+        } @else {
+          <div class="secondary">Lucrarea nu are profesor coordonator.</div>
+        }
+        @if (paper.committee) {
+          <app-committee-snippet [committee]="paper.committee">
+            Programare susținere:
+            @if (paper.scheduledGrading) {
+              {{ paper.scheduledGrading | datetime }} ({{ paper.committee.paperPresentationTime }} min.)
+              @if (schedulingLocation()) {
+                - {{ schedulingLocation() }}
+              }
+            } @else {
+              neprogramată
+            }
+          </app-committee-snippet>
+        } @else if (submission.equivalatedPart !== 'paper') {
+          <div class="secondary">Lucrarea nu este atribuită unei comisii.</div>
+        }
+      </div>
+      <div class="list">
+        @if (submission.equivalatedPart === 'paper') {
+          <div class="list-item">
+            <mat-icon>star</mat-icon>
+            <div class="content">
+              <div>Notă echivalată{{ submission.equivalatedFrom ? ' din sesiunea ' + submission.equivalatedFrom : '' }}</div>
+              <div>{{ submission.equivalatedGrade | fixed }}</div>
+            </div>
+          </div>
+        } @else if (paperGrade() === null) {
+          <div class="list-item">
+            <mat-icon>star</mat-icon>
+            <div class="content">
+              <div>Notă obținută</div>
+              <div>Absent</div>
+            </div>
+          </div>
+        }
+      </div>
+      @if (paper.grades.length > 0) {
+        <h4>Notele comisiei</h4>
+        <app-paper-grade-table [paper]="paper" />
+      }
+    } @else {
+      <div class="secondary">Studentul nu are o lucrare.</div>
+    }
+  </mat-card>
+
+  <mat-card appearance="outlined" class="section-card">
+    <h3>Rezultat</h3>
+    @if (writtenExamGrade() !== undefined || paperGrade() !== undefined) {
+      <app-submission-grade-table
+        [hasWrittenExam]="submission.exam.hasWrittenExam"
+        [writtenExamFinalGrade]="writtenExamGrade()"
+        [paperGrade]="paperGrade()"
+        [equivalatedPart]="submission.equivalatedPart"
+      />
+    }
+    <div
+      class="tip-card rounded"
+      [class.success]="submission.exam.status === 'promoted'"
+      [class.severe]="submission.exam.status === 'failed'"
+    >
+      <mat-icon class="tip-icon">
+        @switch (submission.exam.status) {
+          @case ('promoted') { check_circle }
+          @case ('failed') { cancel }
+          @default { pending }
+        }
+      </mat-icon>
+      <div class="tip-card-content">{{ getExamStatusLabel(submission.exam.status) }}</div>
+    </div>
+  </mat-card>
+
+  <mat-card appearance="outlined" class="section-card">
+    <header>
+      <h3>Dosar înscriere</h3>
+      @if (!isReadOnly() || isAdmin()) {
+        <button mat-icon-button aria-label="Acțiuni dosar" [matMenuTriggerFor]="actionsMenu">
+          <mat-icon>more_vert</mat-icon>
+        </button>
+      }
+    </header>
+    <div class="tip-card rounded" [class.success]="submission.status === 'valid'" [class.severe]="submission.status === 'invalid'">
+      <mat-icon class="tip-icon">
+        @switch (submission.status) {
+          @case ('valid') { check_circle }
+          @case ('invalid') { cancel }
+          @case ('pending') { pending_actions }
+          @default { info }
+        }
+      </mat-icon>
+      <div class="tip-card-content">
+        @switch (submission.status) {
+          @case ('valid') {
+            Dosarul este validat.
+            @if (submission.enrollment.generalAverage) {
+              Media generală: <b>{{ submission.enrollment.generalAverage | fixed }}</b>
+            }
+          }
+          @case ('invalid') { Dosarul a fost respins. }
+          @case ('pending') {
+            Dosarul trebuie verificat.
+            @if (!areStudentDocumentsUploaded()) {
+              Studentul nu a încărcat toate documentele.
+            }
+          }
+          @default { Studentul nu este înscris în această sesiune. }
+        }
+      </div>
+      @if (!isReadOnly()) {
+        @if (submission.status === 'pending') {
+          <button matButton [disabled]="isSaving()" (click)="reject()">Respingeți dosarul</button>
+          <button matButton="filled" [disabled]="isSaving()" (click)="validate()">Validați dosarul</button>
+        } @else if (submission.isValid !== null) {
+          <button matButton [disabled]="isSaving()" (click)="undoValidation()">Reluați verificarea</button>
+        }
+      }
+    </div>
+    @if (submission.paper) {
+      <div class="document-section">
+        <h4>Documente administrative</h4>
+        <app-paper-document-list
+          [submissionId]="submission.id"
+          [signUserId]="submission.enrollment.userId"
+          [requiredDocuments]="requiredSecretaryDocuments()"
+          [documents]="submission.documents"
+          [documentReuploadRequests]="submission.documentReuploadRequests"
+          [canEdit]="submission.isValid === null && !isReadOnly()"
+          [documentNameSuffix]="submission.enrollment.user.fullName + ', ' + submission.paper.title"
+          perspective="admin"
+          (areDocumentsUploaded)="areSecretaryDocumentsUploaded.set($event.byUploader.student)"
+          (reuploadRequest)="handleReuploadRequest($event)"
+        />
+      </div>
+      @if (requiredPaperDocuments().length > 0) {
+        <div class="document-section">
+          <h4>Documente lucrare</h4>
+          <app-paper-document-list
+            [submissionId]="submission.id"
+            [signUserId]="submission.enrollment.userId"
+            [requiredDocuments]="requiredPaperDocuments()"
+            [documents]="submission.documents"
+            [documentReuploadRequests]="submission.documentReuploadRequests"
+            [canEdit]="submission.isValid === null && !isReadOnly()"
+            [documentNameSuffix]="submission.enrollment.user.fullName + ', ' + submission.paper.title"
+            perspective="admin"
+            (areDocumentsUploaded)="arePaperDocumentsUploaded.set($event.byUploader.student)"
+            (reuploadRequest)="handleReuploadRequest($event)"
+          />
+        </div>
+      }
+    }
+  </mat-card>
+
+  @if (submission.otherResults.length > 0) {
+    <mat-card appearance="outlined" class="section-card">
+      <h3>Alte sesiuni</h3>
+      @for (result of submission.otherResults; track result.submissionId) {
+        <div class="other-result">
+          <mat-icon>{{ result.isPromoted ? 'check_circle' : 'cancel' }}</mat-icon>
+          <div>
+            <b>{{ result.sessionName }}</b>: {{ result.isPromoted ? 'promovat' : 'nepromovat' }}
+            <div class="secondary">
+              @if (result.hasWrittenExam) {
+                Proba scrisă: {{ result.writtenExamGrade === null ? 'absent' : (result.writtenExamGrade | fixed) }} ·
+              }
+              Lucrare: {{ result.paperGrade === null ? 'absent' : (result.paperGrade | fixed) }}
+              @if (result.average !== null) {
+                · Medie: {{ result.average | fixed }}
+              }
+            </div>
+          </div>
+        </div>
+      }
+    </mat-card>
+  }
+} @else if (resource.isLoading()) {
+  <div class="loading"><mat-spinner diameter="32" /></div>
+} @else {
+  <div class="loading">
+    <span>Dosarul nu a putut fi încărcat.</span>
+    <button matButton (click)="resource.reload()">Reîncercați</button>
+  </div>
+}

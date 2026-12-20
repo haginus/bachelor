@@ -16,9 +16,10 @@ import { UsersService } from '../../../services/users.service';
 import { CommonDialogComponent, CommonDialogData } from '../../../shared/components/common-dialog/common-dialog.component';
 import { LogLinkDirective } from '../../../shared/directives/log-link.directive';
 import { UserRolesPipe } from '../../../shared/pipes/user-roles.pipe';
-import { AppTable, FilterValues, Option, TableFilter, TableQueryLoader } from '../../../shared/table/table.component';
+import { AppTable, FilterValues, TableFilter, TableQueryLoader } from '../../../shared/table/table.component';
 import { TableModule } from '../../../shared/table/table.module';
 import { StandardImportDialogComponent } from '../../abstract/import-dialog.component';
+import { getStudyProgramOptions } from '../../lib/study-program-options';
 import { UserOverviewComponent } from '../../components/user-overview/user-overview.component';
 import { StudentImportDialogComponent } from '../../dialogs/student-import-dialog/student-import-dialog.component';
 import { UserDialogComponent, UserDialogData } from '../../dialogs/user-dialog/user-dialog.component';
@@ -76,7 +77,7 @@ export class UsersComponent {
       property: 'studyProgramId', name: 'Program de studiu', icon: 'school', valueType: 'number',
       dependsOn: ['domainId'],
       visible: ({ role, domainId }) => role === 'student' && !!domainId,
-      options: ({ domainId }) => this.getStudyProgramOptions(domainId),
+      options: ({ domainId }) => getStudyProgramOptions(this.domains$, domainId),
     },
     { property: 'groupName', name: 'Grupă', icon: 'groups', type: 'text', visible: ({ role }) => role === 'student' },
     { property: 'promotionYear', name: 'Promoție', icon: 'event', type: 'number', visible: ({ role }) => role === 'student' },
@@ -89,12 +90,6 @@ export class UsersComponent {
 
   protected readonly queryLoader: TableQueryLoader<Teacher> = query =>
     this.usersService.findAll({ ...query, includeGraduates: true, detailed: query['role'] === 'teacher' });
-
-  private getStudyProgramOptions(domainId: number) {
-    return this.domains$.pipe(map((domains): Option<number>[] => (
-      domains.find(domain => domain.id === domainId)?.studyPrograms || []
-    ).map(({ id, name, studyForm }) => ({ label: `${name} (${studyForm.toLocaleUpperCase()})`, value: id }))));
-  }
 
   protected getEnrollmentDescription = (enrollment: Enrollment) => getEnrollmentDescription(enrollment);
 

@@ -1034,22 +1034,6 @@
           <context context-type="linenumber">34</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="2193996737940187881" datatype="html">
-        <source>Se generează arhiva...</source>
-        <target state="translated">Generating archive...</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/services/papers.service.ts</context>
-          <context context-type="linenumber">54</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1312157700460537270" datatype="html">
-        <source>Se descarcă arhiva...</source>
-        <target state="translated">Downloading archive...</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/services/papers.service.ts</context>
-          <context context-type="linenumber">54</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="1189921384008206301" datatype="html">
         <source>Comutați tema</source>
         <target state="translated">Toggle theme</target>

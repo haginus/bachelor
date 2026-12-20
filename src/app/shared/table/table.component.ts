@@ -225,7 +225,7 @@ export class AppTable<T> extends CdkTable<T> {
     if(value === undefined) return null;
     switch(valueType) {
       case 'number': return Number.isFinite(Number(value)) ? Number(value) : null;
-      case 'boolean': return value === 'true' ? true : null;
+      case 'boolean': return value === 'true' ? true : value === 'false' ? false : null;
       default: return value;
     }
   }

@@ -16,6 +16,7 @@ import { FixedPipe } from '../../../shared/pipes/fixed.pipe';
 import { AppTable, TableFilter, TableQueryLoader } from '../../../shared/table/table.component';
 import { TableModule } from '../../../shared/table/table.module';
 import { AddEquivalationDialogComponent } from '../../dialogs/add-equivalation-dialog/add-equivalation-dialog.component';
+import { SubmissionDialogComponent, SubmissionDialogData } from '../../dialogs/submission-dialog/submission-dialog.component';
 import { RejectEquivalationDialogComponent } from '../../dialogs/reject-equivalation-dialog/reject-equivalation-dialog.component';
 
 /** Administrators and secretaries review the requests to use grades from previous sessions. */
@@ -67,6 +68,13 @@ export class EquivalationsComponent {
   protected readonly queryLoader: TableQueryLoader<EquivalationRequest> = query => this.equivalationRequestsService.findAll(query);
 
   protected readonly getEnrollmentDescription = getEnrollmentDescription;
+
+  protected openSubmission({ submission }: EquivalationRequest) {
+    this.dialog.open<SubmissionDialogComponent, SubmissionDialogData>(SubmissionDialogComponent, {
+      ...SubmissionDialogComponent.config,
+      data: { submissionId: submission.id, studentName: submission.enrollment.user.fullName },
+    });
+  }
 
   protected async approve(request: EquivalationRequest) {
     const { fullName } = request.submission.enrollment.user;

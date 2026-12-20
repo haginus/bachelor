@@ -14,7 +14,6 @@ import { SessionSettingsComponent } from './pages/session-settings/session-setti
 import { CommitteesComponent } from './pages/committees/committees.component';
 import { CommitteeDialogComponent } from './dialogs/committee-dialog/committee-dialog.component';
 import { PaperAssignComponent } from './pages/paper-assign/paper-assign.component';
-import { AdminPapersComponent } from './pages/papers/papers.component';
 import { NewSessionDialogComponent } from './dialogs/new-session-dialog/new-session-dialog.component';
 import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
@@ -24,7 +23,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatButtonToggleModule } from '@angular/material/button-toggle';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { TopicBulkDeleteDialogComponent } from './dialogs/topic-bulk-delete-dialog/topic-bulk-delete-dialog.component';
-import { PaperValidationDialogComponent } from './dialogs/paper-validation-dialog/paper-validation-dialog.component';
+import { SubmissionValidationDialogComponent } from './dialogs/submission-validation-dialog/submission-validation-dialog.component';
 import { ReportsComponent } from './pages/reports/reports.component';
 import { SignUpRequestsComponent } from './pages/sign-up-requests/sign-up-requests.component';
 import { SignUpRequestDialogComponent } from './dialogs/sign-up-request-dialog/sign-up-request-dialog.component';
@@ -67,10 +66,9 @@ const materialDeps = [
     CommitteeDialogComponent,
     PaperAutoAssignDialogComponent,
     PaperAssignComponent,
-    AdminPapersComponent,
     NewSessionDialogComponent,
     TopicBulkDeleteDialogComponent,
-    PaperValidationDialogComponent,
+    SubmissionValidationDialogComponent,
     ReportsComponent,
     SignUpRequestsComponent,
     SignUpRequestDialogComponent,

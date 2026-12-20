@@ -1,6 +1,6 @@
 import { toSignal } from "@angular/core/rxjs-interop";
 import { DOMAIN_TYPES, USER_TYPES } from "./constants";
-import { Enrollment, SessionArea, SessionUser, UserArea } from "./types";
+import { Enrollment, SessionArea, SessionUser, Submission, SubmissionStatus, UserArea } from "./types";
 import { interval, map } from "rxjs";
 
 // export interface UrlParam {
@@ -61,7 +61,8 @@ export function clamp(value: number, min: number, max: number) {
 
 export function toFixedTruncate(number: number, digits: number) {
   let re = new RegExp("(\\d+\\.\\d{" + digits + "})(\\d)");
-  let m = number.toString().match(re);
+  // Remove floating point errors first, or 8.06 could become 8.05
+  let m = Number(number.toFixed(6)).toString().match(re);
   return m ? parseFloat(m[1]) : number.valueOf();
 };
 
@@ -206,4 +207,10 @@ export function getProperty(object: any, propertyPath: string): any {
     }
   }
   return currentObject;
+}
+
+export function getSubmissionStatus({ isSubmitted, isValid }: Submission): SubmissionStatus {
+  if(isValid === false) return 'invalid';
+  if(!isSubmitted) return 'not_submitted';
+  return isValid ? 'valid' : 'pending';
 }

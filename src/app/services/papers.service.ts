@@ -43,22 +43,6 @@ export class PapersService {
     this.filesService.saveFile(file);
   }
 
-  getPaperDocumentsArchive(params?: PaperDocumentsArchiveDto) {
-    params = removeEmptyProperties(params || {});
-    if (params.paperFilters) {
-      Object.keys(removeEmptyProperties(params.paperFilters)).forEach(key => {
-        params[`paperFilters[${key}]`] = params.paperFilters[key as keyof PaperQueryDto];
-      });
-      delete params.paperFilters;
-    }
-    return this.filesService.getFileWithProgress(`${this.apiUrl}/export/zip`, { params: params as any, indeterminateTitle: $localize`Se generează arhiva...`, determinateTitle: $localize`Se descarcă arhiva...` });
-  }
-
-  async savePaperDocumentsArchive(params?: PaperDocumentsArchiveDto) {
-    const file = await firstValueFrom(this.getPaperDocumentsArchive(params));
-    this.filesService.saveFile(file);
-  }
-
   create(paper: CreatePaperDto) {
     return this.http.post<Paper>(this.apiUrl, paper);
   }
@@ -73,15 +57,6 @@ export class PapersService {
     return this.http.post<Paper>(`${this.apiUrl}/${paperId}/generate-documents`, {});
   }
 
-  validate(paperId: number, validationDto: ValidatePaperDto) {
-    return this.http.post<Paper>(`${this.apiUrl}/${paperId}/validate`, validationDto);
-  }
-
-  undoValidation(paperId: number) {
-    const url = `${this.apiUrl}/${paperId}/undo-validation`;
-    return this.http.post<Paper>(url, {});
-  }
-
   delete(paperId: number) {
     return this.http.delete<void>(`${this.apiUrl}/${paperId}`);
   }
@@ -93,6 +68,8 @@ export interface PaperQueryDto {
   sortDirection?: 'asc' | 'desc';
   limit?: number;
   offset?: number;
+  /** Title, or name of the student or the teacher */
+  search?: string;
   submitted?: boolean;
   assigned?: boolean;
   /** ID of committee where the paper has been assigned */
@@ -118,16 +95,4 @@ type UpdatePaperDto = {
 type CreatePaperDto = UpdatePaperDto & {
   enrollmentId: number;
   teacherId: number;
-}
-
-type ValidatePaperDto = {
-  isValid: boolean;
-  generalAverage?: number;
-  ignoreRequiredDocuments?: boolean;
-}
-
-type PaperDocumentsArchiveDto = {
-  paperFilters?: PaperQueryDto;
-  documentNames?: string[];
-  groupStrategy?: 'paper' | 'document_name';
 }

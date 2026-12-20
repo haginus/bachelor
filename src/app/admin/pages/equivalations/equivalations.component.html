@@ -22,7 +22,7 @@
   <ng-container appColumnDef="student">
     <th app-header-cell app-sort-header="student" *appHeaderCellDef>Student</th>
     <td app-cell *appCellDef="let request">
-      <div>{{ request.submission.enrollment.user.fullName }}</div>
+      <button type="button" class="link" (click)="openSubmission(request)">{{ request.submission.enrollment.user.fullName }}</button>
       <div class="secondary">{{ getEnrollmentDescription(request.submission.enrollment) }}</div>
     </td>
   </ng-container>

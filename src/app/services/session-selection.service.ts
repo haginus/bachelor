@@ -4,7 +4,7 @@ import { computed, inject, Injectable, signal } from '@angular/core';
 const STORAGE_KEY = 'examSession';
 
 /** The pages that show data from an examination session, so they can be opened again for another one */
-const SESSION_PAGES = ['papers', 'committees', 'written-exam', 'equivalations', 'reports', 'logs'];
+const SESSION_PAGES = ['papers', 'submissions', 'committees', 'written-exam', 'equivalations', 'reports', 'logs'];
 
 /**
  * Remembers the closed examination session that an administrator or a secretary is looking at.

@@ -6,14 +6,12 @@ import { AdminComponent } from './admin.component';
 import { CommitteesComponent } from './pages/committees/committees.component';
 import { AdminDomainsComponent } from './pages/domains/domains.component';
 import { PaperAssignComponent } from './pages/paper-assign/paper-assign.component';
-import { AdminPapersComponent } from './pages/papers/papers.component';
 import { ReportsComponent } from './pages/reports/reports.component';
 import { SessionSettingsComponent } from './pages/session-settings/session-settings.component';
 import { SignUpRequestsComponent } from './pages/sign-up-requests/sign-up-requests.component';
 import { AdminTopicsComponent } from './pages/topics/topics.component';
 import { activeSessionGuard } from '../guards/active-session.guard';
 import { sudoModeGuard } from '../guards/sudo-mode.guard';
-import { papersResolver } from './resolvers/papers.resolver';
 import { WrittenExamGradesComponent } from './pages/written-exam-grades/written-exam-grades.component';
 import { submissionsResolver } from './resolvers/submissions.resolver';
 import { submissionStatsResolver } from './resolvers/submissions-stats.resolver';
@@ -69,12 +67,13 @@ const routes: Routes = [
   },
   {
     path: 'papers',
-    component: AdminPapersComponent,
+    loadComponent: () => import('./pages/papers/papers.component').then(m => m.AdminPapersComponent),
     title: 'Lucrări',
-    resolve: {
-      resolverData: papersResolver,
-    },
-    runGuardsAndResolvers: 'always',
+  },
+  {
+    path: 'submissions',
+    loadComponent: () => import('./pages/submissions/submissions.component').then(m => m.SubmissionsComponent),
+    title: 'Dosare',
   },
   {
     path: 'committees',

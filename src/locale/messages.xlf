@@ -409,7 +409,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">67</context>
+          <context context-type="linenumber">82</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
@@ -662,42 +662,42 @@
         <source>Necăsătorit(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">58</context>
+          <context context-type="linenumber">73</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2539642145870782684" datatype="html">
         <source>Căsătorit(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">59</context>
+          <context context-type="linenumber">74</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2517270999636542233" datatype="html">
         <source>Divorțat(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">60</context>
+          <context context-type="linenumber">75</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2288864247444305389" datatype="html">
         <source>Văduv(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">61</context>
+          <context context-type="linenumber">76</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1898555401523400393" datatype="html">
         <source>Recăsătorit(ă)</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">62</context>
+          <context context-type="linenumber">77</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8203606244896660750" datatype="html">
         <source>Președinte</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">66</context>
+          <context context-type="linenumber">81</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
@@ -708,7 +708,7 @@
         <source>Membru</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/constants.ts</context>
-          <context context-type="linenumber">68</context>
+          <context context-type="linenumber">83</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/shared/components/committee-snippet/committee-snippet.component.ts</context>
@@ -750,14 +750,14 @@
         <source> · Gr. <x id="PH" equiv-text="groupName"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/utils.ts</context>
-          <context context-type="linenumber">130</context>
+          <context context-type="linenumber">131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8927754781440875892" datatype="html">
         <source><x id="PH" equiv-text="str"/> · Absolvent</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/lib/utils.ts</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">133</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3825802286872185103" datatype="html">
@@ -962,21 +962,7 @@
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/services/submissions.service.ts</context>
-          <context context-type="linenumber">38</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2193996737940187881" datatype="html">
-        <source>Se generează arhiva...</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/services/papers.service.ts</context>
-          <context context-type="linenumber">54</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1312157700460537270" datatype="html">
-        <source>Se descarcă arhiva...</source>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/services/papers.service.ts</context>
-          <context context-type="linenumber">54</context>
+          <context context-type="linenumber">66</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1189921384008206301" datatype="html">
@@ -3220,35 +3206,35 @@ Studentul va putea apoi să își caute alt profesor.</source>
         <source>Încărcați lucrarea de <x id="PH" equiv-text="PAPER_TYPES[this.paper().type]"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">132</context>
+          <context context-type="linenumber">131</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5917740865933254641" datatype="html">
         <source>Documentele sunt actualizate.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">194</context>
+          <context context-type="linenumber">192</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4535177560533837783" datatype="html">
         <source>V-ați înscris în această sesiune.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">225</context>
+          <context context-type="linenumber">223</context>
         </context-group>
       </trans-unit>
       <trans-unit id="575896793520390476" datatype="html">
         <source>V-ați retras din această sesiune.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">228</context>
+          <context context-type="linenumber">226</context>
         </context-group>
       </trans-unit>
       <trans-unit id="273676688000422197" datatype="html">
         <source>Ați contestat nota la examenul scris.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">240</context>
+          <context context-type="linenumber">238</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6664844379566505458" datatype="html">

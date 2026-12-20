@@ -312,6 +312,41 @@ export interface EquivalationRequest {
   createdAt: string;
 }
 
+/** Where the registration of a student stands. Rejected registrations have to be submitted again. */
+export type SubmissionStatus = 'not_submitted' | 'pending' | 'valid' | 'invalid';
+
+/** Whether the student passed the final examination. It is pending until every part is graded. */
+export type ExamStatus = 'pending' | 'promoted' | 'failed';
+
+/** The grades of a student so far. In a closed session, they are the ones saved when it was closed. */
+export interface ExamProgress {
+  hasWrittenExam: boolean;
+  /** Null if the student was absent or if they are not graded yet */
+  writtenExamGrade: number | null;
+  isAbsentFromWrittenExam: boolean;
+  paperGrade: number | null;
+  isAbsentFromPresentation: boolean;
+  average: number | null;
+  status: ExamStatus;
+}
+
+export interface SubmissionOverview extends Submission {
+  /** Missing if the student has no paper at the moment */
+  paper: Paper | null;
+  status: SubmissionStatus;
+  exam: ExamProgress;
+  /** Whether the student still has to upload something */
+  hasMissingDocuments: boolean;
+}
+
+export interface SubmissionDetails extends SubmissionOverview {
+  writtenExamDate: string | null;
+  /** The session in which the equivalated part was passed */
+  equivalatedFrom: string | null;
+  /** Results from other sessions, starting with the latest one */
+  otherResults: SessionResult[];
+}
+
 /** How a student did in a closed session */
 export interface SessionResult {
   submissionId: number;

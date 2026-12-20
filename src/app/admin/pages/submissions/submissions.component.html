@@ -1,0 +1,101 @@
+<app-table #table appSort multiTemplateDataRows fullHeight usePagination useSearch syncUrl
+  [queryLoader]="queryLoader"
+  [filters]="filters"
+  searchPlaceholder="Căutați după student sau titlul lucrării..."
+>
+  <ng-container toolbarRight>
+    <button mat-icon-button aria-label="Descărcați documentele" matTooltip="Descărcați documentele" (click)="openArchiveDialog()">
+      <mat-icon>archive</mat-icon>
+    </button>
+    <button mat-icon-button aria-label="Reîncărcați" (click)="table.refresh()">
+      <mat-icon>refresh</mat-icon>
+    </button>
+  </ng-container>
+
+  <ng-container appColumnDef="status">
+    <th app-header-cell *appHeaderCellDef>Dosar</th>
+    <td app-cell *appCellDef="let row">
+      <div class="status" [class]="row.status">
+        <mat-icon>
+          @switch (row.status) {
+            @case ('valid') { done }
+            @case ('invalid') { close }
+            @case ('pending') { pending_actions }
+            @default { remove }
+          }
+        </mat-icon>
+        <span>{{ SUBMISSION_STATUSES[row.status] }}</span>
+        @if (row.hasMissingDocuments && row.status === 'pending') {
+          <mat-icon class="missing" matTooltip="Studentul nu a încărcat toate documentele">warning_amber</mat-icon>
+        }
+      </div>
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="student">
+    <th app-header-cell app-sort-header="student" *appHeaderCellDef>Student</th>
+    <td app-cell *appCellDef="let row" class="student">
+      <div>{{ row.enrollment.user.lastName }} {{ row.enrollment.user.firstName }}</div>
+      <div class="secondary">{{ getEnrollmentDescription(row.enrollment) }}</div>
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="writtenExamGrade">
+    <th app-header-cell app-sort-header="writtenExamGrade" *appHeaderCellDef>Proba scrisă</th>
+    <td app-cell *appCellDef="let row">
+      @if (!row.exam.hasWrittenExam) {
+        <span class="secondary" matTooltip="Domeniul nu are probă scrisă">–</span>
+      } @else if (row.exam.writtenExamGrade !== null) {
+        {{ row.exam.writtenExamGrade | fixed }}
+        @if (row.equivalatedPart === 'written_exam') {
+          <mat-icon class="equivalated" matTooltip="Notă echivalată">published_with_changes</mat-icon>
+        }
+      } @else {
+        {{ row.exam.isAbsentFromWrittenExam ? 'Absent' : '' }}
+      }
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="paperGrade">
+    <th app-header-cell app-sort-header="paperGrade" *appHeaderCellDef>Lucrare</th>
+    <td app-cell *appCellDef="let row">
+      @if (row.exam.paperGrade !== null) {
+        {{ row.exam.paperGrade | fixed }}
+        @if (row.equivalatedPart === 'paper') {
+          <mat-icon class="equivalated" matTooltip="Notă echivalată">published_with_changes</mat-icon>
+        }
+      } @else {
+        {{ row.exam.isAbsentFromPresentation ? 'Absent' : '' }}
+      }
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="average">
+    <th app-header-cell app-sort-header="average" *appHeaderCellDef>Rezultat</th>
+    <td app-cell *appCellDef="let row">
+      @if (row.exam.average !== null) {
+        <div><b>{{ row.exam.average | fixed }}</b></div>
+      }
+      <div class="exam-status" [class]="row.exam.status">{{ getExamStatusLabel(row.exam.status) }}</div>
+    </td>
+  </ng-container>
+
+  <ng-container appDetailColumnDef>
+    <td app-detail-cell *appCellDef="let row" [element]="row">
+      @if (table.expandedElement() === row) {
+        <app-submission-details [submissionId]="row.id" (changed)="updateRow(row, $event)" />
+      }
+    </td>
+  </ng-container>
+
+  <tr app-header-row *appHeaderRowDef="displayedColumns"></tr>
+  <tr app-row app-expandable-row *appRowDef="let row; columns: displayedColumns" [element]="row"></tr>
+  <tr app-detail-row *appDetailRowDef></tr>
+  <ng-template appNoDataRow>
+    <tr>
+      <td class="no-data" colspan="1000">
+        {{ table.isError() ? 'Dosarele nu au putut fi încărcate.' : 'Nu există dosare.' }}
+      </td>
+    </tr>
+  </ng-template>
+</app-table>

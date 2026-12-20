@@ -1,0 +1,97 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 8px 0 16px;
+  white-space: normal;
+}
+
+h3, h4 {
+  margin: 0;
+}
+
+.section-card {
+  padding: 16px;
+
+  > h3, header {
+    margin-bottom: 12px;
+  }
+
+  .list-item {
+    min-height: 52px;
+    padding: 4px 0;
+  }
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.secondary {
+  color: color-mix(in srgb, var(--mat-sys-on-surface) 68%, transparent);
+}
+
+.paper-title {
+  margin-bottom: 4px;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.paper-topics {
+  margin-top: 8px;
+}
+
+.paper-snippets {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 12px 0 4px;
+}
+
+h4:has(+ app-paper-grade-table) {
+  margin-top: 12px;
+}
+
+app-paper-grade-table {
+  display: block;
+  overflow-x: auto;
+}
+
+.tip-card {
+  flex-wrap: wrap;
+  gap: 4px;
+
+  .tip-card-content {
+    min-width: 140px;
+  }
+}
+
+app-submission-grade-table + .tip-card {
+  margin-top: 12px;
+}
+
+.document-section {
+  margin-top: 24px;
+}
+
+.other-result {
+  display: flex;
+  gap: 12px;
+  padding: 4px 0;
+
+  mat-icon {
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+}

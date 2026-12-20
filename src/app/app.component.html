@@ -218,13 +218,13 @@
             }
           }
           <div class="nav-list">
-            <a class="nav-list-item" routerLink="admin/papers" routerLinkActive="active">
-              <mat-icon>description</mat-icon>
-              <span>Lucrări</span>
+            <a class="nav-list-item" routerLink="admin/submissions" routerLinkActive="active">
+              <mat-icon>folder_shared</mat-icon>
+              <span>Dosare</span>
             </a>
-            <a class="nav-list-item" routerLink="admin/committees" routerLinkActive="active">
-              <mat-icon>group</mat-icon>
-              <span>Comisii</span>
+            <a class="nav-list-item" routerLink="admin/equivalations" routerLinkActive="active">
+              <mat-icon>published_with_changes</mat-icon>
+              <span>Echivalări</span>
             </a>
             @if(sessionSettings.writtenExamDate) {
               <a class="nav-list-item" routerLink="admin/written-exam" routerLinkActive="active">
@@ -232,9 +232,13 @@
                 <span>Proba scrisă</span>
               </a>
             }
-            <a class="nav-list-item" routerLink="admin/equivalations" routerLinkActive="active">
-              <mat-icon>published_with_changes</mat-icon>
-              <span>Echivalări</span>
+            <a class="nav-list-item" routerLink="admin/papers" routerLinkActive="active">
+              <mat-icon>description</mat-icon>
+              <span>Lucrări</span>
+            </a>
+            <a class="nav-list-item" routerLink="admin/committees" routerLinkActive="active">
+              <mat-icon>group</mat-icon>
+              <span>Comisii</span>
             </a>
           </div>
           @if(['secretary', 'admin'].includes(user?.type)) {

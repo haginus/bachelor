@@ -1,14 +1,14 @@
-<h2 mat-dialog-title>Validați lucrarea</h2>
+<h2 mat-dialog-title>Validați dosarul</h2>
 
 <mat-dialog-content class="mat-typography">
-  <form [formGroup]="validatePaperForm">
+  <form [formGroup]="form">
     <mat-form-field appearance="outline">
       <mat-label>Media generală a studentului</mat-label>
       <input matInput type="text" formControlName="generalAverage">
     </mat-form-field>
     @if (!data?.areDocumentsUploaded) {
       <mat-checkbox formControlName="warning" class="checkbox">
-        <span>Confirm ca lucrarea să fie validată cu unele documente lipsă.</span>
+        <span>Confirm ca dosarul să fie validat cu unele documente lipsă.</span>
       </mat-checkbox>
     }
   </form>
@@ -16,5 +16,5 @@
 
 <mat-dialog-actions align="end">
   <button mat-button mat-dialog-close>Anulați</button>
-  <button mat-button (click)="validate()" [disabled]="validatePaperForm.invalid">Validați</button>
+  <button mat-button (click)="validate()" [disabled]="form.invalid">Validați</button>
 </mat-dialog-actions>

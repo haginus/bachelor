@@ -1,35 +1,24 @@
 <mat-menu #paperMenu="matMenu">
   <ng-template matMenuContent let-paper="paper">
-    @if(!isReadOnly()) {
-      <button mat-menu-item (click)="editPaper(paper)" [disabled]="paper.submission.isValid != null || paper.submission.equivalatedPart === 'paper'">
+    <button mat-menu-item (click)="openSubmission(paper)">
+      <mat-icon>folder_shared</mat-icon>
+      <span>Vedeți dosarul</span>
+    </button>
+    <button mat-menu-item (click)="openStudent(paper)">
+      <mat-icon>person</mat-icon>
+      <span>Vedeți studentul</span>
+    </button>
+    @if (!isReadOnly()) {
+      <button mat-menu-item [disabled]="!canEdit(paper)" (click)="editPaper(paper)">
         <mat-icon>edit</mat-icon>
         <span>Editați lucrarea</span>
       </button>
-      <button mat-menu-item (click)="generateDocuments(paper)" [disabled]="paper.submission.isValid != null">
-        <mat-icon>note_add</mat-icon>
-        <span>Generați documentele de înscriere</span>
-      </button>
-      <button mat-menu-item (click)="requestDocumentReupload(paper)" [disabled]="paper.submission.isValid != null">
-        <mat-icon>file_present</mat-icon>
-        <span>Solicitați reîncărcarea documentelor</span>
-      </button>
-      @if(paper.submission.isSubmitted) {
-      <button mat-menu-item [disabled]="paper.submission.isValid != null" (click)="submitPaper(paper, false)">
-        <mat-icon>close</mat-icon>
-        <span>Anulați înscrierea</span>
-      </button>
-      } @else {
-      <button mat-menu-item (click)="submitPaper(paper, true)">
-        <mat-icon>send</mat-icon>
-        <span>Înscrieți lucrarea</span>
-      </button>
-      }
-      <button mat-menu-item [disabled]="paper.submission.isValid != null || paper.submission.equivalatedPart === 'paper'" (click)="removePaper(paper)">
+      <button mat-menu-item [disabled]="!canEdit(paper)" (click)="removePaper(paper)">
         <mat-icon>delete</mat-icon>
         <span>Rupeți asocierea</span>
       </button>
     }
-    @if((user$ | async)?.type === 'admin') {
+    @if (currentUser()?.type === 'admin') {
       <button mat-menu-item appLogLink [filters]="{ paperId: { matching: [paper.id] } }">
         <mat-icon>history</mat-icon>
         <span>Vedeți istoricul</span>
@@ -38,257 +27,82 @@
   </ng-template>
 </mat-menu>
 
-<div class="table-container">
-  <mat-toolbar color="white">
-    @if(!isReadOnly()) {
-      <button matButton="filled" (click)="addPaper()">
-        Adăugați o lucrare
-      </button>
+<app-table #table appSort multiTemplateDataRows fullHeight usePagination useSearch syncUrl
+  [queryLoader]="queryLoader"
+  [filters]="filters"
+  searchPlaceholder="Căutați după titlu, student sau profesor..."
+>
+  <ng-container toolbarLeft>
+    @if (!isReadOnly()) {
+      <button matButton="filled" (click)="addPaper()">Adăugați o lucrare</button>
     }
-    <span class="toolbar-spacer"></span>
-    <button mat-icon-button (click)="refreshResults()">
+  </ng-container>
+  <ng-container toolbarRight>
+    <button mat-icon-button aria-label="Reîncărcați" (click)="table.refresh()">
       <mat-icon>refresh</mat-icon>
     </button>
-    <button mat-icon-button (click)="openPaperDocumentsArchiveDialog()">
-      <mat-icon>archive</mat-icon>
-    </button>
-    <button mat-icon-button (click)="toggleFilters()" [class.active]="showFilters">
-      <mat-icon>filter_list</mat-icon>
-    </button>
-  </mat-toolbar>
-  @if(showFilters) {
-  <div class="table-filters">
-    <div class="filter-header">
-      <span class="text">Filtrați după</span>
-      <button mat-button (click)="resetFilterForm()">Resetați</button>
-    </div>
-    <div fxLayout="row grid" fxLayoutGap="10px grid">
-      <ng-container [formGroup]="paperFilterForm">
-        <div fxFlex="50" fxFlex.lt-md="100">
-          <mat-button-toggle-group formControlName="submitted">
-            <mat-button-toggle [value]="true">Înscrise</mat-button-toggle>
-            <mat-button-toggle [value]="false">Neînscrise</mat-button-toggle>
-          </mat-button-toggle-group>
-        </div>
-        <div fxFlex="50" fxFlex.lt-md="100">
-          <mat-button-toggle-group formControlName="assigned">
-            <mat-button-toggle [value]="true">Atribuite</mat-button-toggle>
-            <mat-button-toggle [value]="false">Neatribuite</mat-button-toggle>
-            <mat-button-toggle [value]="null">Toate</mat-button-toggle>
-          </mat-button-toggle-group>
-        </div>
-        <div fxFlex="100" fxFlex.lt-md="100">
-          <mat-button-toggle-group formControlName="validity">
-            <mat-button-toggle value="valid">Valide</mat-button-toggle>
-            <mat-button-toggle value="invalid">Invalide</mat-button-toggle>
-            <mat-button-toggle value="not_validated">Nevalidate</mat-button-toggle>
-            <mat-button-toggle [value]="null">Toate</mat-button-toggle>
-          </mat-button-toggle-group>
-        </div>
-      </ng-container>
-      <ng-container [formGroup]="paperFilterDebouncedForm">
-        <mat-form-field appearance="outline" fxFlex="50" fxFlex.lt-md="100">
-          <mat-label>Titlu lucrare</mat-label>
-          <input matInput formControlName="title" />
-        </mat-form-field>
-      </ng-container>
-      <ng-container [formGroup]="paperFilterForm">
-        <mat-form-field appearance="outline" fxFlex="50" fxFlex.lt-md="100">
-          <mat-label>Tip lucrare</mat-label>
-          <mat-select formControlName="type">
-            <mat-option [value]="null">--</mat-option>
-            @for (type of PAPER_TYPES | keyvalue; track type) {
-            <mat-option [value]="type.key">
-              {{ type.value | titlecase }}
-            </mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline" fxFlex="50" fxFlex.lt-md="100">
-          <mat-label>Domeniu</mat-label>
-          <mat-select formControlName="domainId">
-            <mat-option [value]="null">--</mat-option>
-            @for (domain of domains | async; track domain.id) {
-            <mat-option [value]="domain.id">
-              {{ domain.name }}, {{ DOMAIN_TYPES[domain.type] | titlecase }}
-            </mat-option>
-            }
-          </mat-select>
-        </mat-form-field>
-        <mat-form-field appearance="outline" fxFlex="50" fxFlex.lt-md="100">
-          <mat-label>Program de studiu</mat-label>
-          <mat-select formControlName="studyProgramId">
-            <mat-option [value]="null">--</mat-option>
-            @for (domain of domains | async; track domain.id) {
-              @if(domain.id === paperFilterForm.get('domainId').value) {
-                @for (studyProgram of domain.studyPrograms; track studyProgram.id) {
-                  <mat-option [value]="studyProgram.id">
-                    {{ studyProgram.name }} ({{ STUDY_FORMS[studyProgram.studyForm] }})
-                  </mat-option>
-                }
-              }
-            }
-          </mat-select>
-        </mat-form-field>
-      </ng-container>
-      <ng-container [formGroup]="paperFilterDebouncedForm">
-        <mat-form-field appearance="outline" fxFlex="50" fxFlex.lt-md="100">
-          <mat-label>Nume student</mat-label>
-          <input matInput formControlName="studentName" />
-        </mat-form-field>
-      </ng-container>
-    </div>
-  </div>
-  }
-  <div class="discrete-scroll">
-    <table #table mat-table multiTemplateDataRows [dataSource]="resolverData.rows" matSort matSortDisableClear
-      [matSortActive]="resolverData.params.sortBy || 'id'"
-      [matSortDirection]="resolverData.params.sortDirection || 'asc'">
-      <ng-container matColumnDef="status">
-        <th mat-header-cell *matHeaderCellDef></th>
-        <td mat-cell *matCellDef="let row">
-          @if(!row.isLoading) {
-          @if(row.submission.isValid === null) {
-          <mat-icon class="status-icon warn" matTooltip="Necesită validare/invalidare">pending_actions</mat-icon>
-          } @else if(row.submission.isValid === true) {
-          <mat-icon class="status-icon done" matTooltip="Lucrare validată">done</mat-icon>
-          } @else if(row.submission.isValid === false) {
-          <mat-icon class="status-icon severe" matTooltip="Lucrare invalidată">close</mat-icon>
+  </ng-container>
+
+  <ng-container appColumnDef="id">
+    <th app-header-cell app-sort-header="id" *appHeaderCellDef>ID</th>
+    <td app-cell *appCellDef="let paper">{{ paper.id }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="title">
+    <th app-header-cell app-sort-header="title" *appHeaderCellDef>Titlu</th>
+    <td app-cell *appCellDef="let paper" class="title">
+      <div>{{ paper.title }}</div>
+      <div class="secondary">{{ PAPER_TYPES[paper.type] | titlecase }}</div>
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="student">
+    <th app-header-cell app-sort-header="student" *appHeaderCellDef>Student</th>
+    <td app-cell *appCellDef="let paper" class="name">{{ paper.enrollment.user.lastName }} {{ paper.enrollment.user.firstName }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="teacher">
+    <th app-header-cell app-sort-header="teacher" *appHeaderCellDef>Profesor</th>
+    <td app-cell *appCellDef="let paper" class="name">{{ paper.teacher?.lastName }} {{ paper.teacher?.firstName }}</td>
+  </ng-container>
+
+  <ng-container appColumnDef="submission">
+    <th app-header-cell *appHeaderCellDef>Dosar</th>
+    <td app-cell *appCellDef="let paper" (click)="$event.stopPropagation()">
+      <button matButton (click)="openSubmission(paper)">{{ SUBMISSION_STATUSES[getSubmissionStatus(paper.submission)] }}</button>
+    </td>
+  </ng-container>
+
+  <ng-container appColumnDef="actions" stickyEnd>
+    <th app-header-cell *appHeaderCellDef>Acțiuni</th>
+    <td app-cell *appCellDef="let paper" (click)="$event.stopPropagation()">
+      <button mat-icon-button aria-label="Acțiuni" [matMenuTriggerFor]="paperMenu" [matMenuTriggerData]="{ paper }">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+    </td>
+  </ng-container>
+
+  <ng-container appDetailColumnDef>
+    <td app-detail-cell *appCellDef="let paper" [element]="paper">
+      <div class="details">
+        <p>{{ paper.description }}</p>
+        <div class="topics">
+          @for (topic of paper.topics; track topic.id) {
+            <span class="badge">{{ topic.name }}</span>
           }
-          } @else {
-          <mat-spinner diameter="24"></mat-spinner>
-          }
-        </td>
-      </ng-container>
+        </div>
+      </div>
+    </td>
+  </ng-container>
 
-      <ng-container matColumnDef="id">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header> ID </th>
-        <td mat-cell *matCellDef="let row"> {{ row.id }} </td>
-      </ng-container>
-
-      <ng-container matColumnDef="title">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header> Titlu </th>
-        <td mat-cell *matCellDef="let row" class="wrap"> {{row.title}} </td>
-      </ng-container>
-
-      <ng-container matColumnDef="type">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header> Tip </th>
-        <td mat-cell *matCellDef="let row">
-          {{ PAPER_TYPES[row.type] | titlecase}}
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="student">
-        <th mat-header-cell *matHeaderCellDef> Student </th>
-        <td mat-cell *matCellDef="let row" class="clickable" (click)="openStudentDialog(row.enrollment.userId, $event)">
-          {{ row.enrollment.user.lastName }} {{ row.enrollment.user.firstName }} </td>
-      </ng-container>
-
-      <ng-container matColumnDef="teacher">
-        <th mat-header-cell *matHeaderCellDef> Profesor </th>
-        <td mat-cell *matCellDef="let row"> {{row.teacher?.lastName}} {{row.teacher?.firstName}} </td>
-      </ng-container>
-
-      <ng-container matColumnDef="committee">
-        <th mat-header-cell *matHeaderCellDef mat-sort-header="committee"> Comisie </th>
-        <td mat-cell *matCellDef="let row" class="wrap">
-          {{ row.committee?.name || 'Neatribuit' }}
-        </td>
-      </ng-container>
-
-      <ng-container matColumnDef="expandedDetail">
-        <td mat-cell *matCellDef="let paper" [attr.colspan]="displayedColumns.length">
-          <div class="paper-detail" [@detailExpand]="paper.id == expandedPaperId ? 'expanded' : 'collapsed'">
-            <div class="paper-header">
-              <div class="paper-description">{{paper.description}}</div>
-              <div class="actions">
-                <button mat-icon-button [mat-menu-trigger-for]="paperMenu" [matMenuTriggerData]="{ paper: paper }">
-                  <mat-icon>more_vert</mat-icon>
-                </button>
-              </div>
-            </div>
-            <div class="paper-topics">
-              @for (topic of paper.topics; track topic) {
-              <span class="badge">
-                {{topic.name}}
-              </span>
-              }
-            </div>
-            @if(paper.submission.isValid !== null) {
-            <div fxLayout="row" fxLayoutAlign="center" fxLayoutGap="10px" class="paper-actions">
-              <div class="validation-result">
-                @if(paper.submission.isValid) {
-                <mat-icon class="status-icon done">done</mat-icon>
-                } @else {
-                <mat-icon class="status-icon severe">close</mat-icon>
-                }
-                <b>Lucrare {{ paper.submission.isValid ? 'validată' : 'invalidată' }}</b>
-                @if(paper.submission.isValid && paper.enrollment.generalAverage) {
-                <b>&nbsp;(M.G. {{ paper.enrollment.generalAverage.toFixed(2) }})</b>
-                }
-              </div>
-              @if(!isReadOnly()) {
-                <button mat-icon-button matTooltip="Reluați validarea" (click)="undoValidatePaper(paper)">
-                  <mat-icon>undo</mat-icon>
-                </button>
-              }
-            </div>
-            } @else if(paper.submission.isSubmitted && !isReadOnly()) {
-            <div fxLayout="row" fxLayoutAlign="center" fxLayoutGap="10px" class="paper-actions">
-              <div [matTooltip]="!paper.documentsUploaded ? 'Studentul nu a încărcat toate documentele.' : ''">
-                <button matButton="filled" color="primary" (click)="validatePaper(paper, true)"
-                  [disabled]="paper.isLoading">Validați lucrarea</button>
-              </div>
-              <button matButton color="warn" [disabled]="paper.isLoading" (click)="validatePaper(paper, false)">
-                Invalidați lucrarea
-              </button>
-            </div>
-            }
-            @if(paper.submission.equivalatedPart) {
-              <div class="tip-card rounded" style="margin-top: 12px;">
-                <mat-icon class="tip-icon">published_with_changes</mat-icon>
-                <div class="tip-card-content">
-                  {{ EXAM_PARTS[paper.submission.equivalatedPart] }}: notă echivalată, <b>{{ paper.submission.equivalatedGrade | fixed }}</b>.
-                </div>
-              </div>
-            }
-            @if(paper.submission.isValid && paper.submission.equivalatedPart !== 'paper') {
-            <app-paper-grade-table [paper]="paper"></app-paper-grade-table>
-            }
-            <div class="document-list">
-              <div mat-subheader>Documente</div>
-              <app-paper-document-list
-                [submissionId]="paper.submission.id"
-                [signUserId]="paper.enrollment.userId"
-                [requiredDocuments]="paper.submission.requiredDocuments"
-                [documentReuploadRequests]="paper.submission.documentReuploadRequests || []" [documents]="paper.submission.documents"
-                perspective="admin" [canEdit]="paper.submission.isValid == null && !isReadOnly()" [documentNameSuffix]="paper | paperTitle"
-                (areDocumentsUploaded)="handleAreDocumentsUploadedEvent($event, paper)"
-                (reuploadRequest)="handleReuploadRequestEvent(paper, $event)"
-              />
-            </div>
-          </div>
-        </td>
-      </ng-container>
-
-      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
-      <tr mat-row *matRowDef="let row; columns: displayedColumns;" class="paper-row"
-        [class.expanded-row]="expandedPaperId === row.id"
-        (click)="expandedPaperId = expandedPaperId === row.id ? null : row.id">
-      </tr>
-      <tr mat-row *matRowDef="let row; columns: ['expandedDetail'];" class="detail-row"></tr>
-
-      <tr class="mat-mdc-row mdc-data-table__row" *matNoDataRow>
-        <td class="mat-mdc-cell mdc-data-table__cell" colspan="1000">
-          Nu există lucrări.
-        </td>
-      </tr>
-    </table>
-  </div>
-  <mat-paginator
-    [pageSize]="resolverData.pageSize"
-    [pageIndex]="resolverData.page"
-    [length]="resolverData.count"
-    [pageSizeOptions]="resolverData.pageSizes"
-  />
-</div>
+  <tr app-header-row *appHeaderRowDef="displayedColumns"></tr>
+  <tr app-row app-expandable-row *appRowDef="let paper; columns: displayedColumns" [element]="paper"></tr>
+  <tr app-detail-row *appDetailRowDef></tr>
+  <ng-template appNoDataRow>
+    <tr>
+      <td class="no-data" colspan="1000">
+        {{ table.isError() ? 'Lucrările nu au putut fi încărcate.' : 'Nu există lucrări.' }}
+      </td>
+    </tr>
+  </ng-template>
+</app-table>

@@ -4,11 +4,11 @@
 <div mat-dialog-title>Descărcați arhiva cu documente</div>
 <div mat-dialog-content [formGroup]="formGroup">
   <p>
-    Obțineți o arhivă în format ZIP cu documentele lucrărilor. În funcție de filtrele selectate, această operațiune poate dura câteva minute.
+    Obțineți o arhivă în format ZIP cu documentele din dosare. În funcție de filtrele selectate, această operațiune poate dura câteva minute.
   </p>
-  <mat-button-toggle-group formControlName="includePaperFilters">
-    <mat-button-toggle [value]="false">Toate lucrările</mat-button-toggle>
-    <mat-button-toggle [value]="true" [disabled]="!data.paperFilters">Conform filtrelor selectate</mat-button-toggle>
+  <mat-button-toggle-group formControlName="includeFilters">
+    <mat-button-toggle [value]="false">Toate dosarele depuse</mat-button-toggle>
+    <mat-button-toggle [value]="true" [disabled]="!hasFilters">Conform filtrelor selectate</mat-button-toggle>
   </mat-button-toggle-group>
   <mat-form-field>
     <mat-label>Includeți doar documentele de tip</mat-label>
