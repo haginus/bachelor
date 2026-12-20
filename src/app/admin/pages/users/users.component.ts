@@ -88,7 +88,7 @@ export class UsersComponent {
   ];
 
   protected readonly queryLoader: TableQueryLoader<Teacher> = query =>
-    this.usersService.findAll({ ...query, detailed: query['role'] === 'teacher' });
+    this.usersService.findAll({ ...query, includeGraduates: true, detailed: query['role'] === 'teacher' });
 
   private getStudyProgramOptions(domainId: number) {
     return this.domains$.pipe(map((domains): Option<number>[] => (
@@ -114,7 +114,8 @@ export class UsersComponent {
     const staffAreas = (['secretary', 'teacher'] as const)
       .filter(type => user.roles.includes(type))
       .map(type => ({ type, enrollmentId: null }));
-    const studentAreas = user.enrollments.map(enrollment => ({ type: 'student' as const, enrollmentId: enrollment.id, enrollment }));
+    // Graduates can only see their results
+    const studentAreas = user.enrollments.filter(enrollment => !enrollment.graduatedAt || enrollment.hasResults).map(enrollment => ({ type: 'student' as const, enrollmentId: enrollment.id, enrollment }));
     return [...staffAreas, ...studentAreas];
   }
 

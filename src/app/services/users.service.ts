@@ -18,7 +18,7 @@ export class UsersService {
 
   private readonly baseUrl = `${environment.apiUrl}/users`;
 
-  /** Lists users, with their active enrollments. Only administrators can list users other than students. */
+  /** Lists users, with their enrollments. Only administrators can list users other than students. */
   findAll(query: UserQueryDto = {}): Observable<Paginated<Teacher>> {
     return this.http.get<Paginated<Teacher>>(this.baseUrl, { params: removeEmptyProperties(query) });
   }
@@ -96,6 +96,8 @@ export interface UserQueryDto {
   studyProgramId?: number;
   groupName?: string;
   promotionYear?: number;
+  /** Include the enrollments from which the students graduated */
+  includeGraduates?: boolean;
   /** Include the teacher counters */
   detailed?: boolean;
   onlyMissingPlagiarismReports?: boolean;
