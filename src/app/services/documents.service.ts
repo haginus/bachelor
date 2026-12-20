@@ -15,19 +15,19 @@ export class DocumentsService {
     private filesService: FilesService,
   ) {}
 
-  uploadDocument(paperId: number, name: string, type: string, file: File): Observable<Document> {
+  uploadDocument(submissionId: number, name: string, type: string, file: File): Observable<Document> {
     const url = `${environment.apiUrl}/documents/upload`;
     const formData: FormData = new FormData();
     formData.append('file', file, file.name);
     formData.append('name', name);
     formData.append('type', type);
-    formData.append('paperId', String(paperId));
+    formData.append('submissionId', String(submissionId));
     return this.http.post<Document>(url, formData);
   }
 
-  signDocument(paperId: number, name: string) {
+  signDocument(submissionId: number, name: string) {
     const url = `${environment.apiUrl}/documents/sign`;
-    return this.http.post<Document>(url, { name, paperId });
+    return this.http.post<Document>(url, { name, submissionId });
   }
 
   getDocument(id: number): Observable<File> {
@@ -39,8 +39,8 @@ export class DocumentsService {
     return this.http.delete<void>(`${environment.apiUrl}/documents/${id}`);
   }
 
-  getDocumentUploadHistory(paperId: number, name: string): Observable<Document[]> {
-    const url = `${environment.apiUrl}/documents/history?paperId=${paperId}&name=${name}`;
+  getDocumentUploadHistory(submissionId: number, name: string): Observable<Document[]> {
+    const url = `${environment.apiUrl}/documents/history?submissionId=${submissionId}&name=${name}`;
     return this.http.get<Document[]>(url);
   }
 

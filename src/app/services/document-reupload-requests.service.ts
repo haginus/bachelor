@@ -26,7 +26,7 @@ export class DocumentReuploadRequestsService {
 }
 
 type DocumentReuploadRequestBulkCreateDto = {
-  paperId: number;
+  submissionId: number;
   requests: {
     documentName: string;
     comment?: string | null;

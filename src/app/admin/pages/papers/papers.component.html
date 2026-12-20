@@ -1,19 +1,19 @@
 <mat-menu #paperMenu="matMenu">
   <ng-template matMenuContent let-paper="paper">
-    <button mat-menu-item (click)="editPaper(paper)" [disabled]="paper.isValid != null">
+    <button mat-menu-item (click)="editPaper(paper)" [disabled]="paper.submission.isValid != null">
       <mat-icon>edit</mat-icon>
       <span>Editați lucrarea</span>
     </button>
-    <button mat-menu-item (click)="generateDocuments(paper)" [disabled]="paper.isValid != null">
+    <button mat-menu-item (click)="generateDocuments(paper)" [disabled]="paper.submission.isValid != null">
       <mat-icon>note_add</mat-icon>
       <span>Generați documentele de înscriere</span>
     </button>
-    <button mat-menu-item (click)="requestDocumentReupload(paper)" [disabled]="paper.isValid != null">
+    <button mat-menu-item (click)="requestDocumentReupload(paper)" [disabled]="paper.submission.isValid != null">
       <mat-icon>file_present</mat-icon>
       <span>Solicitați reîncărcarea documentelor</span>
     </button>
-    @if(paper.enrollment.submission?.isSubmitted) {
-    <button mat-menu-item [disabled]="paper.isValid != null" (click)="submitPaper(paper, false)">
+    @if(paper.submission.isSubmitted) {
+    <button mat-menu-item [disabled]="paper.submission.isValid != null" (click)="submitPaper(paper, false)">
       <mat-icon>close</mat-icon>
       <span>Anulați înscrierea</span>
     </button>
@@ -23,7 +23,7 @@
       <span>Înscrieți lucrarea</span>
     </button>
     }
-    <button mat-menu-item [disabled]="paper.isValid != null" (click)="removePaper(paper)">
+    <button mat-menu-item [disabled]="paper.submission.isValid != null" (click)="removePaper(paper)">
       <mat-icon>delete</mat-icon>
       <span>Rupeți asocierea</span>
     </button>
@@ -144,11 +144,11 @@
         <th mat-header-cell *matHeaderCellDef></th>
         <td mat-cell *matCellDef="let row">
           @if(!row.isLoading) {
-          @if(row.isValid === null) {
+          @if(row.submission.isValid === null) {
           <mat-icon class="status-icon warn" matTooltip="Necesită validare/invalidare">pending_actions</mat-icon>
-          } @else if(row.isValid === true) {
+          } @else if(row.submission.isValid === true) {
           <mat-icon class="status-icon done" matTooltip="Lucrare validată">done</mat-icon>
-          } @else if(row.isValid === false) {
+          } @else if(row.submission.isValid === false) {
           <mat-icon class="status-icon severe" matTooltip="Lucrare invalidată">close</mat-icon>
           }
           } @else {
@@ -210,16 +210,16 @@
               </span>
               }
             </div>
-            @if(paper.isValid !== null) {
+            @if(paper.submission.isValid !== null) {
             <div fxLayout="row" fxLayoutAlign="center" fxLayoutGap="10px" class="paper-actions">
               <div class="validation-result">
-                @if(paper.isValid) {
+                @if(paper.submission.isValid) {
                 <mat-icon class="status-icon done">done</mat-icon>
                 } @else {
                 <mat-icon class="status-icon severe">close</mat-icon>
                 }
-                <b>Lucrare {{ paper.isValid ? 'validată' : 'invalidată' }}</b>
-                @if(paper.isValid && paper.enrollment.generalAverage) {
+                <b>Lucrare {{ paper.submission.isValid ? 'validată' : 'invalidată' }}</b>
+                @if(paper.submission.isValid && paper.enrollment.generalAverage) {
                 <b>&nbsp;(M.G. {{ paper.enrollment.generalAverage.toFixed(2) }})</b>
                 }
               </div>
@@ -227,7 +227,7 @@
                 <mat-icon>undo</mat-icon>
               </button>
             </div>
-            } @else if(paper.enrollment.submission?.isSubmitted) {
+            } @else if(paper.submission.isSubmitted) {
             <div fxLayout="row" fxLayoutAlign="center" fxLayoutGap="10px" class="paper-actions">
               <div [matTooltip]="!paper.documentsUploaded ? 'Studentul nu a încărcat toate documentele.' : ''">
                 <button matButton="filled" color="primary" (click)="validatePaper(paper, true)"
@@ -238,17 +238,17 @@
               </button>
             </div>
             }
-            @if(paper.isValid) {
+            @if(paper.submission.isValid) {
             <app-paper-grade-table [paper]="paper"></app-paper-grade-table>
             }
             <div class="document-list">
               <div mat-subheader>Documente</div>
               <app-paper-document-list
-                [paperId]="paper.id"
+                [submissionId]="paper.submission.id"
                 [signUserId]="paper.enrollment.userId"
-                [requiredDocuments]="paper.requiredDocuments"
-                [documentReuploadRequests]="paper.documentReuploadRequests || []" [documents]="paper.documents"
-                perspective="admin" [canEdit]="paper.isValid == null" [documentNameSuffix]="paper | paperTitle"
+                [requiredDocuments]="paper.submission.requiredDocuments"
+                [documentReuploadRequests]="paper.submission.documentReuploadRequests || []" [documents]="paper.submission.documents"
+                perspective="admin" [canEdit]="paper.submission.isValid == null" [documentNameSuffix]="paper | paperTitle"
                 (areDocumentsUploaded)="handleAreDocumentsUploadedEvent($event, paper)"
                 (reuploadRequest)="handleReuploadRequestEvent(paper, $event)"
               />

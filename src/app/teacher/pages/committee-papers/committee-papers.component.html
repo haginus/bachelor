@@ -115,7 +115,7 @@
         <th i18n mat-header-cell *matHeaderCellDef mat-sort-header> Titlu </th>
         <td mat-cell *matCellDef="let row" class="wrap paper-title">
           <span>{{row.title}}</span>
-          @if(row.isValid) {
+          @if(row.submission.isValid) {
             <mat-icon matTooltip="Lucrare validată">verified</mat-icon>
           }
         </td>
@@ -189,10 +189,10 @@
             <div class="document-list">
               <div i18n mat-subheader>Documente</div>
               <app-paper-document-list
-                [paperId]="paper.id"
-                [requiredDocuments]="paper.requiredDocuments"
+                [submissionId]="paper.submission.id"
+                [requiredDocuments]="paper.submission.requiredDocuments"
                 [documentReuploadRequests]="[]"
-                [documents]="paper.documents"
+                [documents]="paper.submission.documents"
                 perspective="committee"
                 [documentNameSuffix]="paper | paperTitle"
                 (areDocumentsUploaded)="handleAreDocumentsUploadedEvent($event, paper)"

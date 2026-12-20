@@ -1,6 +1,7 @@
 import { inclusiveDate, parseDate } from "./utils";
 
 export interface ISessionSettings {
+  id?: number;
   sessionName: string;
   currentPromotion: string;
   applyStartDate: string;
@@ -16,6 +17,7 @@ export interface ISessionSettings {
 }
 
 export class SessionSettings implements ISessionSettings {
+  public id?: number;
   public sessionName: string;
   public currentPromotion: string;
   public applyStartDate: string;
@@ -173,8 +175,8 @@ export interface Enrollment {
   generalAverage?: number | null;
   validated?: boolean;
   graduatedAt?: string | null;
+  /** The paper from the active session */
   paper?: Paper | null;
-  submission?: Submission;
   hasPaper?: boolean;
 }
 
@@ -260,9 +262,15 @@ export interface WrittenExamGrade {
   finalGrade: number;
 }
 
+/** A student's registration for an examination session */
 export interface Submission {
   id: number;
   isSubmitted: boolean;
+  /** Null until the registration is checked */
+  isValid: boolean | null;
+  requiredDocuments: RequiredDocument[];
+  documents?: Document[];
+  documentReuploadRequests?: DocumentReuploadRequest[];
   writtenExamGrade?: WrittenExamGrade;
   enrollmentId: number;
   enrollment?: Enrollment;
@@ -274,15 +282,12 @@ export interface Paper {
   title: string;
   description: string;
   type: PaperType;
-  isValid: boolean;
   scheduledGrading: string;
   enrollmentId: number;
   teacherId: number;
   enrollment?: Enrollment;
   teacher: Teacher;
-  documents: Document[];
-  requiredDocuments: RequiredDocument[];
-  documentReuploadRequests: DocumentReuploadRequest[];
+  submission: Submission;
   grades?: PaperGrade[];
   gradeAverage: number | null;
   committee: Committee | null;
@@ -340,7 +345,7 @@ export interface PaperGrade {
 
 export interface DocumentReuploadRequest {
   id: number;
-  paperId: number;
+  submissionId: number;
   documentName: string;
   deadline: string;
   comment: string | null;

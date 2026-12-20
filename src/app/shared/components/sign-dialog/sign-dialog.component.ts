@@ -70,7 +70,7 @@ export class SignDialogComponent {
     this.loadingSubmit = true;
     try {
       const document = await firstValueFrom(
-        this.documentsService.signDocument(this.signOptions.paperId, this.signOptions.requiredDocument.name)
+        this.documentsService.signDocument(this.signOptions.submissionId, this.signOptions.requiredDocument.name)
       );
       const content = await firstValueFrom(this.documentsService.getDocument(document.id));
       this.dialogRef.close({ document, content });

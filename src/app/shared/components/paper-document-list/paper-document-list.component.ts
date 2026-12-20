@@ -46,7 +46,7 @@ export class PaperDocumentListComponent implements OnChanges {
   /** In what quality is the viewer of this list */
   @Input() perspective: 'student' | 'teacher' | 'committee' | 'admin' = 'student';
   /** Paper ID (needed for teacher / committee to know where to upload the document) */
-  @Input() paperId: number;
+  @Input() submissionId: number;
   /** The user expected to sign the documents */
   @Input() signUserId: number;
   /** Whether the user can upload/remove documents. */
@@ -237,7 +237,7 @@ export class PaperDocumentListComponent implements OnChanges {
     let dialogRef = this.dialog.open<DocumentUploadDialogComponent, DocumentUploadDialogData>(DocumentUploadDialogComponent, {
       data: {
         document: mapElement.requiredDocument,
-        paperId: this.paperId,
+        submissionId: this.submissionId,
         generatedDocumentId: mapElement.actualTypes.generated ? mapElement.lastId : undefined,
       },
       width: '80%',
@@ -261,7 +261,7 @@ export class PaperDocumentListComponent implements OnChanges {
     if(!file) return;
     const dialogRef = this.filesService.viewFile(file, {
       requiredDocument: mapElement.requiredDocument,
-      paperId: this.paperId,
+      submissionId: this.submissionId,
       signUserId: this.signUserId
     });
     dialogRef.componentInstance.documentSigned.subscribe(document => {
@@ -311,7 +311,7 @@ export class PaperDocumentListComponent implements OnChanges {
   openDocumentHistory(mapElement: DocumentMapElement) {
     this.dialog.open<DocumentUploadHistoryDialogComponent, DocumentUploadHistoryDialogData>(DocumentUploadHistoryDialogComponent, {
       data: {
-        paperId: this.paperId,
+        submissionId: this.submissionId,
         document: mapElement.requiredDocument,
       },
       autoFocus: 'dialog',

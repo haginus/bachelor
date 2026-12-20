@@ -112,7 +112,7 @@ export interface DocumentViewerDialogData {
   file: File;
   signOptions?: {
     requiredDocument: RequiredDocument;
-    paperId: number;
+    submissionId: number;
     signUserId?: number;
   }
 }

@@ -115,8 +115,8 @@ export class MySubmissionComponent {
   submissionRequirements = computed(() => {
     return [
       { title: $localize`Generați documentele de înscriere`, fulfilled: this.areDocumentsGenerated() },
-      { title: $localize`Semnați cererea de înscriere`, fulfilled: this.paper().documents.some(d => d.name === 'sign_up_form' && d.type === 'signed') },
-      { title: $localize`Încărcați lucrarea de ${PAPER_TYPES[this.paper().type]}`, fulfilled: this.paper().documents.some(d => d.name === 'paper') },
+      { title: $localize`Semnați cererea de înscriere`, fulfilled: this.paper().submission.documents.some(d => d.name === 'sign_up_form' && d.type === 'signed') },
+      { title: $localize`Încărcați lucrarea de ${PAPER_TYPES[this.paper().type]}`, fulfilled: this.paper().submission.documents.some(d => d.name === 'paper') },
     ];
   });
   allSubmissionRequirementsFulfilled = computed(() => this.submissionRequirements().every(r => r.fulfilled));
@@ -134,7 +134,7 @@ export class MySubmissionComponent {
 
   /** The documents signed by the student are generated from their personal details. */
   areDocumentsGenerated = computed(() => {
-    const { requiredDocuments, documents } = this.paper();
+    const { requiredDocuments, documents } = this.paper().submission;
     const generatedDocuments = requiredDocuments.filter(requiredDocument => requiredDocument.types.generated);
     return generatedDocuments.length > 0 && generatedDocuments.every(
       ({ name }) => documents.some(document => document.name === name && document.type === 'generated')
@@ -143,19 +143,19 @@ export class MySubmissionComponent {
 
   canGenerateDocuments = computed(() => {
     const reuploadRequestDocumentNames = new Set(this.reuploadRequestDocuments().map(doc => doc.requiredDocument.name));
-    return this.paper().isValid == null && (
+    return this.paper().submission.isValid == null && (
       this.canUploadSecretaryFiles() ||
       (reuploadRequestDocumentNames.has('sign_up_form') && reuploadRequestDocumentNames.has('liquidation_form'))
     );
   });
 
   requiredSecretaryDocuments = computed(() => {
-    const requiredDocuments = this.paper()?.requiredDocuments || [];
+    const requiredDocuments = this.paper()?.submission.requiredDocuments || [];
     return requiredDocuments.filter(doc => doc.category === 'secretary_files');
   });
 
   requiredPaperDocuments = computed(() => {
-    const requiredDocuments = this.paper()?.requiredDocuments || [];
+    const requiredDocuments = this.paper()?.submission.requiredDocuments || [];
     return requiredDocuments.filter(doc => doc.category === 'paper_files');
   });
 
@@ -217,7 +217,7 @@ export class MySubmissionComponent {
   }
 
   async onDocumentsChange(event: PaperDocumentEvent) {
-    this.paper.update(paper => ({ ...paper, documents: event.documents }));
+    this.paper.update(paper => ({ ...paper, submission: { ...paper.submission, documents: event.documents } }));
   }
 
   async disputeWrittenExamGrade() {

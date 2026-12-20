@@ -33,7 +33,7 @@ export class DocumentUploadHistoryDialogComponent {
     private documentsService: DocumentsService,
     private filesService: FilesService,
   ) {
-    this.documentsService.getDocumentUploadHistory(this.data.paperId, this.data.document.name)
+    this.documentsService.getDocumentUploadHistory(this.data.submissionId, this.data.document.name)
       .pipe(first())
       .subscribe((history) => {
         this.history = history;
@@ -56,6 +56,6 @@ export class DocumentUploadHistoryDialogComponent {
 }
 
 export interface DocumentUploadHistoryDialogData {
-  paperId: number;
+  submissionId: number;
   document: RequiredDocument;
 }

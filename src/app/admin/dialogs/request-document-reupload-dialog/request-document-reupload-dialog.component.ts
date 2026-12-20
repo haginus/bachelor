@@ -91,18 +91,18 @@ export class RequestDocumentReuploadDialogComponent {
   async sendRequest() {
     this.isSubmitting = true;
     const formValue = this.requestReuploadForm.getRawValue();
-    const paperId = this.data.paperId;
+    const submissionId = this.data.submissionId;
     const requests = Object.values(formValue.documents)
       .filter(document => document.reuploadRequested)
       .map(document => ({
         documentName: document.documentName,
         deadline: formValue.deadline,
         comment: document.comment,
-        paperId,
+        submissionId,
       }));
     try {
       const results = await firstValueFrom(this.documentReuploadRequestsService.bulkCreate({
-        paperId,
+        submissionId,
         requests,
       }));
       this.snackBar.open('Solicitarea de reîncărcare a documentelor a fost transmisă.');
@@ -123,7 +123,7 @@ const atLeastOneDocumentValidator: ValidatorFn = (control: AbstractControl): Val
 };
 
 export interface RequestDocumentReuploadDialogData {
-  paperId: number;
+  submissionId: number;
   requiredDocuments: RequiredDocument[];
   checkedDocuments?: Record<string, boolean>;
 }

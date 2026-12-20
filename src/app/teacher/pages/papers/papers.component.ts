@@ -222,7 +222,7 @@ export class TeacherPapersComponent
     const result = await firstValueFrom(dialogRef.afterClosed());
     if (!result) return;
     try {
-      await firstValueFrom(this.submissionsService.unsubmit(paper.enrollment.submission.id));
+      await firstValueFrom(this.submissionsService.unsubmit(paper.submission.id));
       this.refreshResults();
       this.snackbar.open($localize`Înscrierea a fost anulată.`);
     } catch {
@@ -270,7 +270,7 @@ export class TeacherPapersComponent
       const filterForm = JSON.parse(filter);
       let result = true;
       if (filterForm.submitted != null) {
-        result = result && filterForm.submitted === !!paper.enrollment.submission?.isSubmitted;
+        result = result && filterForm.submitted === !!paper.submission.isSubmitted;
       }
       if (filterForm.type != null) {
         result = result && filterForm.type == paper.type;

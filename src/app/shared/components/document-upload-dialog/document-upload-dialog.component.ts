@@ -46,7 +46,7 @@ export class DocumentUploadDialogComponent implements OnInit {
   async handleFileInput(file: File) {
     this.isUploadingFile = true;
     try {
-      const document = await firstValueFrom(this.document.uploadDocument(this.data.paperId, this.data.document.name, 'copy', file));
+      const document = await firstValueFrom(this.document.uploadDocument(this.data.submissionId, this.data.document.name, 'copy', file));
       this.snackbar.open($localize`Document încărcat.`);
       this.dialogRef.close(document);
     } finally {
@@ -68,5 +68,5 @@ export class DocumentUploadDialogComponent implements OnInit {
 export interface DocumentUploadDialogData {
   document: RequiredDocument;
   generatedDocumentId?: number;
-  paperId: number;
+  submissionId: number;
 }

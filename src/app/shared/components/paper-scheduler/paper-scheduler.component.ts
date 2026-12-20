@@ -249,7 +249,7 @@ export class PaperSchedulerComponent {
       return this.papersPerDay[0];
     }
     const sortCriteria: SortCriterion<ExtendedPaper>[] = [
-      (paper) => paper.isValid === null ? 1 : 0,
+      (paper) => paper.submission.isValid === null ? 1 : 0,
       ...autoScheduleSortCriteria[this.autoScheduleSort.value]
     ];
     return sortArray(this.papersPerDay[0], sortCriteria);

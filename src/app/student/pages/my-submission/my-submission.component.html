@@ -134,7 +134,7 @@
     <div class="paper-actions">
       <button
         mat-icon-button
-        [disabled]="!canEditPaper() || paper().isValid != null"
+        [disabled]="!canEditPaper() || paper().submission.isValid != null"
         (click)="openEditPaperDialog()"
         matTooltip="Editați lucrarea" i18n-matTooltip
       >
@@ -194,14 +194,14 @@
 
 <mat-card class="section-card">
   <h1 i18n>Dosar înscriere</h1>
-  @if(submission().isSubmitted && paper().isValid !== false) {
+  @if(submission().isSubmitted && paper().submission.isValid !== false) {
     <div class="tip-card success rounded">
       <mat-icon class="tip-icon">check_circle</mat-icon>
       <div class="tip-card-content">
         <h4 i18n>Sesiunea {{ sessionSettings().sessionName }}</h4>
         <div i18n>Sunteți înscris în această sesiune de finalizare a studiilor.</div>
       </div>
-      @if(paper().isValid == null && canUploadPaperFiles()) {
+      @if(paper().submission.isValid == null && canUploadPaperFiles()) {
         <button i18n mat-button (click)="toggleSubmission(false)">Retragere</button>
       }
     </div>
@@ -247,7 +247,7 @@
         {{ sessionSettings().fileSubmissionStartDate | date:"dd.MM.yyyy" }}.
       </div>
     </div>
-  } @else if(paper().isValid == null) {
+  } @else if(paper().submission.isValid == null) {
     @if(isWaitingForDocumentGeneration()) {
       <div class="tip-card primary rounded">
         <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
@@ -308,7 +308,7 @@
         <div i18n class="tip-card-content">Ați încărcat toate documentele.</div>
       </div>
     }
-  } @else if(paper().isValid) {
+  } @else if(paper().submission.isValid) {
     <div class="tip-card success rounded">
       <mat-icon class="tip-icon">check_circle</mat-icon>
       <div i18n class="tip-card-content">Dosarul dvs. a fost validat de către secretariat.</div>
@@ -338,13 +338,13 @@
     </div>
     <app-paper-document-list
       #secretaryDocumentList
-      [paperId]="paper().id"
+      [submissionId]="paper().submission.id"
       [requiredDocuments]="requiredSecretaryDocuments()"
-      [documents]="paper().documents"
-      [documentReuploadRequests]="paper().documentReuploadRequests"
+      [documents]="paper().submission.documents"
+      [documentReuploadRequests]="paper().submission.documentReuploadRequests"
       [sessionSettings]="sessionSettings()"
       perspective="student"
-      [canEdit]="paper().isValid == null && areDocumentsGenerated()"
+      [canEdit]="paper().submission.isValid == null && areDocumentsGenerated()"
       (areDocumentsUploaded)="areSecretaryDocumentsUploaded.set($event)"
       (documentEvents)="onDocumentsChange($event)"
       (reuploadRequestsResolved)="reuploadRequestSecretaryDocuments.set($event)"
@@ -357,13 +357,13 @@
     </div>
     <app-paper-document-list
       #paperDocumentList
-      [paperId]="paper().id"
+      [submissionId]="paper().submission.id"
       [requiredDocuments]="requiredPaperDocuments()"
-      [documents]="paper().documents"
-      [documentReuploadRequests]="paper().documentReuploadRequests"
+      [documents]="paper().submission.documents"
+      [documentReuploadRequests]="paper().submission.documentReuploadRequests"
       [sessionSettings]="sessionSettings()"
       perspective="student"
-      [canEdit]="paper().isValid == null && areDocumentsGenerated()"
+      [canEdit]="paper().submission.isValid == null && areDocumentsGenerated()"
       (areDocumentsUploaded)="arePaperDocumentsUploaded.set($event)"
       (documentEvents)="onDocumentsChange($event)"
       (reuploadRequestsResolved)="reuploadRequestPaperDocuments.set($event)"

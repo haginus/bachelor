@@ -166,13 +166,13 @@ export class AdminPapersComponent {
 
   async submitPaper(paper: ExtendedPaper, submit = true) {
     paper.isLoading = true;
-    const submissionId = paper.enrollment.submission.id;
+    const submissionId = paper.submission.id;
     const action = submit
       ? this.submissionsService.submit(submissionId)
       : this.submissionsService.unsubmit(submissionId);
     try {
-      const submission = await firstValueFrom(action);
-      paper.enrollment.submission = submission;
+      const { isSubmitted } = await firstValueFrom(action);
+      paper.submission.isSubmitted = isSubmitted;
       this.snackbar.open(submit ? 'Studentul a fost înscris în această sesiune.' : 'Studentul a fost retras din această sesiune.');
     } finally {
       paper.isLoading = false;
@@ -203,8 +203,8 @@ export class AdminPapersComponent {
   async generateDocuments(paper: ExtendedPaper) {
     paper.isLoading = true;
     try {
-      const { documents, requiredDocuments } = await firstValueFrom(this.papersService.generateDocuments(paper.id));
-      Object.assign(paper, { documents, requiredDocuments });
+      const { submission } = await firstValueFrom(this.papersService.generateDocuments(paper.id));
+      paper.submission = submission;
       this.snackbar.open('Documentele sunt actualizate.');
     } finally {
       paper.isLoading = false;
@@ -225,8 +225,8 @@ export class AdminPapersComponent {
   async requestDocumentReupload(paper: Paper, checkedDocument?: string) {
     const dialogRef = this.dialog.open(RequestDocumentReuploadDialogComponent, {
       data: {
-        paperId: paper.id,
-        requiredDocuments: paper.requiredDocuments.filter(doc => doc.uploadBy === 'student'),
+        submissionId: paper.submission.id,
+        requiredDocuments: paper.submission.requiredDocuments.filter(doc => doc.uploadBy === 'student'),
         checkedDocuments: checkedDocument ? { [checkedDocument]: true } : null,
       } satisfies RequestDocumentReuploadDialogData
     });
@@ -253,8 +253,9 @@ export class AdminPapersComponent {
       await firstValueFrom(
         this.papersService.validate(paper.id, { isValid: validate, generalAverage, ignoreRequiredDocuments: true })
       );
-      paper.isValid = validate;
+      paper.submission.isValid = validate;
       if(!validate) {
+        paper.submission.isSubmitted = false;
         paper.committee = null;
       } else {
         paper.enrollment.generalAverage = generalAverage;
@@ -269,7 +270,7 @@ export class AdminPapersComponent {
     paper.isLoading = true;
     try {
       await firstValueFrom(this.papersService.undoValidation(paper.id));
-      paper.isValid = null;
+      paper.submission.isValid = null;
       this.snackbar.open("Validare anulată.");
     } finally {
       paper.isLoading = false;
