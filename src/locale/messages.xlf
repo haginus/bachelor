@@ -2057,11 +2057,11 @@ Studentul va putea apoi să își caute alt profesor.</source>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">235,236</context>
+          <context context-type="linenumber">244,245</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">246,247</context>
+          <context context-type="linenumber">255,256</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/results/results.component.html</context>
@@ -3019,222 +3019,229 @@ Studentul va putea apoi să își caute alt profesor.</source>
           <context context-type="linenumber">230,231</context>
         </context-group>
       </trans-unit>
+      <trans-unit id="8747050054119319516" datatype="html">
+        <source> Vă veți putea înscrie începând cu anul în care finalizați studiile. Promoția sesiunii curente este <x id="INTERPOLATION" equiv-text="{{ sessionSettings().currentPromotion }}"/>. </source>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
+          <context context-type="linenumber">235,238</context>
+        </context-group>
+      </trans-unit>
       <trans-unit id="9103019319297326922" datatype="html">
         <source>Sunteți înscris în această sesiune de finalizare a studiilor.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">236,237</context>
+          <context context-type="linenumber">245,246</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8956188009334210157" datatype="html">
         <source>Retragere</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">239,240</context>
+          <context context-type="linenumber">248,249</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1525413085888856361" datatype="html">
         <source> Termen limită înscriere: <x id="START_BOLD_TEXT" ctype="x-b" equiv-text="&lt;b&gt;"/><x id="INTERPOLATION" equiv-text="{{ sessionSettings().paperSubmissionEndDate | date:&quot;dd.MM.yyyy&quot; }}"/>.<x id="CLOSE_BOLD_TEXT" ctype="x-b" equiv-text="&lt;/b&gt;"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">248,250</context>
+          <context context-type="linenumber">257,259</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3809640007322244955" datatype="html">
         <source>Nu sunteți înscris în această sesiune.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">251,252</context>
+          <context context-type="linenumber">260,261</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5187957024828992175" datatype="html">
         <source>În vederea înscrierii, trebuie să:</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">253,254</context>
+          <context context-type="linenumber">262,263</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8130913528364595671" datatype="html">
         <source>Termenul limită de înscriere a trecut.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">264,265</context>
+          <context context-type="linenumber">273,274</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2381233193250547165" datatype="html">
         <source>Înscriere</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">270,271</context>
+          <context context-type="linenumber">279,280</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4451460810648769201" datatype="html">
         <source> Veți putea începe procesul de înscriere începând cu data de <x id="INTERPOLATION" equiv-text="{{ sessionSettings().fileSubmissionStartDate | date:&quot;dd.MM.yyyy&quot; }}"/>. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">280,283</context>
+          <context context-type="linenumber">289,292</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6569234370719566581" datatype="html">
         <source> Se generează documentele... </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">289,290</context>
+          <context context-type="linenumber">298</context>
         </context-group>
       </trans-unit>
       <trans-unit id="782120155268349188" datatype="html">
         <source>Secretariatul a cerut reîncărcarea unor documente.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">296</context>
+          <context context-type="linenumber">305</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1095696709959643838" datatype="html">
         <source>Este necesar să generați documentele de înscriere.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">298</context>
+          <context context-type="linenumber">307</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1001876780098685342" datatype="html">
         <source>Generați documentele</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">306,307</context>
+          <context context-type="linenumber">315,316</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">331,332</context>
+          <context context-type="linenumber">340,341</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7736679587434855835" datatype="html">
         <source> Perioada de încărcare a documententelor s-a încheiat. <x id="LINE_BREAK" ctype="lb" equiv-text="&lt;br&gt;"/> Nu ați încărcat documentele la timp. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">314,316</context>
+          <context context-type="linenumber">323,325</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4602036078848467413" datatype="html">
         <source> Înainte de a începe încărcarea documentelor, trebuie să generați documentele de înscriere. Acestea vor conține datele dvs. de mai jos. Dacă datele sunt incomplete sau greșite, contactați secretariatul. </source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">323,324</context>
+          <context context-type="linenumber">332,333</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6982134610020043174" datatype="html">
         <source>Aveți documente de încărcat. Încărcați-le până la termenul limită pentru a vă completa dosarul de înscriere.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">337,338</context>
+          <context context-type="linenumber">346,347</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2175310138468386765" datatype="html">
         <source>Ați încărcat toate documentele.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">342,343</context>
+          <context context-type="linenumber">351,352</context>
         </context-group>
       </trans-unit>
       <trans-unit id="8950902247311963472" datatype="html">
         <source>Dosarul dvs. a fost validat de către secretariat.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">348,349</context>
+          <context context-type="linenumber">357,358</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5072793870570882428" datatype="html">
         <source>Dosarul dvs. a fost invalidat de către secretariat.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">353,354</context>
+          <context context-type="linenumber">362,363</context>
         </context-group>
       </trans-unit>
       <trans-unit id="313517563028312368" datatype="html">
         <source>Date necesare înscrierii</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">358</context>
+          <context context-type="linenumber">367</context>
         </context-group>
       </trans-unit>
       <trans-unit id="7224516272995771741" datatype="html">
         <source>Regenerați documentele</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">362,363</context>
+          <context context-type="linenumber">371,372</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4217758666857733335" datatype="html">
         <source>Documente administrative</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">370,371</context>
+          <context context-type="linenumber">379,380</context>
         </context-group>
       </trans-unit>
       <trans-unit id="1009338288772500328" datatype="html">
         <source>Termen limită: <x id="INTERPOLATION" equiv-text="{{ sessionSettings().fileSubmissionEndDate | date:&quot;dd.MM.yyyy&quot; }}"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">371,372</context>
+          <context context-type="linenumber">380,381</context>
         </context-group>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">390,391</context>
+          <context context-type="linenumber">399,400</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6907395914523981816" datatype="html">
         <source>Documente lucrare</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.html</context>
-          <context context-type="linenumber">389,390</context>
+          <context context-type="linenumber">398,399</context>
         </context-group>
       </trans-unit>
       <trans-unit id="3979755409904968385" datatype="html">
         <source>Generați documentele de înscriere</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">129</context>
+          <context context-type="linenumber">134</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2868427538090797925" datatype="html">
         <source>Semnați cererea de înscriere</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">130</context>
+          <context context-type="linenumber">135</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4216767518677691981" datatype="html">
         <source>Încărcați lucrarea de <x id="PH" equiv-text="PAPER_TYPES[this.paper().type]"/></source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">131</context>
+          <context context-type="linenumber">137</context>
         </context-group>
       </trans-unit>
       <trans-unit id="5917740865933254641" datatype="html">
         <source>Documentele sunt actualizate.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">192</context>
+          <context context-type="linenumber">199</context>
         </context-group>
       </trans-unit>
       <trans-unit id="4535177560533837783" datatype="html">
         <source>V-ați înscris în această sesiune.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">223</context>
+          <context context-type="linenumber">230</context>
         </context-group>
       </trans-unit>
       <trans-unit id="575896793520390476" datatype="html">
         <source>V-ați retras din această sesiune.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">226</context>
+          <context context-type="linenumber">233</context>
         </context-group>
       </trans-unit>
       <trans-unit id="273676688000422197" datatype="html">
         <source>Ați contestat nota la examenul scris.</source>
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/student/pages/my-submission/my-submission.component.ts</context>
-          <context context-type="linenumber">238</context>
+          <context context-type="linenumber">245</context>
         </context-group>
       </trans-unit>
       <trans-unit id="6664844379566505458" datatype="html">

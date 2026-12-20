@@ -49,6 +49,11 @@ export class SessionSettings implements ISessionSettings {
     return Date.now() < inclusiveDate(this.fileSubmissionEndDate).getTime();
   }
 
+  /** Students can look for a teacher earlier, but they only register in the year in which they finish their studies, or later. */
+  public canRegister(promotionYear: number) {
+    return promotionYear <= Number(this.currentPromotion);
+  }
+
   public canUploadSecretaryFiles() {
     const startDate = parseDate(this.fileSubmissionStartDate);
     const endDate = inclusiveDate(this.fileSubmissionEndDate);

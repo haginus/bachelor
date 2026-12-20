@@ -228,179 +228,189 @@
 
 <mat-card class="section-card">
   <h1 i18n>Dosar înscriere</h1>
-  @if(submission().isSubmitted && paper().submission.isValid !== false) {
-    <div class="tip-card success rounded">
-      <mat-icon class="tip-icon">check_circle</mat-icon>
-      <div class="tip-card-content">
-        <h4 i18n>Sesiunea {{ sessionSettings().sessionName }}</h4>
-        <div i18n>Sunteți înscris în această sesiune de finalizare a studiilor.</div>
-      </div>
-      @if(paper().submission.isValid == null && canUploadPaperFiles()) {
-        <button i18n mat-button (click)="toggleSubmission(false)">Retragere</button>
-      }
-    </div>
-  } @else if(submissionStarted() && !deadlinePassed()) {
-    <div class="tip-card rounded">
-      <mat-icon class="tip-icon">announcement</mat-icon>
-      <div class="tip-card-content">
-        <h4 i18n>Sesiunea {{ sessionSettings().sessionName }}</h4>
-        <div i18n style="margin-top: 6px;">
-          Termen limită înscriere: <b>{{ sessionSettings().paperSubmissionEndDate | date:"dd.MM.yyyy" }}.</b>
-        </div>
-        <div style="margin-top: 6px;">
-          <div i18n style="margin-bottom: 6px;">Nu sunteți înscris în această sesiune.</div>
-          @if(canUploadPaperFiles()) {
-            <div i18n>În vederea înscrierii, trebuie să:</div>
-            @for(requirement of submissionRequirements(); track requirement.title) {
-              <div class="requirement-item" [class.fulfilled]="requirement.fulfilled">
-                <mat-icon [color]="requirement.fulfilled ? 'primary' : undefined">
-                  {{ requirement.fulfilled ? 'check_circle' : 'circle' }}
-                </mat-icon>
-                <span>{{ requirement.title }}</span>
-              </div>
-            }
-
-          } @else {
-            <div i18n>Termenul limită de înscriere a trecut.</div>
-          }
-        </div>
-        @if(canUploadPaperFiles()) {
-          <button style="margin-top: 4px;" [disabled]="!allSubmissionRequirementsFulfilled()" matButton="filled" (click)="toggleSubmission(true)">
-            <mat-icon>send</mat-icon>
-            <span i18n>Înscriere</span>
-          </button>
-        }
-      </div>
-    </div>
-  }
-  @if(!submissionStarted()) {
-    <div class="tip-card rounded">
+  @if(isBeforeFinalYear()) {
+    <div class="tip-card rounded" style="margin-bottom: 0;">
       <mat-icon class="tip-icon">event</mat-icon>
       <div i18n class="tip-card-content">
-        Veți putea începe procesul de înscriere începând cu data de
-        {{ sessionSettings().fileSubmissionStartDate | date:"dd.MM.yyyy" }}.
+        Vă veți putea înscrie începând cu anul în care finalizați studiile.
+        Promoția sesiunii curente este {{ sessionSettings().currentPromotion }}.
       </div>
     </div>
-  } @else if(paper().submission.isValid == null) {
-    @if(isWaitingForDocumentGeneration()) {
-      <div class="tip-card primary rounded">
-        <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
-        <div i18n class="tip-card-content">
-          Se generează documentele...
+  } @else {
+    @if(submission().isSubmitted && paper().submission.isValid !== false) {
+      <div class="tip-card success rounded">
+        <mat-icon class="tip-icon">check_circle</mat-icon>
+        <div class="tip-card-content">
+          <h4 i18n>Sesiunea {{ sessionSettings().sessionName }}</h4>
+          <div i18n>Sunteți înscris în această sesiune de finalizare a studiilor.</div>
+        </div>
+        @if(paper().submission.isValid == null && canUploadPaperFiles()) {
+          <button i18n mat-button (click)="toggleSubmission(false)">Retragere</button>
+        }
+      </div>
+    } @else if(submissionStarted() && !deadlinePassed()) {
+      <div class="tip-card rounded">
+        <mat-icon class="tip-icon">announcement</mat-icon>
+        <div class="tip-card-content">
+          <h4 i18n>Sesiunea {{ sessionSettings().sessionName }}</h4>
+          <div i18n style="margin-top: 6px;">
+            Termen limită înscriere: <b>{{ sessionSettings().paperSubmissionEndDate | date:"dd.MM.yyyy" }}.</b>
+          </div>
+          <div style="margin-top: 6px;">
+            <div i18n style="margin-bottom: 6px;">Nu sunteți înscris în această sesiune.</div>
+            @if(canUploadPaperFiles()) {
+              <div i18n>În vederea înscrierii, trebuie să:</div>
+              @for(requirement of submissionRequirements(); track requirement.title) {
+                <div class="requirement-item" [class.fulfilled]="requirement.fulfilled">
+                  <mat-icon [color]="requirement.fulfilled ? 'primary' : undefined">
+                    {{ requirement.fulfilled ? 'check_circle' : 'circle' }}
+                  </mat-icon>
+                  <span>{{ requirement.title }}</span>
+                </div>
+              }
+
+            } @else {
+              <div i18n>Termenul limită de înscriere a trecut.</div>
+            }
+          </div>
+          @if(canUploadPaperFiles()) {
+            <button style="margin-top: 4px;" [disabled]="!allSubmissionRequirementsFulfilled()" matButton="filled" (click)="toggleSubmission(true)">
+              <mat-icon>send</mat-icon>
+              <span i18n>Înscriere</span>
+            </button>
+          }
         </div>
       </div>
-    } @else if(hasPendingReuploadRequests()) {
-      <div class="tip-card warning rounded">
-        <mat-icon class="tip-icon">warning_amber</mat-icon>
-        <div class="tip-card-content">
-          <ng-container i18n>Secretariatul a cerut reîncărcarea unor documente.</ng-container>
-          @if(!areDocumentsGenerated()) {
-            <ng-container i18n>Este necesar să generați documentele de înscriere.</ng-container>
+    }
+    @if(!submissionStarted()) {
+      <div class="tip-card rounded">
+        <mat-icon class="tip-icon">event</mat-icon>
+        <div i18n class="tip-card-content">
+          Veți putea începe procesul de înscriere începând cu data de
+          {{ sessionSettings().fileSubmissionStartDate | date:"dd.MM.yyyy" }}.
+        </div>
+      </div>
+    } @else if(paper().submission.isValid == null) {
+      @if(isWaitingForDocumentGeneration()) {
+        <div class="tip-card primary rounded">
+          <mat-progress-spinner mode="indeterminate" diameter="24"></mat-progress-spinner>
+          <div i18n class="tip-card-content">
+            Se generează documentele...
+          </div>
+        </div>
+      } @else if(hasPendingReuploadRequests()) {
+        <div class="tip-card warning rounded">
+          <mat-icon class="tip-icon">warning_amber</mat-icon>
+          <div class="tip-card-content">
+            <ng-container i18n>Secretariatul a cerut reîncărcarea unor documente.</ng-container>
+            @if(!areDocumentsGenerated()) {
+              <ng-container i18n>Este necesar să generați documentele de înscriere.</ng-container>
+              @if(documentGenerationError()) {
+                <div>{{ documentGenerationError() }}</div>
+              }
+            }
+          </div>
+          <div class="tip-card-action">
+            @if(canGenerateDocuments() && !areDocumentsGenerated()) {
+              <button i18n mat-button (click)="generateDocuments()">Generați documentele</button>
+            }
+          </div>
+        </div>
+      } @else if(deadlinePassed()) {
+        <div class="tip-card severe rounded">
+          <mat-icon class="tip-icon">priority_high</mat-icon>
+          <div i18n class="tip-card-content">
+            Perioada de încărcare a documententelor s-a încheiat. <br>
+            Nu ați încărcat documentele la timp.
+          </div>
+        </div>
+      } @else if(!areDocumentsGenerated()) {
+        <div class="tip-card warning rounded">
+          <mat-icon class="tip-icon">info</mat-icon>
+          <div class="tip-card-content">
+            <div i18n>
+              Înainte de a începe încărcarea documentelor, trebuie să generați documentele de înscriere.
+              Acestea vor conține datele dvs. de mai jos. Dacă datele sunt incomplete sau greșite, contactați secretariatul.
+            </div>
             @if(documentGenerationError()) {
               <div>{{ documentGenerationError() }}</div>
             }
-          }
-        </div>
-        <div class="tip-card-action">
-          @if(canGenerateDocuments() && !areDocumentsGenerated()) {
+          </div>
+          @if(canGenerateDocuments()) {
             <button i18n mat-button (click)="generateDocuments()">Generați documentele</button>
           }
         </div>
-      </div>
-    } @else if(deadlinePassed()) {
-      <div class="tip-card severe rounded">
-        <mat-icon class="tip-icon">priority_high</mat-icon>
-        <div i18n class="tip-card-content">
-          Perioada de încărcare a documententelor s-a încheiat. <br>
-          Nu ați încărcat documentele la timp.
+      } @else if(!areAllDocumentsUploaded()) {
+        <div class="tip-card rounded">
+          <mat-icon class="tip-icon">info</mat-icon>
+          <div i18n class="tip-card-content">Aveți documente de încărcat. Încărcați-le până la termenul limită pentru a vă completa dosarul de înscriere.</div>
         </div>
-      </div>
-    } @else if(!areDocumentsGenerated()) {
-      <div class="tip-card warning rounded">
-        <mat-icon class="tip-icon">info</mat-icon>
-        <div class="tip-card-content">
-          <div i18n>
-            Înainte de a începe încărcarea documentelor, trebuie să generați documentele de înscriere.
-            Acestea vor conține datele dvs. de mai jos. Dacă datele sunt incomplete sau greșite, contactați secretariatul.
-          </div>
-          @if(documentGenerationError()) {
-            <div>{{ documentGenerationError() }}</div>
-          }
+      } @else {
+        <div class="tip-card success rounded">
+          <mat-icon class="tip-icon">done</mat-icon>
+          <div i18n class="tip-card-content">Ați încărcat toate documentele.</div>
         </div>
-        @if(canGenerateDocuments()) {
-          <button i18n mat-button (click)="generateDocuments()">Generați documentele</button>
-        }
-      </div>
-    } @else if(!areAllDocumentsUploaded()) {
-      <div class="tip-card rounded">
-        <mat-icon class="tip-icon">info</mat-icon>
-        <div i18n class="tip-card-content">Aveți documente de încărcat. Încărcați-le până la termenul limită pentru a vă completa dosarul de înscriere.</div>
+      }
+    } @else if(paper().submission.isValid) {
+      <div class="tip-card success rounded">
+        <mat-icon class="tip-icon">check_circle</mat-icon>
+        <div i18n class="tip-card-content">Dosarul dvs. a fost validat de către secretariat.</div>
       </div>
     } @else {
-      <div class="tip-card success rounded">
-        <mat-icon class="tip-icon">done</mat-icon>
-        <div i18n class="tip-card-content">Ați încărcat toate documentele.</div>
+      <div class="tip-card severe rounded">
+        <mat-icon class="tip-icon">cancel</mat-icon>
+        <div i18n class="tip-card-content">Dosarul dvs. a fost invalidat de către secretariat.</div>
       </div>
     }
-  } @else if(paper().submission.isValid) {
-    <div class="tip-card success rounded">
-      <mat-icon class="tip-icon">check_circle</mat-icon>
-      <div i18n class="tip-card-content">Dosarul dvs. a fost validat de către secretariat.</div>
+    <mat-expansion-panel>
+      <mat-expansion-panel-header>
+        <mat-panel-title i18n>Date necesare înscrierii</mat-panel-title>
+        @if(canGenerateDocuments() && areDocumentsGenerated()) {
+          <button matButton [disabled]="isWaitingForDocumentGeneration()" (click)="$event.stopPropagation(); generateDocuments()">
+            <mat-icon>refresh</mat-icon>
+            <span i18n>Regenerați documentele</span>
+          </button>
+        }
+      </mat-expansion-panel-header>
+      <app-user-details [user]="user()" />
+    </mat-expansion-panel>
+    <div class="document-section">
+      <div class="section-header">
+        <h4 i18n>Documente administrative</h4>
+        <div i18n>Termen limită: {{ sessionSettings().fileSubmissionEndDate | date:"dd.MM.yyyy" }}</div>
+      </div>
+      <app-paper-document-list
+        #secretaryDocumentList
+        [submissionId]="paper().submission.id"
+        [requiredDocuments]="requiredSecretaryDocuments()"
+        [documents]="paper().submission.documents"
+        [documentReuploadRequests]="paper().submission.documentReuploadRequests"
+        [sessionSettings]="sessionSettings()"
+        perspective="student"
+        [canEdit]="paper().submission.isValid == null && areDocumentsGenerated()"
+        (areDocumentsUploaded)="areSecretaryDocumentsUploaded.set($event)"
+        (documentEvents)="onDocumentsChange($event)"
+        (reuploadRequestsResolved)="reuploadRequestSecretaryDocuments.set($event)"
+      />
     </div>
-  } @else {
-    <div class="tip-card severe rounded">
-      <mat-icon class="tip-icon">cancel</mat-icon>
-      <div i18n class="tip-card-content">Dosarul dvs. a fost invalidat de către secretariat.</div>
+    <div class="document-section" [style.display]="isPaperEquivalated() ? 'none' : null">
+      <div class="section-header">
+        <h4 i18n>Documente lucrare</h4>
+        <div i18n>Termen limită: {{ sessionSettings().paperSubmissionEndDate | date:"dd.MM.yyyy" }}</div>
+      </div>
+      <app-paper-document-list
+        #paperDocumentList
+        [submissionId]="paper().submission.id"
+        [requiredDocuments]="requiredPaperDocuments()"
+        [documents]="paper().submission.documents"
+        [documentReuploadRequests]="paper().submission.documentReuploadRequests"
+        [sessionSettings]="sessionSettings()"
+        perspective="student"
+        [canEdit]="paper().submission.isValid == null && areDocumentsGenerated()"
+        (areDocumentsUploaded)="arePaperDocumentsUploaded.set($event)"
+        (documentEvents)="onDocumentsChange($event)"
+        (reuploadRequestsResolved)="reuploadRequestPaperDocuments.set($event)"
+      />
     </div>
   }
-  <mat-expansion-panel>
-    <mat-expansion-panel-header>
-      <mat-panel-title i18n>Date necesare înscrierii</mat-panel-title>
-      @if(canGenerateDocuments() && areDocumentsGenerated()) {
-        <button matButton [disabled]="isWaitingForDocumentGeneration()" (click)="$event.stopPropagation(); generateDocuments()">
-          <mat-icon>refresh</mat-icon>
-          <span i18n>Regenerați documentele</span>
-        </button>
-      }
-    </mat-expansion-panel-header>
-    <app-user-details [user]="user()" />
-  </mat-expansion-panel>
-  <div class="document-section">
-    <div class="section-header">
-      <h4 i18n>Documente administrative</h4>
-      <div i18n>Termen limită: {{ sessionSettings().fileSubmissionEndDate | date:"dd.MM.yyyy" }}</div>
-    </div>
-    <app-paper-document-list
-      #secretaryDocumentList
-      [submissionId]="paper().submission.id"
-      [requiredDocuments]="requiredSecretaryDocuments()"
-      [documents]="paper().submission.documents"
-      [documentReuploadRequests]="paper().submission.documentReuploadRequests"
-      [sessionSettings]="sessionSettings()"
-      perspective="student"
-      [canEdit]="paper().submission.isValid == null && areDocumentsGenerated()"
-      (areDocumentsUploaded)="areSecretaryDocumentsUploaded.set($event)"
-      (documentEvents)="onDocumentsChange($event)"
-      (reuploadRequestsResolved)="reuploadRequestSecretaryDocuments.set($event)"
-    />
-  </div>
-  <div class="document-section" [style.display]="isPaperEquivalated() ? 'none' : null">
-    <div class="section-header">
-      <h4 i18n>Documente lucrare</h4>
-      <div i18n>Termen limită: {{ sessionSettings().paperSubmissionEndDate | date:"dd.MM.yyyy" }}</div>
-    </div>
-    <app-paper-document-list
-      #paperDocumentList
-      [submissionId]="paper().submission.id"
-      [requiredDocuments]="requiredPaperDocuments()"
-      [documents]="paper().submission.documents"
-      [documentReuploadRequests]="paper().submission.documentReuploadRequests"
-      [sessionSettings]="sessionSettings()"
-      perspective="student"
-      [canEdit]="paper().submission.isValid == null && areDocumentsGenerated()"
-      (areDocumentsUploaded)="arePaperDocumentsUploaded.set($event)"
-      (documentEvents)="onDocumentsChange($event)"
-      (reuploadRequestsResolved)="reuploadRequestPaperDocuments.set($event)"
-    />
-  </div>
 </mat-card>

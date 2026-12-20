@@ -110,6 +110,11 @@ export class MySubmissionComponent {
     if(grade.isDisputed && !grade.disputeGrade) return null;
     return Math.max(grade.initialGrade, grade.disputeGrade ?? 0);
   });
+  /** Still shown as usual if the secretary's office has registered the student anyway */
+  isBeforeFinalYear = computed(() => {
+    const enrollment = getCurrentEnrollment(this.user());
+    return !!enrollment && !this.submission().isSubmitted && !this.sessionSettings().canRegister(enrollment.promotionYear);
+  });
   submissionStarted = computed(() => this.now() >= parseDate(this.sessionSettings().fileSubmissionStartDate));
   canUploadSecretaryFiles = computed(() => this.now() && this.sessionSettings().canUploadSecretaryFiles());
   canUploadPaperFiles = computed(() => this.now() && this.sessionSettings().canUploadPaperFiles());
